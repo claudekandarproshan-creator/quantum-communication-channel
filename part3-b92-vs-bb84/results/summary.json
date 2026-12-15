@@ -1,0 +1,3162 @@
+{
+  "generated": "2026-12-15T05:47:08.628Z",
+  "type": "SIMULATION",
+  "photonsPerRun": 2000,
+  "repeats": 50,
+  "scenarios": [
+    {
+      "scenario": "ideal",
+      "protocol": "BB84",
+      "eve": 0,
+      "noise": 0,
+      "keepRate": {
+        "mean": 0.49718,
+        "sd": 0.01071226647639165
+      },
+      "qber": {
+        "mean": 0,
+        "sd": 0
+      },
+      "keptBits": {
+        "mean": 994.36,
+        "sd": 21.42453295278331
+      },
+      "perRun": [
+        {
+          "seed": 1,
+          "kept": 976,
+          "errors": 0,
+          "keepRate": 0.488,
+          "qber": 0
+        },
+        {
+          "seed": 2,
+          "kept": 1002,
+          "errors": 0,
+          "keepRate": 0.501,
+          "qber": 0
+        },
+        {
+          "seed": 3,
+          "kept": 982,
+          "errors": 0,
+          "keepRate": 0.491,
+          "qber": 0
+        },
+        {
+          "seed": 4,
+          "kept": 1001,
+          "errors": 0,
+          "keepRate": 0.5005,
+          "qber": 0
+        },
+        {
+          "seed": 5,
+          "kept": 965,
+          "errors": 0,
+          "keepRate": 0.4825,
+          "qber": 0
+        },
+        {
+          "seed": 6,
+          "kept": 1029,
+          "errors": 0,
+          "keepRate": 0.5145,
+          "qber": 0
+        },
+        {
+          "seed": 7,
+          "kept": 1019,
+          "errors": 0,
+          "keepRate": 0.5095,
+          "qber": 0
+        },
+        {
+          "seed": 8,
+          "kept": 987,
+          "errors": 0,
+          "keepRate": 0.4935,
+          "qber": 0
+        },
+        {
+          "seed": 9,
+          "kept": 981,
+          "errors": 0,
+          "keepRate": 0.4905,
+          "qber": 0
+        },
+        {
+          "seed": 10,
+          "kept": 964,
+          "errors": 0,
+          "keepRate": 0.482,
+          "qber": 0
+        },
+        {
+          "seed": 11,
+          "kept": 1036,
+          "errors": 0,
+          "keepRate": 0.518,
+          "qber": 0
+        },
+        {
+          "seed": 12,
+          "kept": 985,
+          "errors": 0,
+          "keepRate": 0.4925,
+          "qber": 0
+        },
+        {
+          "seed": 13,
+          "kept": 995,
+          "errors": 0,
+          "keepRate": 0.4975,
+          "qber": 0
+        },
+        {
+          "seed": 14,
+          "kept": 1003,
+          "errors": 0,
+          "keepRate": 0.5015,
+          "qber": 0
+        },
+        {
+          "seed": 15,
+          "kept": 1003,
+          "errors": 0,
+          "keepRate": 0.5015,
+          "qber": 0
+        },
+        {
+          "seed": 16,
+          "kept": 1007,
+          "errors": 0,
+          "keepRate": 0.5035,
+          "qber": 0
+        },
+        {
+          "seed": 17,
+          "kept": 998,
+          "errors": 0,
+          "keepRate": 0.499,
+          "qber": 0
+        },
+        {
+          "seed": 18,
+          "kept": 962,
+          "errors": 0,
+          "keepRate": 0.481,
+          "qber": 0
+        },
+        {
+          "seed": 19,
+          "kept": 990,
+          "errors": 0,
+          "keepRate": 0.495,
+          "qber": 0
+        },
+        {
+          "seed": 20,
+          "kept": 993,
+          "errors": 0,
+          "keepRate": 0.4965,
+          "qber": 0
+        },
+        {
+          "seed": 21,
+          "kept": 1007,
+          "errors": 0,
+          "keepRate": 0.5035,
+          "qber": 0
+        },
+        {
+          "seed": 22,
+          "kept": 1015,
+          "errors": 0,
+          "keepRate": 0.5075,
+          "qber": 0
+        },
+        {
+          "seed": 23,
+          "kept": 1018,
+          "errors": 0,
+          "keepRate": 0.509,
+          "qber": 0
+        },
+        {
+          "seed": 24,
+          "kept": 1010,
+          "errors": 0,
+          "keepRate": 0.505,
+          "qber": 0
+        },
+        {
+          "seed": 25,
+          "kept": 975,
+          "errors": 0,
+          "keepRate": 0.4875,
+          "qber": 0
+        },
+        {
+          "seed": 26,
+          "kept": 1028,
+          "errors": 0,
+          "keepRate": 0.514,
+          "qber": 0
+        },
+        {
+          "seed": 27,
+          "kept": 959,
+          "errors": 0,
+          "keepRate": 0.4795,
+          "qber": 0
+        },
+        {
+          "seed": 28,
+          "kept": 992,
+          "errors": 0,
+          "keepRate": 0.496,
+          "qber": 0
+        },
+        {
+          "seed": 29,
+          "kept": 982,
+          "errors": 0,
+          "keepRate": 0.491,
+          "qber": 0
+        },
+        {
+          "seed": 30,
+          "kept": 975,
+          "errors": 0,
+          "keepRate": 0.4875,
+          "qber": 0
+        },
+        {
+          "seed": 31,
+          "kept": 997,
+          "errors": 0,
+          "keepRate": 0.4985,
+          "qber": 0
+        },
+        {
+          "seed": 32,
+          "kept": 998,
+          "errors": 0,
+          "keepRate": 0.499,
+          "qber": 0
+        },
+        {
+          "seed": 33,
+          "kept": 1001,
+          "errors": 0,
+          "keepRate": 0.5005,
+          "qber": 0
+        },
+        {
+          "seed": 34,
+          "kept": 984,
+          "errors": 0,
+          "keepRate": 0.492,
+          "qber": 0
+        },
+        {
+          "seed": 35,
+          "kept": 1018,
+          "errors": 0,
+          "keepRate": 0.509,
+          "qber": 0
+        },
+        {
+          "seed": 36,
+          "kept": 1003,
+          "errors": 0,
+          "keepRate": 0.5015,
+          "qber": 0
+        },
+        {
+          "seed": 37,
+          "kept": 1018,
+          "errors": 0,
+          "keepRate": 0.509,
+          "qber": 0
+        },
+        {
+          "seed": 38,
+          "kept": 1017,
+          "errors": 0,
+          "keepRate": 0.5085,
+          "qber": 0
+        },
+        {
+          "seed": 39,
+          "kept": 985,
+          "errors": 0,
+          "keepRate": 0.4925,
+          "qber": 0
+        },
+        {
+          "seed": 40,
+          "kept": 1006,
+          "errors": 0,
+          "keepRate": 0.503,
+          "qber": 0
+        },
+        {
+          "seed": 41,
+          "kept": 1019,
+          "errors": 0,
+          "keepRate": 0.5095,
+          "qber": 0
+        },
+        {
+          "seed": 42,
+          "kept": 1021,
+          "errors": 0,
+          "keepRate": 0.5105,
+          "qber": 0
+        },
+        {
+          "seed": 43,
+          "kept": 969,
+          "errors": 0,
+          "keepRate": 0.4845,
+          "qber": 0
+        },
+        {
+          "seed": 44,
+          "kept": 987,
+          "errors": 0,
+          "keepRate": 0.4935,
+          "qber": 0
+        },
+        {
+          "seed": 45,
+          "kept": 1001,
+          "errors": 0,
+          "keepRate": 0.5005,
+          "qber": 0
+        },
+        {
+          "seed": 46,
+          "kept": 969,
+          "errors": 0,
+          "keepRate": 0.4845,
+          "qber": 0
+        },
+        {
+          "seed": 47,
+          "kept": 1001,
+          "errors": 0,
+          "keepRate": 0.5005,
+          "qber": 0
+        },
+        {
+          "seed": 48,
+          "kept": 958,
+          "errors": 0,
+          "keepRate": 0.479,
+          "qber": 0
+        },
+        {
+          "seed": 49,
+          "kept": 931,
+          "errors": 0,
+          "keepRate": 0.4655,
+          "qber": 0
+        },
+        {
+          "seed": 50,
+          "kept": 996,
+          "errors": 0,
+          "keepRate": 0.498,
+          "qber": 0
+        }
+      ]
+    },
+    {
+      "scenario": "ideal",
+      "protocol": "B92",
+      "eve": 0,
+      "noise": 0,
+      "keepRate": {
+        "mean": 0.2481,
+        "sd": 0.008541017479892943
+      },
+      "qber": {
+        "mean": 0,
+        "sd": 0
+      },
+      "keptBits": {
+        "mean": 496.2,
+        "sd": 17.08203495978588
+      },
+      "perRun": [
+        {
+          "seed": 1,
+          "kept": 516,
+          "errors": 0,
+          "keepRate": 0.258,
+          "qber": 0
+        },
+        {
+          "seed": 2,
+          "kept": 484,
+          "errors": 0,
+          "keepRate": 0.242,
+          "qber": 0
+        },
+        {
+          "seed": 3,
+          "kept": 496,
+          "errors": 0,
+          "keepRate": 0.248,
+          "qber": 0
+        },
+        {
+          "seed": 4,
+          "kept": 499,
+          "errors": 0,
+          "keepRate": 0.2495,
+          "qber": 0
+        },
+        {
+          "seed": 5,
+          "kept": 548,
+          "errors": 0,
+          "keepRate": 0.274,
+          "qber": 0
+        },
+        {
+          "seed": 6,
+          "kept": 504,
+          "errors": 0,
+          "keepRate": 0.252,
+          "qber": 0
+        },
+        {
+          "seed": 7,
+          "kept": 505,
+          "errors": 0,
+          "keepRate": 0.2525,
+          "qber": 0
+        },
+        {
+          "seed": 8,
+          "kept": 496,
+          "errors": 0,
+          "keepRate": 0.248,
+          "qber": 0
+        },
+        {
+          "seed": 9,
+          "kept": 510,
+          "errors": 0,
+          "keepRate": 0.255,
+          "qber": 0
+        },
+        {
+          "seed": 10,
+          "kept": 492,
+          "errors": 0,
+          "keepRate": 0.246,
+          "qber": 0
+        },
+        {
+          "seed": 11,
+          "kept": 490,
+          "errors": 0,
+          "keepRate": 0.245,
+          "qber": 0
+        },
+        {
+          "seed": 12,
+          "kept": 480,
+          "errors": 0,
+          "keepRate": 0.24,
+          "qber": 0
+        },
+        {
+          "seed": 13,
+          "kept": 496,
+          "errors": 0,
+          "keepRate": 0.248,
+          "qber": 0
+        },
+        {
+          "seed": 14,
+          "kept": 479,
+          "errors": 0,
+          "keepRate": 0.2395,
+          "qber": 0
+        },
+        {
+          "seed": 15,
+          "kept": 498,
+          "errors": 0,
+          "keepRate": 0.249,
+          "qber": 0
+        },
+        {
+          "seed": 16,
+          "kept": 494,
+          "errors": 0,
+          "keepRate": 0.247,
+          "qber": 0
+        },
+        {
+          "seed": 17,
+          "kept": 512,
+          "errors": 0,
+          "keepRate": 0.256,
+          "qber": 0
+        },
+        {
+          "seed": 18,
+          "kept": 524,
+          "errors": 0,
+          "keepRate": 0.262,
+          "qber": 0
+        },
+        {
+          "seed": 19,
+          "kept": 488,
+          "errors": 0,
+          "keepRate": 0.244,
+          "qber": 0
+        },
+        {
+          "seed": 20,
+          "kept": 486,
+          "errors": 0,
+          "keepRate": 0.243,
+          "qber": 0
+        },
+        {
+          "seed": 21,
+          "kept": 490,
+          "errors": 0,
+          "keepRate": 0.245,
+          "qber": 0
+        },
+        {
+          "seed": 22,
+          "kept": 507,
+          "errors": 0,
+          "keepRate": 0.2535,
+          "qber": 0
+        },
+        {
+          "seed": 23,
+          "kept": 499,
+          "errors": 0,
+          "keepRate": 0.2495,
+          "qber": 0
+        },
+        {
+          "seed": 24,
+          "kept": 496,
+          "errors": 0,
+          "keepRate": 0.248,
+          "qber": 0
+        },
+        {
+          "seed": 25,
+          "kept": 487,
+          "errors": 0,
+          "keepRate": 0.2435,
+          "qber": 0
+        },
+        {
+          "seed": 26,
+          "kept": 479,
+          "errors": 0,
+          "keepRate": 0.2395,
+          "qber": 0
+        },
+        {
+          "seed": 27,
+          "kept": 456,
+          "errors": 0,
+          "keepRate": 0.228,
+          "qber": 0
+        },
+        {
+          "seed": 28,
+          "kept": 484,
+          "errors": 0,
+          "keepRate": 0.242,
+          "qber": 0
+        },
+        {
+          "seed": 29,
+          "kept": 505,
+          "errors": 0,
+          "keepRate": 0.2525,
+          "qber": 0
+        },
+        {
+          "seed": 30,
+          "kept": 479,
+          "errors": 0,
+          "keepRate": 0.2395,
+          "qber": 0
+        },
+        {
+          "seed": 31,
+          "kept": 512,
+          "errors": 0,
+          "keepRate": 0.256,
+          "qber": 0
+        },
+        {
+          "seed": 32,
+          "kept": 484,
+          "errors": 0,
+          "keepRate": 0.242,
+          "qber": 0
+        },
+        {
+          "seed": 33,
+          "kept": 494,
+          "errors": 0,
+          "keepRate": 0.247,
+          "qber": 0
+        },
+        {
+          "seed": 34,
+          "kept": 514,
+          "errors": 0,
+          "keepRate": 0.257,
+          "qber": 0
+        },
+        {
+          "seed": 35,
+          "kept": 506,
+          "errors": 0,
+          "keepRate": 0.253,
+          "qber": 0
+        },
+        {
+          "seed": 36,
+          "kept": 514,
+          "errors": 0,
+          "keepRate": 0.257,
+          "qber": 0
+        },
+        {
+          "seed": 37,
+          "kept": 531,
+          "errors": 0,
+          "keepRate": 0.2655,
+          "qber": 0
+        },
+        {
+          "seed": 38,
+          "kept": 496,
+          "errors": 0,
+          "keepRate": 0.248,
+          "qber": 0
+        },
+        {
+          "seed": 39,
+          "kept": 505,
+          "errors": 0,
+          "keepRate": 0.2525,
+          "qber": 0
+        },
+        {
+          "seed": 40,
+          "kept": 486,
+          "errors": 0,
+          "keepRate": 0.243,
+          "qber": 0
+        },
+        {
+          "seed": 41,
+          "kept": 485,
+          "errors": 0,
+          "keepRate": 0.2425,
+          "qber": 0
+        },
+        {
+          "seed": 42,
+          "kept": 469,
+          "errors": 0,
+          "keepRate": 0.2345,
+          "qber": 0
+        },
+        {
+          "seed": 43,
+          "kept": 471,
+          "errors": 0,
+          "keepRate": 0.2355,
+          "qber": 0
+        },
+        {
+          "seed": 44,
+          "kept": 481,
+          "errors": 0,
+          "keepRate": 0.2405,
+          "qber": 0
+        },
+        {
+          "seed": 45,
+          "kept": 507,
+          "errors": 0,
+          "keepRate": 0.2535,
+          "qber": 0
+        },
+        {
+          "seed": 46,
+          "kept": 497,
+          "errors": 0,
+          "keepRate": 0.2485,
+          "qber": 0
+        },
+        {
+          "seed": 47,
+          "kept": 461,
+          "errors": 0,
+          "keepRate": 0.2305,
+          "qber": 0
+        },
+        {
+          "seed": 48,
+          "kept": 513,
+          "errors": 0,
+          "keepRate": 0.2565,
+          "qber": 0
+        },
+        {
+          "seed": 49,
+          "kept": 514,
+          "errors": 0,
+          "keepRate": 0.257,
+          "qber": 0
+        },
+        {
+          "seed": 50,
+          "kept": 491,
+          "errors": 0,
+          "keepRate": 0.2455,
+          "qber": 0
+        }
+      ]
+    },
+    {
+      "scenario": "noise-5pct",
+      "protocol": "BB84",
+      "eve": 0,
+      "noise": 0.05,
+      "keepRate": {
+        "mean": 0.49884999999999985,
+        "sd": 0.012776433183715992
+      },
+      "qber": {
+        "mean": 0.052650073791256656,
+        "sd": 0.00749700769470484
+      },
+      "keptBits": {
+        "mean": 997.7,
+        "sd": 25.55286636743199
+      },
+      "perRun": [
+        {
+          "seed": 1,
+          "kept": 1042,
+          "errors": 53,
+          "keepRate": 0.521,
+          "qber": 0.0508637236084453
+        },
+        {
+          "seed": 2,
+          "kept": 1010,
+          "errors": 46,
+          "keepRate": 0.505,
+          "qber": 0.04554455445544554
+        },
+        {
+          "seed": 3,
+          "kept": 1001,
+          "errors": 48,
+          "keepRate": 0.5005,
+          "qber": 0.04795204795204795
+        },
+        {
+          "seed": 4,
+          "kept": 1024,
+          "errors": 49,
+          "keepRate": 0.512,
+          "qber": 0.0478515625
+        },
+        {
+          "seed": 5,
+          "kept": 975,
+          "errors": 44,
+          "keepRate": 0.4875,
+          "qber": 0.04512820512820513
+        },
+        {
+          "seed": 6,
+          "kept": 1041,
+          "errors": 47,
+          "keepRate": 0.5205,
+          "qber": 0.04514889529298751
+        },
+        {
+          "seed": 7,
+          "kept": 978,
+          "errors": 60,
+          "keepRate": 0.489,
+          "qber": 0.06134969325153374
+        },
+        {
+          "seed": 8,
+          "kept": 997,
+          "errors": 39,
+          "keepRate": 0.4985,
+          "qber": 0.03911735205616851
+        },
+        {
+          "seed": 9,
+          "kept": 975,
+          "errors": 36,
+          "keepRate": 0.4875,
+          "qber": 0.036923076923076927
+        },
+        {
+          "seed": 10,
+          "kept": 1006,
+          "errors": 46,
+          "keepRate": 0.503,
+          "qber": 0.04572564612326044
+        },
+        {
+          "seed": 11,
+          "kept": 1001,
+          "errors": 53,
+          "keepRate": 0.5005,
+          "qber": 0.052947052947052944
+        },
+        {
+          "seed": 12,
+          "kept": 1018,
+          "errors": 55,
+          "keepRate": 0.509,
+          "qber": 0.054027504911591355
+        },
+        {
+          "seed": 13,
+          "kept": 977,
+          "errors": 50,
+          "keepRate": 0.4885,
+          "qber": 0.0511770726714432
+        },
+        {
+          "seed": 14,
+          "kept": 997,
+          "errors": 37,
+          "keepRate": 0.4985,
+          "qber": 0.037111334002006016
+        },
+        {
+          "seed": 15,
+          "kept": 971,
+          "errors": 46,
+          "keepRate": 0.4855,
+          "qber": 0.04737384140061792
+        },
+        {
+          "seed": 16,
+          "kept": 1001,
+          "errors": 43,
+          "keepRate": 0.5005,
+          "qber": 0.04295704295704296
+        },
+        {
+          "seed": 17,
+          "kept": 1031,
+          "errors": 52,
+          "keepRate": 0.5155,
+          "qber": 0.0504364694471387
+        },
+        {
+          "seed": 18,
+          "kept": 953,
+          "errors": 61,
+          "keepRate": 0.4765,
+          "qber": 0.06400839454354669
+        },
+        {
+          "seed": 19,
+          "kept": 1015,
+          "errors": 47,
+          "keepRate": 0.5075,
+          "qber": 0.04630541871921182
+        },
+        {
+          "seed": 20,
+          "kept": 1030,
+          "errors": 56,
+          "keepRate": 0.515,
+          "qber": 0.05436893203883495
+        },
+        {
+          "seed": 21,
+          "kept": 996,
+          "errors": 54,
+          "keepRate": 0.498,
+          "qber": 0.05421686746987952
+        },
+        {
+          "seed": 22,
+          "kept": 971,
+          "errors": 49,
+          "keepRate": 0.4855,
+          "qber": 0.05046343975283213
+        },
+        {
+          "seed": 23,
+          "kept": 982,
+          "errors": 64,
+          "keepRate": 0.491,
+          "qber": 0.06517311608961303
+        },
+        {
+          "seed": 24,
+          "kept": 996,
+          "errors": 43,
+          "keepRate": 0.498,
+          "qber": 0.04317269076305221
+        },
+        {
+          "seed": 25,
+          "kept": 975,
+          "errors": 52,
+          "keepRate": 0.4875,
+          "qber": 0.05333333333333334
+        },
+        {
+          "seed": 26,
+          "kept": 1026,
+          "errors": 60,
+          "keepRate": 0.513,
+          "qber": 0.05847953216374269
+        },
+        {
+          "seed": 27,
+          "kept": 1041,
+          "errors": 59,
+          "keepRate": 0.5205,
+          "qber": 0.056676272814601344
+        },
+        {
+          "seed": 28,
+          "kept": 968,
+          "errors": 55,
+          "keepRate": 0.484,
+          "qber": 0.056818181818181816
+        },
+        {
+          "seed": 29,
+          "kept": 1025,
+          "errors": 49,
+          "keepRate": 0.5125,
+          "qber": 0.04780487804878049
+        },
+        {
+          "seed": 30,
+          "kept": 972,
+          "errors": 60,
+          "keepRate": 0.486,
+          "qber": 0.06172839506172839
+        },
+        {
+          "seed": 31,
+          "kept": 979,
+          "errors": 60,
+          "keepRate": 0.4895,
+          "qber": 0.06128702757916241
+        },
+        {
+          "seed": 32,
+          "kept": 992,
+          "errors": 57,
+          "keepRate": 0.496,
+          "qber": 0.057459677419354836
+        },
+        {
+          "seed": 33,
+          "kept": 1041,
+          "errors": 52,
+          "keepRate": 0.5205,
+          "qber": 0.049951969260326606
+        },
+        {
+          "seed": 34,
+          "kept": 993,
+          "errors": 57,
+          "keepRate": 0.4965,
+          "qber": 0.05740181268882175
+        },
+        {
+          "seed": 35,
+          "kept": 982,
+          "errors": 50,
+          "keepRate": 0.491,
+          "qber": 0.05091649694501019
+        },
+        {
+          "seed": 36,
+          "kept": 968,
+          "errors": 51,
+          "keepRate": 0.484,
+          "qber": 0.05268595041322314
+        },
+        {
+          "seed": 37,
+          "kept": 995,
+          "errors": 45,
+          "keepRate": 0.4975,
+          "qber": 0.04522613065326633
+        },
+        {
+          "seed": 38,
+          "kept": 977,
+          "errors": 47,
+          "keepRate": 0.4885,
+          "qber": 0.048106448311156604
+        },
+        {
+          "seed": 39,
+          "kept": 980,
+          "errors": 53,
+          "keepRate": 0.49,
+          "qber": 0.05408163265306123
+        },
+        {
+          "seed": 40,
+          "kept": 1000,
+          "errors": 50,
+          "keepRate": 0.5,
+          "qber": 0.05
+        },
+        {
+          "seed": 41,
+          "kept": 1039,
+          "errors": 70,
+          "keepRate": 0.5195,
+          "qber": 0.06737247353224254
+        },
+        {
+          "seed": 42,
+          "kept": 989,
+          "errors": 57,
+          "keepRate": 0.4945,
+          "qber": 0.057633973710819006
+        },
+        {
+          "seed": 43,
+          "kept": 1013,
+          "errors": 63,
+          "keepRate": 0.5065,
+          "qber": 0.06219151036525173
+        },
+        {
+          "seed": 44,
+          "kept": 1009,
+          "errors": 46,
+          "keepRate": 0.5045,
+          "qber": 0.04558969276511397
+        },
+        {
+          "seed": 45,
+          "kept": 976,
+          "errors": 64,
+          "keepRate": 0.488,
+          "qber": 0.06557377049180328
+        },
+        {
+          "seed": 46,
+          "kept": 1030,
+          "errors": 55,
+          "keepRate": 0.515,
+          "qber": 0.05339805825242718
+        },
+        {
+          "seed": 47,
+          "kept": 952,
+          "errors": 62,
+          "keepRate": 0.476,
+          "qber": 0.06512605042016807
+        },
+        {
+          "seed": 48,
+          "kept": 1035,
+          "errors": 62,
+          "keepRate": 0.5175,
+          "qber": 0.05990338164251208
+        },
+        {
+          "seed": 49,
+          "kept": 954,
+          "errors": 54,
+          "keepRate": 0.477,
+          "qber": 0.05660377358490566
+        },
+        {
+          "seed": 50,
+          "kept": 986,
+          "errors": 57,
+          "keepRate": 0.493,
+          "qber": 0.057809330628803245
+        }
+      ]
+    },
+    {
+      "scenario": "noise-5pct",
+      "protocol": "B92",
+      "eve": 0,
+      "noise": 0.05,
+      "keepRate": {
+        "mean": 0.27415999999999996,
+        "sd": 0.008950795198968494
+      },
+      "qber": {
+        "mean": 0.09164154428894782,
+        "sd": 0.01073108669496542
+      },
+      "keptBits": {
+        "mean": 548.32,
+        "sd": 17.901590397937
+      },
+      "perRun": [
+        {
+          "seed": 1,
+          "kept": 540,
+          "errors": 48,
+          "keepRate": 0.27,
+          "qber": 0.08888888888888889
+        },
+        {
+          "seed": 2,
+          "kept": 521,
+          "errors": 45,
+          "keepRate": 0.2605,
+          "qber": 0.08637236084452975
+        },
+        {
+          "seed": 3,
+          "kept": 530,
+          "errors": 56,
+          "keepRate": 0.265,
+          "qber": 0.10566037735849057
+        },
+        {
+          "seed": 4,
+          "kept": 517,
+          "errors": 52,
+          "keepRate": 0.2585,
+          "qber": 0.10058027079303675
+        },
+        {
+          "seed": 5,
+          "kept": 559,
+          "errors": 54,
+          "keepRate": 0.2795,
+          "qber": 0.09660107334525939
+        },
+        {
+          "seed": 6,
+          "kept": 574,
+          "errors": 43,
+          "keepRate": 0.287,
+          "qber": 0.07491289198606271
+        },
+        {
+          "seed": 7,
+          "kept": 560,
+          "errors": 47,
+          "keepRate": 0.28,
+          "qber": 0.08392857142857142
+        },
+        {
+          "seed": 8,
+          "kept": 534,
+          "errors": 46,
+          "keepRate": 0.267,
+          "qber": 0.08614232209737828
+        },
+        {
+          "seed": 9,
+          "kept": 540,
+          "errors": 46,
+          "keepRate": 0.27,
+          "qber": 0.08518518518518518
+        },
+        {
+          "seed": 10,
+          "kept": 548,
+          "errors": 40,
+          "keepRate": 0.274,
+          "qber": 0.072992700729927
+        },
+        {
+          "seed": 11,
+          "kept": 543,
+          "errors": 58,
+          "keepRate": 0.2715,
+          "qber": 0.10681399631675875
+        },
+        {
+          "seed": 12,
+          "kept": 564,
+          "errors": 50,
+          "keepRate": 0.282,
+          "qber": 0.08865248226950355
+        },
+        {
+          "seed": 13,
+          "kept": 556,
+          "errors": 55,
+          "keepRate": 0.278,
+          "qber": 0.09892086330935251
+        },
+        {
+          "seed": 14,
+          "kept": 560,
+          "errors": 43,
+          "keepRate": 0.28,
+          "qber": 0.07678571428571429
+        },
+        {
+          "seed": 15,
+          "kept": 546,
+          "errors": 52,
+          "keepRate": 0.273,
+          "qber": 0.09523809523809523
+        },
+        {
+          "seed": 16,
+          "kept": 555,
+          "errors": 50,
+          "keepRate": 0.2775,
+          "qber": 0.09009009009009009
+        },
+        {
+          "seed": 17,
+          "kept": 537,
+          "errors": 50,
+          "keepRate": 0.2685,
+          "qber": 0.0931098696461825
+        },
+        {
+          "seed": 18,
+          "kept": 559,
+          "errors": 48,
+          "keepRate": 0.2795,
+          "qber": 0.08586762075134168
+        },
+        {
+          "seed": 19,
+          "kept": 575,
+          "errors": 53,
+          "keepRate": 0.2875,
+          "qber": 0.09217391304347826
+        },
+        {
+          "seed": 20,
+          "kept": 561,
+          "errors": 55,
+          "keepRate": 0.2805,
+          "qber": 0.09803921568627451
+        },
+        {
+          "seed": 21,
+          "kept": 559,
+          "errors": 63,
+          "keepRate": 0.2795,
+          "qber": 0.11270125223613596
+        },
+        {
+          "seed": 22,
+          "kept": 525,
+          "errors": 44,
+          "keepRate": 0.2625,
+          "qber": 0.0838095238095238
+        },
+        {
+          "seed": 23,
+          "kept": 552,
+          "errors": 62,
+          "keepRate": 0.276,
+          "qber": 0.11231884057971014
+        },
+        {
+          "seed": 24,
+          "kept": 526,
+          "errors": 55,
+          "keepRate": 0.263,
+          "qber": 0.10456273764258556
+        },
+        {
+          "seed": 25,
+          "kept": 536,
+          "errors": 40,
+          "keepRate": 0.268,
+          "qber": 0.07462686567164178
+        },
+        {
+          "seed": 26,
+          "kept": 550,
+          "errors": 44,
+          "keepRate": 0.275,
+          "qber": 0.08
+        },
+        {
+          "seed": 27,
+          "kept": 562,
+          "errors": 60,
+          "keepRate": 0.281,
+          "qber": 0.10676156583629894
+        },
+        {
+          "seed": 28,
+          "kept": 538,
+          "errors": 48,
+          "keepRate": 0.269,
+          "qber": 0.08921933085501858
+        },
+        {
+          "seed": 29,
+          "kept": 516,
+          "errors": 49,
+          "keepRate": 0.258,
+          "qber": 0.09496124031007752
+        },
+        {
+          "seed": 30,
+          "kept": 554,
+          "errors": 56,
+          "keepRate": 0.277,
+          "qber": 0.10108303249097472
+        },
+        {
+          "seed": 31,
+          "kept": 523,
+          "errors": 47,
+          "keepRate": 0.2615,
+          "qber": 0.08986615678776291
+        },
+        {
+          "seed": 32,
+          "kept": 516,
+          "errors": 37,
+          "keepRate": 0.258,
+          "qber": 0.07170542635658915
+        },
+        {
+          "seed": 33,
+          "kept": 567,
+          "errors": 47,
+          "keepRate": 0.2835,
+          "qber": 0.08289241622574955
+        },
+        {
+          "seed": 34,
+          "kept": 575,
+          "errors": 51,
+          "keepRate": 0.2875,
+          "qber": 0.08869565217391304
+        },
+        {
+          "seed": 35,
+          "kept": 582,
+          "errors": 55,
+          "keepRate": 0.291,
+          "qber": 0.09450171821305842
+        },
+        {
+          "seed": 36,
+          "kept": 578,
+          "errors": 55,
+          "keepRate": 0.289,
+          "qber": 0.09515570934256055
+        },
+        {
+          "seed": 37,
+          "kept": 574,
+          "errors": 44,
+          "keepRate": 0.287,
+          "qber": 0.07665505226480836
+        },
+        {
+          "seed": 38,
+          "kept": 545,
+          "errors": 52,
+          "keepRate": 0.2725,
+          "qber": 0.09541284403669725
+        },
+        {
+          "seed": 39,
+          "kept": 535,
+          "errors": 46,
+          "keepRate": 0.2675,
+          "qber": 0.08598130841121496
+        },
+        {
+          "seed": 40,
+          "kept": 563,
+          "errors": 52,
+          "keepRate": 0.2815,
+          "qber": 0.09236234458259325
+        },
+        {
+          "seed": 41,
+          "kept": 551,
+          "errors": 50,
+          "keepRate": 0.2755,
+          "qber": 0.09074410163339383
+        },
+        {
+          "seed": 42,
+          "kept": 556,
+          "errors": 46,
+          "keepRate": 0.278,
+          "qber": 0.08273381294964029
+        },
+        {
+          "seed": 43,
+          "kept": 540,
+          "errors": 47,
+          "keepRate": 0.27,
+          "qber": 0.08703703703703704
+        },
+        {
+          "seed": 44,
+          "kept": 530,
+          "errors": 45,
+          "keepRate": 0.265,
+          "qber": 0.08490566037735849
+        },
+        {
+          "seed": 45,
+          "kept": 536,
+          "errors": 51,
+          "keepRate": 0.268,
+          "qber": 0.09514925373134328
+        },
+        {
+          "seed": 46,
+          "kept": 551,
+          "errors": 61,
+          "keepRate": 0.2755,
+          "qber": 0.11070780399274047
+        },
+        {
+          "seed": 47,
+          "kept": 554,
+          "errors": 47,
+          "keepRate": 0.277,
+          "qber": 0.08483754512635379
+        },
+        {
+          "seed": 48,
+          "kept": 531,
+          "errors": 63,
+          "keepRate": 0.2655,
+          "qber": 0.11864406779661017
+        },
+        {
+          "seed": 49,
+          "kept": 580,
+          "errors": 54,
+          "keepRate": 0.29,
+          "qber": 0.09310344827586207
+        },
+        {
+          "seed": 50,
+          "kept": 532,
+          "errors": 50,
+          "keepRate": 0.266,
+          "qber": 0.09398496240601503
+        }
+      ]
+    },
+    {
+      "scenario": "eve-full",
+      "protocol": "BB84",
+      "eve": 1,
+      "noise": 0,
+      "keepRate": {
+        "mean": 0.49682999999999994,
+        "sd": 0.01071600462402106
+      },
+      "qber": {
+        "mean": 0.25097597377020553,
+        "sd": 0.013506564727120269
+      },
+      "keptBits": {
+        "mean": 993.66,
+        "sd": 21.432009248042128
+      },
+      "perRun": [
+        {
+          "seed": 1,
+          "kept": 977,
+          "errors": 240,
+          "keepRate": 0.4885,
+          "qber": 0.24564994882292732
+        },
+        {
+          "seed": 2,
+          "kept": 998,
+          "errors": 237,
+          "keepRate": 0.499,
+          "qber": 0.2374749498997996
+        },
+        {
+          "seed": 3,
+          "kept": 1004,
+          "errors": 268,
+          "keepRate": 0.502,
+          "qber": 0.26693227091633465
+        },
+        {
+          "seed": 4,
+          "kept": 1016,
+          "errors": 264,
+          "keepRate": 0.508,
+          "qber": 0.25984251968503935
+        },
+        {
+          "seed": 5,
+          "kept": 1004,
+          "errors": 265,
+          "keepRate": 0.502,
+          "qber": 0.2639442231075697
+        },
+        {
+          "seed": 6,
+          "kept": 974,
+          "errors": 226,
+          "keepRate": 0.487,
+          "qber": 0.23203285420944558
+        },
+        {
+          "seed": 7,
+          "kept": 984,
+          "errors": 249,
+          "keepRate": 0.492,
+          "qber": 0.2530487804878049
+        },
+        {
+          "seed": 8,
+          "kept": 1017,
+          "errors": 251,
+          "keepRate": 0.5085,
+          "qber": 0.24680432645034414
+        },
+        {
+          "seed": 9,
+          "kept": 1017,
+          "errors": 242,
+          "keepRate": 0.5085,
+          "qber": 0.23795476892822026
+        },
+        {
+          "seed": 10,
+          "kept": 1001,
+          "errors": 250,
+          "keepRate": 0.5005,
+          "qber": 0.24975024975024976
+        },
+        {
+          "seed": 11,
+          "kept": 974,
+          "errors": 233,
+          "keepRate": 0.487,
+          "qber": 0.23921971252566734
+        },
+        {
+          "seed": 12,
+          "kept": 996,
+          "errors": 255,
+          "keepRate": 0.498,
+          "qber": 0.2560240963855422
+        },
+        {
+          "seed": 13,
+          "kept": 968,
+          "errors": 232,
+          "keepRate": 0.484,
+          "qber": 0.2396694214876033
+        },
+        {
+          "seed": 14,
+          "kept": 965,
+          "errors": 227,
+          "keepRate": 0.4825,
+          "qber": 0.23523316062176167
+        },
+        {
+          "seed": 15,
+          "kept": 982,
+          "errors": 234,
+          "keepRate": 0.491,
+          "qber": 0.23828920570264767
+        },
+        {
+          "seed": 16,
+          "kept": 965,
+          "errors": 243,
+          "keepRate": 0.4825,
+          "qber": 0.25181347150259065
+        },
+        {
+          "seed": 17,
+          "kept": 1025,
+          "errors": 246,
+          "keepRate": 0.5125,
+          "qber": 0.24
+        },
+        {
+          "seed": 18,
+          "kept": 993,
+          "errors": 233,
+          "keepRate": 0.4965,
+          "qber": 0.23464249748237664
+        },
+        {
+          "seed": 19,
+          "kept": 1004,
+          "errors": 257,
+          "keepRate": 0.502,
+          "qber": 0.2559760956175299
+        },
+        {
+          "seed": 20,
+          "kept": 976,
+          "errors": 247,
+          "keepRate": 0.488,
+          "qber": 0.2530737704918033
+        },
+        {
+          "seed": 21,
+          "kept": 995,
+          "errors": 272,
+          "keepRate": 0.4975,
+          "qber": 0.2733668341708543
+        },
+        {
+          "seed": 22,
+          "kept": 988,
+          "errors": 258,
+          "keepRate": 0.494,
+          "qber": 0.2611336032388664
+        },
+        {
+          "seed": 23,
+          "kept": 1016,
+          "errors": 257,
+          "keepRate": 0.508,
+          "qber": 0.2529527559055118
+        },
+        {
+          "seed": 24,
+          "kept": 966,
+          "errors": 259,
+          "keepRate": 0.483,
+          "qber": 0.26811594202898553
+        },
+        {
+          "seed": 25,
+          "kept": 1004,
+          "errors": 269,
+          "keepRate": 0.502,
+          "qber": 0.2679282868525896
+        },
+        {
+          "seed": 26,
+          "kept": 1027,
+          "errors": 242,
+          "keepRate": 0.5135,
+          "qber": 0.23563777994157742
+        },
+        {
+          "seed": 27,
+          "kept": 1003,
+          "errors": 246,
+          "keepRate": 0.5015,
+          "qber": 0.2452642073778664
+        },
+        {
+          "seed": 28,
+          "kept": 1006,
+          "errors": 242,
+          "keepRate": 0.503,
+          "qber": 0.24055666003976142
+        },
+        {
+          "seed": 29,
+          "kept": 1019,
+          "errors": 251,
+          "keepRate": 0.5095,
+          "qber": 0.2463199214916585
+        },
+        {
+          "seed": 30,
+          "kept": 956,
+          "errors": 233,
+          "keepRate": 0.478,
+          "qber": 0.24372384937238495
+        },
+        {
+          "seed": 31,
+          "kept": 1017,
+          "errors": 250,
+          "keepRate": 0.5085,
+          "qber": 0.24582104228121926
+        },
+        {
+          "seed": 32,
+          "kept": 1031,
+          "errors": 296,
+          "keepRate": 0.5155,
+          "qber": 0.2870999030067895
+        },
+        {
+          "seed": 33,
+          "kept": 971,
+          "errors": 241,
+          "keepRate": 0.4855,
+          "qber": 0.2481977342945417
+        },
+        {
+          "seed": 34,
+          "kept": 1017,
+          "errors": 248,
+          "keepRate": 0.5085,
+          "qber": 0.24385447394296952
+        },
+        {
+          "seed": 35,
+          "kept": 984,
+          "errors": 247,
+          "keepRate": 0.492,
+          "qber": 0.25101626016260165
+        },
+        {
+          "seed": 36,
+          "kept": 995,
+          "errors": 249,
+          "keepRate": 0.4975,
+          "qber": 0.25025125628140704
+        },
+        {
+          "seed": 37,
+          "kept": 970,
+          "errors": 215,
+          "keepRate": 0.485,
+          "qber": 0.22164948453608246
+        },
+        {
+          "seed": 38,
+          "kept": 997,
+          "errors": 264,
+          "keepRate": 0.4985,
+          "qber": 0.26479438314944836
+        },
+        {
+          "seed": 39,
+          "kept": 997,
+          "errors": 263,
+          "keepRate": 0.4985,
+          "qber": 0.2637913741223671
+        },
+        {
+          "seed": 40,
+          "kept": 983,
+          "errors": 251,
+          "keepRate": 0.4915,
+          "qber": 0.25534079348931843
+        },
+        {
+          "seed": 41,
+          "kept": 1024,
+          "errors": 267,
+          "keepRate": 0.512,
+          "qber": 0.2607421875
+        },
+        {
+          "seed": 42,
+          "kept": 945,
+          "errors": 221,
+          "keepRate": 0.4725,
+          "qber": 0.23386243386243386
+        },
+        {
+          "seed": 43,
+          "kept": 961,
+          "errors": 258,
+          "keepRate": 0.4805,
+          "qber": 0.2684703433922997
+        },
+        {
+          "seed": 44,
+          "kept": 974,
+          "errors": 252,
+          "keepRate": 0.487,
+          "qber": 0.2587268993839836
+        },
+        {
+          "seed": 45,
+          "kept": 986,
+          "errors": 231,
+          "keepRate": 0.493,
+          "qber": 0.23427991886409735
+        },
+        {
+          "seed": 46,
+          "kept": 1023,
+          "errors": 265,
+          "keepRate": 0.5115,
+          "qber": 0.2590420332355816
+        },
+        {
+          "seed": 47,
+          "kept": 1008,
+          "errors": 270,
+          "keepRate": 0.504,
+          "qber": 0.26785714285714285
+        },
+        {
+          "seed": 48,
+          "kept": 976,
+          "errors": 240,
+          "keepRate": 0.488,
+          "qber": 0.2459016393442623
+        },
+        {
+          "seed": 49,
+          "kept": 1021,
+          "errors": 243,
+          "keepRate": 0.5105,
+          "qber": 0.23800195886385897
+        },
+        {
+          "seed": 50,
+          "kept": 983,
+          "errors": 273,
+          "keepRate": 0.4915,
+          "qber": 0.2777212614445575
+        }
+      ]
+    },
+    {
+      "scenario": "eve-full",
+      "protocol": "B92",
+      "eve": 1,
+      "noise": 0,
+      "keepRate": {
+        "mean": 0.3765800000000001,
+        "sd": 0.0097370321925301
+      },
+      "qber": {
+        "mean": 0.33253685994642246,
+        "sd": 0.014899678451239413
+      },
+      "keptBits": {
+        "mean": 753.16,
+        "sd": 19.47406438506018
+      },
+      "perRun": [
+        {
+          "seed": 1,
+          "kept": 732,
+          "errors": 252,
+          "keepRate": 0.366,
+          "qber": 0.3442622950819672
+        },
+        {
+          "seed": 2,
+          "kept": 750,
+          "errors": 261,
+          "keepRate": 0.375,
+          "qber": 0.348
+        },
+        {
+          "seed": 3,
+          "kept": 736,
+          "errors": 232,
+          "keepRate": 0.368,
+          "qber": 0.31521739130434784
+        },
+        {
+          "seed": 4,
+          "kept": 740,
+          "errors": 241,
+          "keepRate": 0.37,
+          "qber": 0.3256756756756757
+        },
+        {
+          "seed": 5,
+          "kept": 755,
+          "errors": 241,
+          "keepRate": 0.3775,
+          "qber": 0.31920529801324504
+        },
+        {
+          "seed": 6,
+          "kept": 781,
+          "errors": 254,
+          "keepRate": 0.3905,
+          "qber": 0.32522407170294493
+        },
+        {
+          "seed": 7,
+          "kept": 760,
+          "errors": 257,
+          "keepRate": 0.38,
+          "qber": 0.3381578947368421
+        },
+        {
+          "seed": 8,
+          "kept": 719,
+          "errors": 242,
+          "keepRate": 0.3595,
+          "qber": 0.33657858136300417
+        },
+        {
+          "seed": 9,
+          "kept": 775,
+          "errors": 270,
+          "keepRate": 0.3875,
+          "qber": 0.34838709677419355
+        },
+        {
+          "seed": 10,
+          "kept": 737,
+          "errors": 242,
+          "keepRate": 0.3685,
+          "qber": 0.3283582089552239
+        },
+        {
+          "seed": 11,
+          "kept": 733,
+          "errors": 255,
+          "keepRate": 0.3665,
+          "qber": 0.3478854024556617
+        },
+        {
+          "seed": 12,
+          "kept": 774,
+          "errors": 241,
+          "keepRate": 0.387,
+          "qber": 0.31136950904392763
+        },
+        {
+          "seed": 13,
+          "kept": 772,
+          "errors": 260,
+          "keepRate": 0.386,
+          "qber": 0.33678756476683935
+        },
+        {
+          "seed": 14,
+          "kept": 770,
+          "errors": 245,
+          "keepRate": 0.385,
+          "qber": 0.3181818181818182
+        },
+        {
+          "seed": 15,
+          "kept": 781,
+          "errors": 256,
+          "keepRate": 0.3905,
+          "qber": 0.32778489116517284
+        },
+        {
+          "seed": 16,
+          "kept": 702,
+          "errors": 228,
+          "keepRate": 0.351,
+          "qber": 0.3247863247863248
+        },
+        {
+          "seed": 17,
+          "kept": 741,
+          "errors": 227,
+          "keepRate": 0.3705,
+          "qber": 0.30634278002699056
+        },
+        {
+          "seed": 18,
+          "kept": 773,
+          "errors": 260,
+          "keepRate": 0.3865,
+          "qber": 0.33635187580853815
+        },
+        {
+          "seed": 19,
+          "kept": 770,
+          "errors": 246,
+          "keepRate": 0.385,
+          "qber": 0.3194805194805195
+        },
+        {
+          "seed": 20,
+          "kept": 757,
+          "errors": 256,
+          "keepRate": 0.3785,
+          "qber": 0.3381770145310436
+        },
+        {
+          "seed": 21,
+          "kept": 773,
+          "errors": 261,
+          "keepRate": 0.3865,
+          "qber": 0.33764553686934023
+        },
+        {
+          "seed": 22,
+          "kept": 759,
+          "errors": 261,
+          "keepRate": 0.3795,
+          "qber": 0.3438735177865613
+        },
+        {
+          "seed": 23,
+          "kept": 737,
+          "errors": 248,
+          "keepRate": 0.3685,
+          "qber": 0.33649932157394846
+        },
+        {
+          "seed": 24,
+          "kept": 733,
+          "errors": 256,
+          "keepRate": 0.3665,
+          "qber": 0.34924965893587995
+        },
+        {
+          "seed": 25,
+          "kept": 742,
+          "errors": 252,
+          "keepRate": 0.371,
+          "qber": 0.33962264150943394
+        },
+        {
+          "seed": 26,
+          "kept": 743,
+          "errors": 260,
+          "keepRate": 0.3715,
+          "qber": 0.34993270524899056
+        },
+        {
+          "seed": 27,
+          "kept": 749,
+          "errors": 235,
+          "keepRate": 0.3745,
+          "qber": 0.3137516688918558
+        },
+        {
+          "seed": 28,
+          "kept": 754,
+          "errors": 246,
+          "keepRate": 0.377,
+          "qber": 0.32625994694960214
+        },
+        {
+          "seed": 29,
+          "kept": 757,
+          "errors": 255,
+          "keepRate": 0.3785,
+          "qber": 0.3368560105680317
+        },
+        {
+          "seed": 30,
+          "kept": 730,
+          "errors": 257,
+          "keepRate": 0.365,
+          "qber": 0.35205479452054794
+        },
+        {
+          "seed": 31,
+          "kept": 715,
+          "errors": 220,
+          "keepRate": 0.3575,
+          "qber": 0.3076923076923077
+        },
+        {
+          "seed": 32,
+          "kept": 761,
+          "errors": 252,
+          "keepRate": 0.3805,
+          "qber": 0.3311432325886991
+        },
+        {
+          "seed": 33,
+          "kept": 766,
+          "errors": 245,
+          "keepRate": 0.383,
+          "qber": 0.3198433420365535
+        },
+        {
+          "seed": 34,
+          "kept": 771,
+          "errors": 249,
+          "keepRate": 0.3855,
+          "qber": 0.3229571984435798
+        },
+        {
+          "seed": 35,
+          "kept": 760,
+          "errors": 272,
+          "keepRate": 0.38,
+          "qber": 0.35789473684210527
+        },
+        {
+          "seed": 36,
+          "kept": 782,
+          "errors": 269,
+          "keepRate": 0.391,
+          "qber": 0.34398976982097185
+        },
+        {
+          "seed": 37,
+          "kept": 786,
+          "errors": 253,
+          "keepRate": 0.393,
+          "qber": 0.32188295165394404
+        },
+        {
+          "seed": 38,
+          "kept": 758,
+          "errors": 253,
+          "keepRate": 0.379,
+          "qber": 0.3337730870712401
+        },
+        {
+          "seed": 39,
+          "kept": 722,
+          "errors": 245,
+          "keepRate": 0.361,
+          "qber": 0.33933518005540164
+        },
+        {
+          "seed": 40,
+          "kept": 734,
+          "errors": 252,
+          "keepRate": 0.367,
+          "qber": 0.34332425068119893
+        },
+        {
+          "seed": 41,
+          "kept": 745,
+          "errors": 272,
+          "keepRate": 0.3725,
+          "qber": 0.3651006711409396
+        },
+        {
+          "seed": 42,
+          "kept": 765,
+          "errors": 256,
+          "keepRate": 0.3825,
+          "qber": 0.33464052287581697
+        },
+        {
+          "seed": 43,
+          "kept": 757,
+          "errors": 241,
+          "keepRate": 0.3785,
+          "qber": 0.31836195508586523
+        },
+        {
+          "seed": 44,
+          "kept": 752,
+          "errors": 239,
+          "keepRate": 0.376,
+          "qber": 0.3178191489361702
+        },
+        {
+          "seed": 45,
+          "kept": 759,
+          "errors": 244,
+          "keepRate": 0.3795,
+          "qber": 0.3214756258234519
+        },
+        {
+          "seed": 46,
+          "kept": 741,
+          "errors": 243,
+          "keepRate": 0.3705,
+          "qber": 0.32793522267206476
+        },
+        {
+          "seed": 47,
+          "kept": 781,
+          "errors": 233,
+          "keepRate": 0.3905,
+          "qber": 0.29833546734955185
+        },
+        {
+          "seed": 48,
+          "kept": 736,
+          "errors": 259,
+          "keepRate": 0.368,
+          "qber": 0.35190217391304346
+        },
+        {
+          "seed": 49,
+          "kept": 776,
+          "errors": 282,
+          "keepRate": 0.388,
+          "qber": 0.3634020618556701
+        },
+        {
+          "seed": 50,
+          "kept": 756,
+          "errors": 245,
+          "keepRate": 0.378,
+          "qber": 0.32407407407407407
+        }
+      ]
+    },
+    {
+      "scenario": "eve-full+noise-5pct",
+      "protocol": "BB84",
+      "eve": 1,
+      "noise": 0.05,
+      "keepRate": {
+        "mean": 0.49927000000000005,
+        "sd": 0.01128128755858975
+      },
+      "qber": {
+        "mean": 0.27828396547365974,
+        "sd": 0.014927228590223374
+      },
+      "keptBits": {
+        "mean": 998.54,
+        "sd": 22.5625751171795
+      },
+      "perRun": [
+        {
+          "seed": 1,
+          "kept": 1024,
+          "errors": 282,
+          "keepRate": 0.512,
+          "qber": 0.275390625
+        },
+        {
+          "seed": 2,
+          "kept": 1003,
+          "errors": 308,
+          "keepRate": 0.5015,
+          "qber": 0.3070787637088734
+        },
+        {
+          "seed": 3,
+          "kept": 1015,
+          "errors": 304,
+          "keepRate": 0.5075,
+          "qber": 0.2995073891625616
+        },
+        {
+          "seed": 4,
+          "kept": 1002,
+          "errors": 292,
+          "keepRate": 0.501,
+          "qber": 0.29141716566866266
+        },
+        {
+          "seed": 5,
+          "kept": 984,
+          "errors": 269,
+          "keepRate": 0.492,
+          "qber": 0.2733739837398374
+        },
+        {
+          "seed": 6,
+          "kept": 1014,
+          "errors": 287,
+          "keepRate": 0.507,
+          "qber": 0.28303747534516766
+        },
+        {
+          "seed": 7,
+          "kept": 1009,
+          "errors": 283,
+          "keepRate": 0.5045,
+          "qber": 0.2804757185332012
+        },
+        {
+          "seed": 8,
+          "kept": 995,
+          "errors": 279,
+          "keepRate": 0.4975,
+          "qber": 0.2804020100502513
+        },
+        {
+          "seed": 9,
+          "kept": 1001,
+          "errors": 279,
+          "keepRate": 0.5005,
+          "qber": 0.2787212787212787
+        },
+        {
+          "seed": 10,
+          "kept": 1037,
+          "errors": 294,
+          "keepRate": 0.5185,
+          "qber": 0.28351012536162007
+        },
+        {
+          "seed": 11,
+          "kept": 989,
+          "errors": 257,
+          "keepRate": 0.4945,
+          "qber": 0.25985844287158744
+        },
+        {
+          "seed": 12,
+          "kept": 1012,
+          "errors": 257,
+          "keepRate": 0.506,
+          "qber": 0.25395256916996045
+        },
+        {
+          "seed": 13,
+          "kept": 968,
+          "errors": 286,
+          "keepRate": 0.484,
+          "qber": 0.29545454545454547
+        },
+        {
+          "seed": 14,
+          "kept": 966,
+          "errors": 276,
+          "keepRate": 0.483,
+          "qber": 0.2857142857142857
+        },
+        {
+          "seed": 15,
+          "kept": 984,
+          "errors": 272,
+          "keepRate": 0.492,
+          "qber": 0.2764227642276423
+        },
+        {
+          "seed": 16,
+          "kept": 972,
+          "errors": 306,
+          "keepRate": 0.486,
+          "qber": 0.3148148148148148
+        },
+        {
+          "seed": 17,
+          "kept": 1018,
+          "errors": 309,
+          "keepRate": 0.509,
+          "qber": 0.30353634577603145
+        },
+        {
+          "seed": 18,
+          "kept": 990,
+          "errors": 264,
+          "keepRate": 0.495,
+          "qber": 0.26666666666666666
+        },
+        {
+          "seed": 19,
+          "kept": 980,
+          "errors": 275,
+          "keepRate": 0.49,
+          "qber": 0.28061224489795916
+        },
+        {
+          "seed": 20,
+          "kept": 1028,
+          "errors": 287,
+          "keepRate": 0.514,
+          "qber": 0.2791828793774319
+        },
+        {
+          "seed": 21,
+          "kept": 1044,
+          "errors": 274,
+          "keepRate": 0.522,
+          "qber": 0.2624521072796935
+        },
+        {
+          "seed": 22,
+          "kept": 975,
+          "errors": 238,
+          "keepRate": 0.4875,
+          "qber": 0.2441025641025641
+        },
+        {
+          "seed": 23,
+          "kept": 998,
+          "errors": 273,
+          "keepRate": 0.499,
+          "qber": 0.27354709418837675
+        },
+        {
+          "seed": 24,
+          "kept": 1000,
+          "errors": 301,
+          "keepRate": 0.5,
+          "qber": 0.301
+        },
+        {
+          "seed": 25,
+          "kept": 1047,
+          "errors": 276,
+          "keepRate": 0.5235,
+          "qber": 0.2636103151862464
+        },
+        {
+          "seed": 26,
+          "kept": 1021,
+          "errors": 289,
+          "keepRate": 0.5105,
+          "qber": 0.28305582761998044
+        },
+        {
+          "seed": 27,
+          "kept": 970,
+          "errors": 259,
+          "keepRate": 0.485,
+          "qber": 0.2670103092783505
+        },
+        {
+          "seed": 28,
+          "kept": 1025,
+          "errors": 290,
+          "keepRate": 0.5125,
+          "qber": 0.28292682926829266
+        },
+        {
+          "seed": 29,
+          "kept": 999,
+          "errors": 251,
+          "keepRate": 0.4995,
+          "qber": 0.25125125125125125
+        },
+        {
+          "seed": 30,
+          "kept": 988,
+          "errors": 268,
+          "keepRate": 0.494,
+          "qber": 0.27125506072874495
+        },
+        {
+          "seed": 31,
+          "kept": 995,
+          "errors": 256,
+          "keepRate": 0.4975,
+          "qber": 0.25728643216080405
+        },
+        {
+          "seed": 32,
+          "kept": 1005,
+          "errors": 291,
+          "keepRate": 0.5025,
+          "qber": 0.28955223880597014
+        },
+        {
+          "seed": 33,
+          "kept": 994,
+          "errors": 286,
+          "keepRate": 0.497,
+          "qber": 0.28772635814889336
+        },
+        {
+          "seed": 34,
+          "kept": 984,
+          "errors": 270,
+          "keepRate": 0.492,
+          "qber": 0.27439024390243905
+        },
+        {
+          "seed": 35,
+          "kept": 959,
+          "errors": 243,
+          "keepRate": 0.4795,
+          "qber": 0.2533889468196038
+        },
+        {
+          "seed": 36,
+          "kept": 1004,
+          "errors": 294,
+          "keepRate": 0.502,
+          "qber": 0.29282868525896416
+        },
+        {
+          "seed": 37,
+          "kept": 1008,
+          "errors": 263,
+          "keepRate": 0.504,
+          "qber": 0.26091269841269843
+        },
+        {
+          "seed": 38,
+          "kept": 988,
+          "errors": 274,
+          "keepRate": 0.494,
+          "qber": 0.2773279352226721
+        },
+        {
+          "seed": 39,
+          "kept": 1004,
+          "errors": 298,
+          "keepRate": 0.502,
+          "qber": 0.2968127490039841
+        },
+        {
+          "seed": 40,
+          "kept": 1032,
+          "errors": 293,
+          "keepRate": 0.516,
+          "qber": 0.28391472868217055
+        },
+        {
+          "seed": 41,
+          "kept": 1024,
+          "errors": 269,
+          "keepRate": 0.512,
+          "qber": 0.2626953125
+        },
+        {
+          "seed": 42,
+          "kept": 983,
+          "errors": 271,
+          "keepRate": 0.4915,
+          "qber": 0.27568667344862663
+        },
+        {
+          "seed": 43,
+          "kept": 994,
+          "errors": 293,
+          "keepRate": 0.497,
+          "qber": 0.2947686116700201
+        },
+        {
+          "seed": 44,
+          "kept": 951,
+          "errors": 258,
+          "keepRate": 0.4755,
+          "qber": 0.27129337539432175
+        },
+        {
+          "seed": 45,
+          "kept": 1014,
+          "errors": 286,
+          "keepRate": 0.507,
+          "qber": 0.28205128205128205
+        },
+        {
+          "seed": 46,
+          "kept": 997,
+          "errors": 279,
+          "keepRate": 0.4985,
+          "qber": 0.279839518555667
+        },
+        {
+          "seed": 47,
+          "kept": 948,
+          "errors": 257,
+          "keepRate": 0.474,
+          "qber": 0.27109704641350213
+        },
+        {
+          "seed": 48,
+          "kept": 973,
+          "errors": 273,
+          "keepRate": 0.4865,
+          "qber": 0.2805755395683453
+        },
+        {
+          "seed": 49,
+          "kept": 1010,
+          "errors": 276,
+          "keepRate": 0.505,
+          "qber": 0.2732673267326733
+        },
+        {
+          "seed": 50,
+          "kept": 1002,
+          "errors": 280,
+          "keepRate": 0.501,
+          "qber": 0.27944111776447106
+        }
+      ]
+    },
+    {
+      "scenario": "eve-full+noise-5pct",
+      "protocol": "B92",
+      "eve": 1,
+      "noise": 0.05,
+      "keepRate": {
+        "mean": 0.38711999999999996,
+        "sd": 0.011878019487219893
+      },
+      "qber": {
+        "mean": 0.35686031243536237,
+        "sd": 0.015072371883266884
+      },
+      "keptBits": {
+        "mean": 774.24,
+        "sd": 23.756038974439782
+      },
+      "perRun": [
+        {
+          "seed": 1,
+          "kept": 749,
+          "errors": 269,
+          "keepRate": 0.3745,
+          "qber": 0.3591455273698264
+        },
+        {
+          "seed": 2,
+          "kept": 764,
+          "errors": 246,
+          "keepRate": 0.382,
+          "qber": 0.3219895287958115
+        },
+        {
+          "seed": 3,
+          "kept": 741,
+          "errors": 251,
+          "keepRate": 0.3705,
+          "qber": 0.33873144399460187
+        },
+        {
+          "seed": 4,
+          "kept": 776,
+          "errors": 280,
+          "keepRate": 0.388,
+          "qber": 0.36082474226804123
+        },
+        {
+          "seed": 5,
+          "kept": 752,
+          "errors": 257,
+          "keepRate": 0.376,
+          "qber": 0.34175531914893614
+        },
+        {
+          "seed": 6,
+          "kept": 768,
+          "errors": 289,
+          "keepRate": 0.384,
+          "qber": 0.3763020833333333
+        },
+        {
+          "seed": 7,
+          "kept": 768,
+          "errors": 288,
+          "keepRate": 0.384,
+          "qber": 0.375
+        },
+        {
+          "seed": 8,
+          "kept": 817,
+          "errors": 282,
+          "keepRate": 0.4085,
+          "qber": 0.34516523867809057
+        },
+        {
+          "seed": 9,
+          "kept": 790,
+          "errors": 282,
+          "keepRate": 0.395,
+          "qber": 0.3569620253164557
+        },
+        {
+          "seed": 10,
+          "kept": 798,
+          "errors": 304,
+          "keepRate": 0.399,
+          "qber": 0.38095238095238093
+        },
+        {
+          "seed": 11,
+          "kept": 800,
+          "errors": 286,
+          "keepRate": 0.4,
+          "qber": 0.3575
+        },
+        {
+          "seed": 12,
+          "kept": 735,
+          "errors": 283,
+          "keepRate": 0.3675,
+          "qber": 0.38503401360544215
+        },
+        {
+          "seed": 13,
+          "kept": 769,
+          "errors": 266,
+          "keepRate": 0.3845,
+          "qber": 0.3459037711313394
+        },
+        {
+          "seed": 14,
+          "kept": 773,
+          "errors": 276,
+          "keepRate": 0.3865,
+          "qber": 0.35705045278137126
+        },
+        {
+          "seed": 15,
+          "kept": 814,
+          "errors": 294,
+          "keepRate": 0.407,
+          "qber": 0.36117936117936117
+        },
+        {
+          "seed": 16,
+          "kept": 800,
+          "errors": 273,
+          "keepRate": 0.4,
+          "qber": 0.34125
+        },
+        {
+          "seed": 17,
+          "kept": 743,
+          "errors": 251,
+          "keepRate": 0.3715,
+          "qber": 0.33781965006729475
+        },
+        {
+          "seed": 18,
+          "kept": 800,
+          "errors": 286,
+          "keepRate": 0.4,
+          "qber": 0.3575
+        },
+        {
+          "seed": 19,
+          "kept": 771,
+          "errors": 264,
+          "keepRate": 0.3855,
+          "qber": 0.3424124513618677
+        },
+        {
+          "seed": 20,
+          "kept": 769,
+          "errors": 254,
+          "keepRate": 0.3845,
+          "qber": 0.33029908972691807
+        },
+        {
+          "seed": 21,
+          "kept": 768,
+          "errors": 280,
+          "keepRate": 0.384,
+          "qber": 0.3645833333333333
+        },
+        {
+          "seed": 22,
+          "kept": 766,
+          "errors": 282,
+          "keepRate": 0.383,
+          "qber": 0.3681462140992167
+        },
+        {
+          "seed": 23,
+          "kept": 813,
+          "errors": 293,
+          "keepRate": 0.4065,
+          "qber": 0.36039360393603936
+        },
+        {
+          "seed": 24,
+          "kept": 772,
+          "errors": 274,
+          "keepRate": 0.386,
+          "qber": 0.3549222797927461
+        },
+        {
+          "seed": 25,
+          "kept": 803,
+          "errors": 299,
+          "keepRate": 0.4015,
+          "qber": 0.3723536737235367
+        },
+        {
+          "seed": 26,
+          "kept": 770,
+          "errors": 272,
+          "keepRate": 0.385,
+          "qber": 0.35324675324675325
+        },
+        {
+          "seed": 27,
+          "kept": 754,
+          "errors": 256,
+          "keepRate": 0.377,
+          "qber": 0.3395225464190981
+        },
+        {
+          "seed": 28,
+          "kept": 765,
+          "errors": 258,
+          "keepRate": 0.3825,
+          "qber": 0.33725490196078434
+        },
+        {
+          "seed": 29,
+          "kept": 746,
+          "errors": 263,
+          "keepRate": 0.373,
+          "qber": 0.35254691689008044
+        },
+        {
+          "seed": 30,
+          "kept": 780,
+          "errors": 279,
+          "keepRate": 0.39,
+          "qber": 0.3576923076923077
+        },
+        {
+          "seed": 31,
+          "kept": 774,
+          "errors": 273,
+          "keepRate": 0.387,
+          "qber": 0.35271317829457366
+        },
+        {
+          "seed": 32,
+          "kept": 769,
+          "errors": 273,
+          "keepRate": 0.3845,
+          "qber": 0.3550065019505852
+        },
+        {
+          "seed": 33,
+          "kept": 779,
+          "errors": 293,
+          "keepRate": 0.3895,
+          "qber": 0.3761232349165597
+        },
+        {
+          "seed": 34,
+          "kept": 789,
+          "errors": 287,
+          "keepRate": 0.3945,
+          "qber": 0.3637515842839037
+        },
+        {
+          "seed": 35,
+          "kept": 778,
+          "errors": 271,
+          "keepRate": 0.389,
+          "qber": 0.34832904884318766
+        },
+        {
+          "seed": 36,
+          "kept": 774,
+          "errors": 291,
+          "keepRate": 0.387,
+          "qber": 0.375968992248062
+        },
+        {
+          "seed": 37,
+          "kept": 771,
+          "errors": 269,
+          "keepRate": 0.3855,
+          "qber": 0.34889753566796367
+        },
+        {
+          "seed": 38,
+          "kept": 725,
+          "errors": 245,
+          "keepRate": 0.3625,
+          "qber": 0.33793103448275863
+        },
+        {
+          "seed": 39,
+          "kept": 772,
+          "errors": 297,
+          "keepRate": 0.386,
+          "qber": 0.38471502590673573
+        },
+        {
+          "seed": 40,
+          "kept": 803,
+          "errors": 288,
+          "keepRate": 0.4015,
+          "qber": 0.3586550435865504
+        },
+        {
+          "seed": 41,
+          "kept": 766,
+          "errors": 290,
+          "keepRate": 0.383,
+          "qber": 0.3785900783289817
+        },
+        {
+          "seed": 42,
+          "kept": 751,
+          "errors": 258,
+          "keepRate": 0.3755,
+          "qber": 0.34354194407456723
+        },
+        {
+          "seed": 43,
+          "kept": 746,
+          "errors": 262,
+          "keepRate": 0.373,
+          "qber": 0.3512064343163539
+        },
+        {
+          "seed": 44,
+          "kept": 757,
+          "errors": 252,
+          "keepRate": 0.3785,
+          "qber": 0.332892998678996
+        },
+        {
+          "seed": 45,
+          "kept": 731,
+          "errors": 268,
+          "keepRate": 0.3655,
+          "qber": 0.36662106703146374
+        },
+        {
+          "seed": 46,
+          "kept": 759,
+          "errors": 267,
+          "keepRate": 0.3795,
+          "qber": 0.35177865612648224
+        },
+        {
+          "seed": 47,
+          "kept": 805,
+          "errors": 299,
+          "keepRate": 0.4025,
+          "qber": 0.37142857142857144
+        },
+        {
+          "seed": 48,
+          "kept": 790,
+          "errors": 290,
+          "keepRate": 0.395,
+          "qber": 0.3670886075949367
+        },
+        {
+          "seed": 49,
+          "kept": 821,
+          "errors": 310,
+          "keepRate": 0.4105,
+          "qber": 0.37758830694275275
+        },
+        {
+          "seed": 50,
+          "kept": 818,
+          "errors": 300,
+          "keepRate": 0.409,
+          "qber": 0.36674816625916873
+        }
+      ]
+    }
+  ],
+  "noiseSweep": [
+    {
+      "protocol": "BB84",
+      "noise": 0,
+      "keepRate": {
+        "mean": 0.49718,
+        "sd": 0.01071226647639165
+      },
+      "qber": {
+        "mean": 0,
+        "sd": 0
+      }
+    },
+    {
+      "protocol": "B92",
+      "noise": 0,
+      "keepRate": {
+        "mean": 0.2481,
+        "sd": 0.008541017479892943
+      },
+      "qber": {
+        "mean": 0,
+        "sd": 0
+      }
+    },
+    {
+      "protocol": "BB84",
+      "noise": 0.02,
+      "keepRate": {
+        "mean": 0.49884999999999985,
+        "sd": 0.012776433183715992
+      },
+      "qber": {
+        "mean": 0.021156284884648192,
+        "sd": 0.005094578859995547
+      }
+    },
+    {
+      "protocol": "B92",
+      "noise": 0.02,
+      "keepRate": {
+        "mean": 0.25917999999999997,
+        "sd": 0.00908787036412284
+      },
+      "qber": {
+        "mean": 0.039099310207934196,
+        "sd": 0.00790409891557895
+      }
+    },
+    {
+      "protocol": "BB84",
+      "noise": 0.04,
+      "keepRate": {
+        "mean": 0.49884999999999985,
+        "sd": 0.012776433183715992
+      },
+      "qber": {
+        "mean": 0.041573046575492996,
+        "sd": 0.007136634213523663
+      }
+    },
+    {
+      "protocol": "B92",
+      "noise": 0.04,
+      "keepRate": {
+        "mean": 0.26910000000000006,
+        "sd": 0.008838690456147436
+      },
+      "qber": {
+        "mean": 0.07456108096727564,
+        "sd": 0.010420344667214263
+      }
+    },
+    {
+      "protocol": "BB84",
+      "noise": 0.06,
+      "keepRate": {
+        "mean": 0.49884999999999985,
+        "sd": 0.012776433183715992
+      },
+      "qber": {
+        "mean": 0.062478361879441016,
+        "sd": 0.008212795675469056
+      }
+    },
+    {
+      "protocol": "B92",
+      "noise": 0.06,
+      "keepRate": {
+        "mean": 0.2788100000000001,
+        "sd": 0.009518451468981006
+      },
+      "qber": {
+        "mean": 0.10674517787734215,
+        "sd": 0.01072570873608249
+      }
+    },
+    {
+      "protocol": "BB84",
+      "noise": 0.08,
+      "keepRate": {
+        "mean": 0.49884999999999985,
+        "sd": 0.012776433183715992
+      },
+      "qber": {
+        "mean": 0.08248414054108105,
+        "sd": 0.007987122332292143
+      }
+    },
+    {
+      "protocol": "B92",
+      "noise": 0.08,
+      "keepRate": {
+        "mean": 0.28918,
+        "sd": 0.009408940602708998
+      },
+      "qber": {
+        "mean": 0.13879118092110418,
+        "sd": 0.012662021272877263
+      }
+    },
+    {
+      "protocol": "BB84",
+      "noise": 0.1,
+      "keepRate": {
+        "mean": 0.49884999999999985,
+        "sd": 0.012776433183715992
+      },
+      "qber": {
+        "mean": 0.10228562557607056,
+        "sd": 0.00846337055043987
+      }
+    },
+    {
+      "protocol": "B92",
+      "noise": 0.1,
+      "keepRate": {
+        "mean": 0.29911,
+        "sd": 0.008765825339210854
+      },
+      "qber": {
+        "mean": 0.16743922804405137,
+        "sd": 0.013873361442745456
+      }
+    },
+    {
+      "protocol": "BB84",
+      "noise": 0.15,
+      "keepRate": {
+        "mean": 0.49884999999999985,
+        "sd": 0.012776433183715992
+      },
+      "qber": {
+        "mean": 0.15300856445983754,
+        "sd": 0.009538765908743653
+      }
+    },
+    {
+      "protocol": "B92",
+      "noise": 0.15,
+      "keepRate": {
+        "mean": 0.32409000000000004,
+        "sd": 0.007956315678985694
+      },
+      "qber": {
+        "mean": 0.23164661933161582,
+        "sd": 0.016056304749995094
+      }
+    },
+    {
+      "protocol": "BB84",
+      "noise": 0.2,
+      "keepRate": {
+        "mean": 0.49884999999999985,
+        "sd": 0.012776433183715992
+      },
+      "qber": {
+        "mean": 0.201478393633176,
+        "sd": 0.010758027358149349
+      }
+    },
+    {
+      "protocol": "B92",
+      "noise": 0.2,
+      "keepRate": {
+        "mean": 0.34908000000000017,
+        "sd": 0.007708569310600141
+      },
+      "qber": {
+        "mean": 0.28663711074880327,
+        "sd": 0.01740748168983178
+      }
+    }
+  ]
+}

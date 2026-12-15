@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Part 3 · B92 vs BB84 — 3D simulation</title>
+<style>
+  :root {
+    --bg: #050608; --card: rgba(18, 21, 28, 0.86); --line: rgba(255, 255, 255, 0.12);
+    --text: #e9ecf2; --dim: #8c93a3; --orange: #f0a35e; --blue: #8fb0ea; --red: #e46a5e; --green: #7fd1a0;
+    --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+    --sans: Inter, "Helvetica Neue", Arial, system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); font-family: var(--sans); overflow: hidden; }
+  canvas#gl { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+  .mono { font-family: var(--mono); letter-spacing: 0.12em; text-transform: uppercase; }
+  #cp { position: fixed; top: 26px; left: 34px; font-size: 13px; color: var(--orange); }
+  #cp small { display: block; color: var(--dim); font-size: 10.5px; margin-bottom: 6px; }
+  #tag { position: fixed; top: 22px; right: 30px; font-size: 11px; color: #c9cfdb; border: 1px solid var(--line);
+         border-radius: 6px; padding: 6px 10px; background: rgba(255,255,255,0.03); }
+  #sub { position: fixed; left: 50%; bottom: 52px; transform: translateX(-50%); max-width: min(900px, 86vw);
+         background: rgba(0,0,0,0.86); padding: 10px 18px; font-size: 21px; line-height: 1.38; text-align: center;
+         border-radius: 4px; transition: opacity .35s; }
+  #sub:empty { opacity: 0; }
+  #cards { position: fixed; bottom: 112px; right: 30px; display: flex; flex-direction: row; gap: 12px; }
+  #cards .card { width: 250px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px;
+          backdrop-filter: blur(6px); transition: opacity .4s, transform .4s; }
+  .card.hide { opacity: 0; transform: translateX(14px); pointer-events: none; }
+  .card h3 { margin: 0 0 2px; font: 600 12px var(--mono); letter-spacing: .14em; }
+  .card .h-sub { font: 10px var(--mono); color: var(--dim); letter-spacing: .1em; text-transform: uppercase; margin-bottom: 8px; }
+  .row { display: flex; justify-content: space-between; font-size: 13px; padding: 3px 0; border-top: 1px solid rgba(255,255,255,0.05); }
+  .row span:first-child { color: var(--dim); }
+  .row b { font-family: var(--mono); font-weight: 600; }
+  .bar { height: 5px; background: rgba(255,255,255,.08); border-radius: 3px; margin: 4px 0 6px; overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 0; transition: width .3s; }
+  #controls { position: fixed; left: 30px; bottom: 18px; display: flex; gap: 8px; align-items: center; font: 11px var(--mono); color: var(--dim); }
+  #controls button { background: rgba(255,255,255,.05); color: var(--text); border: 1px solid var(--line); border-radius: 6px;
+                     font: 11px var(--mono); padding: 5px 9px; cursor: pointer; letter-spacing: .08em; }
+  #controls button:hover { border-color: var(--orange); }
+  #controls button.on { border-color: var(--orange); color: var(--orange); }
+  #dots { display: flex; gap: 5px; margin: 0 6px; }
+  #dots i { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,.15); cursor: pointer; }
+  #dots i.on { background: var(--orange); }
+  #panel { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -54%) scale(.97); width: min(980px, 92vw);
+           background: rgba(14,16,22,0.93); border: 1px solid var(--line); border-radius: 14px; padding: 22px 26px;
+           opacity: 0; pointer-events: none; transition: opacity .5s, transform .5s; max-height: 80vh; overflow: auto; }
+  #panel.show { opacity: 1; pointer-events: auto; transform: translate(-50%, -54%) scale(1); }
+  #panel h2 { margin: 0; font: 600 13px var(--mono); letter-spacing: .14em; color: var(--orange); }
+  #panel .h-sub { font: 10.5px var(--mono); color: var(--dim); letter-spacing: .1em; margin: 4px 0 14px; text-transform: uppercase; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { text-align: left; padding: 7px 8px; border-top: 1px solid rgba(255,255,255,.07); vertical-align: middle; }
+  th { font: 10.5px var(--mono); color: var(--dim); letter-spacing: .1em; text-transform: uppercase; font-weight: 500; }
+  td.n { font-family: var(--mono); white-space: nowrap; }
+  .cmp { display: flex; align-items: center; gap: 8px; }
+  .cmp { width: 150px; }
+  .cmp .bar { flex: 1; margin: 0; height: 7px; }
+  .note { font-size: 11.5px; color: var(--dim); margin-top: 12px; line-height: 1.5; }
+  #explore { display: none; margin-top: 14px; gap: 18px; align-items: center; flex-wrap: wrap; font: 11px var(--mono); color: var(--dim); }
+  #explore.show { display: flex; }
+  #explore input[type=range] { accent-color: #f0a35e; width: 140px; vertical-align: middle; }
+  #explore button, #dl { background: rgba(240,163,94,.12); color: var(--orange); border: 1px solid rgba(240,163,94,.5); border-radius: 6px;
+                         font: 11px var(--mono); padding: 6px 10px; cursor: pointer; letter-spacing: .08em; }
+  #title { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+           text-align: center; pointer-events: none; transition: opacity .8s; }
+  #title.hide { opacity: 0; }
+  #title .kicker { font: 12px var(--mono); letter-spacing: .3em; color: var(--orange); }
+  #title h1 { font-size: 52px; margin: 14px 0 8px; font-weight: 700; letter-spacing: -.01em; }
+  #title p { color: var(--dim); margin: 0; font-size: 16px; }
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+
+<div id="title">
+  <div class="kicker">PART 3 · PREPARE &amp; MEASURE</div>
+  <h1>B92 vs BB84</h1>
+  <p>Two ways to grow a secret key from single photons</p>
+</div>
+
+<div id="cp" class="mono"><small>Part 3 · B92 vs BB84</small><span id="cpText"></span></div>
+<div id="tag" class="mono">Simulation</div>
+<div id="sub"></div>
+
+<div id="cards">
+  <div class="card hide" id="cardBB84">
+    <h3 style="color:var(--blue)">BB84</h3><div class="h-sub">4 states · 2 bases</div>
+    <div class="row"><span>Photons sent</span><b data-k="n">0</b></div>
+    <div class="row"><span>Bits kept</span><b data-k="kept">0</b></div>
+    <div class="bar"><i data-k="keepBar" style="background:var(--blue)"></i></div>
+    <div class="row"><span>Keep rate</span><b data-k="rate">—</b></div>
+    <div class="row"><span>Errors / QBER</span><b data-k="qber">—</b></div>
+  </div>
+  <div class="card hide" id="cardB92">
+    <h3 style="color:var(--orange)">B92</h3><div class="h-sub">2 states · conclusive only</div>
+    <div class="row"><span>Photons sent</span><b data-k="n">0</b></div>
+    <div class="row"><span>Bits kept</span><b data-k="kept">0</b></div>
+    <div class="bar"><i data-k="keepBar" style="background:var(--orange)"></i></div>
+    <div class="row"><span>Keep rate</span><b data-k="rate">—</b></div>
+    <div class="row"><span>Errors / QBER</span><b data-k="qber">—</b></div>
+  </div>
+</div>
+
+<div id="panel">
+  <h2>CHECKPOINT 06 · SIDE BY SIDE</h2>
+  <div class="h-sub" id="panelSub">Simulation · mean ± sd over repeated runs</div>
+  <table id="cmpTable"></table>
+  <div id="explore">
+    <label>Eve <input type="range" id="eveR" min="0" max="100" value="100"> <b id="eveV">100%</b></label>
+    <label>Noise <input type="range" id="noiseR" min="0" max="20" value="0"> <b id="noiseV">0%</b></label>
+    <label>Photons/run <select id="nSel"><option>500</option><option selected>2000</option><option>10000</option></select></label>
+    <button id="runBtn">RUN 50 REPEATS</button>
+    <button id="dl">DOWNLOAD RAW RESULTS</button>
+  </div>
+  <div class="note" id="assume">
+    <b>Simulation, not hardware.</b> Single photons, polarisation encoding, ideal detectors, no loss.
+    Measurement follows the Born rule: P(outcome = basis) = cos²(θ − basis). Eve does full intercept-resend in a random
+    basis (+ or ×) and resends what she saw. Channel noise flips a photon to its orthogonal state with probability p.
+    B92: bit 0 → 0° (H), bit 1 → 45° (D); Bob keeps only “impossible-for-the-other-state” outcomes.
+    QBER uses every kept bit. Real B92 links are also open to unambiguous-state-discrimination attacks exploiting loss, not modelled here.
+  </div>
+</div>
+
+<div id="controls">
+  <button id="prevB" title="Previous checkpoint">◀</button>
+  <button id="playB" title="Play / pause">❚❚</button>
+  <button id="nextB" title="Next checkpoint">▶</button>
+  <div id="dots"></div>
+  <button id="spdB" title="Playback speed">1×</button>
+</div>
+
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
+<script type="module">
+import * as THREE from 'three';
+import { runBB84, runB92, repeat, mulberry32 } from './qkd-sim.js';
+
+// ---------------------------------------------------------------- renderer / scene
+const canvas = document.getElementById('gl');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x050608);
+scene.fog = new THREE.Fog(0x050608, 22, 42);
+const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
+function resize() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+addEventListener('resize', resize); resize();
+
+scene.add(new THREE.HemisphereLight(0xcfd6e6, 0x202228, 1.5));
+renderer.toneMappingExposure = 1.25;
+const key = new THREE.DirectionalLight(0xffffff, 1.6);
+key.position.set(-6, 12, 8); key.castShadow = true; key.shadow.mapSize.set(2048, 2048);
+Object.assign(key.shadow.camera, { left: -14, right: 14, top: 10, bottom: -10 });
+scene.add(key);
+const rim = new THREE.DirectionalLight(0xf0a35e, 0.5); rim.position.set(8, 4, -10); scene.add(rim);
+
+// optical-table floor with hole pattern
+function tableTexture() {
+  const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d');
+  g.fillStyle = '#23262d'; g.fillRect(0, 0, 256, 256);
+  g.fillStyle = '#15171b';
+  for (let x = 0; x < 4; x++) for (let y = 0; y < 4; y++) { g.beginPath(); g.arc(32 + x * 64, 32 + y * 64, 7, 0, 7); g.fill(); }
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(12, 7); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  return t;
+}
+const floor = new THREE.Mesh(new THREE.BoxGeometry(22, 0.4, 13), new THREE.MeshStandardMaterial({ map: tableTexture(), roughness: 0.7, metalness: 0.3 }));
+floor.position.set(0, -0.2, 0.3); floor.receiveShadow = true; scene.add(floor);
+
+// ---------------------------------------------------------------- helpers: text sprites, badges
+function makeLabel(text, { color = '#e9ecf2', size = 46, weight = 600, bg = null, font = 'mono' } = {}) {
+  const c = document.createElement('canvas'); const g = c.getContext('2d');
+  const f = `${weight} ${size}px ${font === 'mono' ? 'ui-monospace, Menlo, monospace' : 'Inter, Arial, sans-serif'}`;
+  g.font = f; const w = Math.ceil(g.measureText(text).width) + 40; c.width = w; c.height = size + 30;
+  g.font = f; if (bg) { g.fillStyle = bg; roundRect(g, 0, 0, c.width, c.height, 14); g.fill(); }
+  g.fillStyle = color; g.textBaseline = 'middle'; g.fillText(text, 20, c.height / 2 + 2);
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false }));
+  const h = 0.32 * (size / 46); s.scale.set(h * c.width / c.height, h, 1); return s;
+}
+function roundRect(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+
+const BASIS_COL = { 0: '#8fb0ea', 45: '#f0a35e' };
+const texCache = new Map();
+function badgeTex(kind, angle) { // kind: 'pol' (arrow) or 'basis'
+  const k = kind + angle; if (texCache.has(k)) return texCache.get(k);
+  const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d');
+  const col = BASIS_COL[angle % 90 === 0 ? 0 : 45];
+  g.fillStyle = 'rgba(12,14,19,0.92)'; g.beginPath(); g.arc(64, 64, 58, 0, 7); g.fill();
+  g.strokeStyle = col; g.lineWidth = 6; g.beginPath(); g.arc(64, 64, 55, 0, 7); g.stroke();
+  g.translate(64, 64); g.rotate(-angle * Math.PI / 180); g.strokeStyle = col; g.fillStyle = col; g.lineWidth = 9; g.lineCap = 'round';
+  if (kind === 'pol') {
+    g.beginPath(); g.moveTo(-30, 0); g.lineTo(30, 0); g.stroke();
+    for (const s of [1, -1]) { g.beginPath(); g.moveTo(s * 42, 0); g.lineTo(s * 24, -13); g.lineTo(s * 24, 13); g.closePath(); g.fill(); }
+  } else {
+    g.beginPath(); g.moveTo(-34, 0); g.lineTo(34, 0); g.moveTo(0, -34); g.lineTo(0, 34); g.stroke();
+  }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; texCache.set(k, t); return t;
+}
+function badge(kind, angle, scale = 0.62) {
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: badgeTex(kind, angle), transparent: true, depthWrite: false, depthTest: false }));
+  s.scale.set(scale, scale, 1); s.renderOrder = 10; return s;
+}
+function setBadge(s, kind, angle) { s.material.map = badgeTex(kind, angle); s.material.needsUpdate = true; }
+
+function tileTex(text, state) {
+  const k = 'tile' + text + state; if (texCache.has(k)) return texCache.get(k);
+  const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d');
+  const pal = { pending: ['#2a2e37', '#c9cfdb'], kept: ['#20352a', '#7fd1a0'], drop: ['#16181d', '#4a4f5a'], q: ['#1b1d24', '#9aa1b0'], err: ['#3b1f1d', '#ff7b6e'] }[state];
+  g.fillStyle = pal[0]; roundRect(g, 4, 4, 120, 120, 18); g.fill();
+  g.strokeStyle = pal[1]; g.globalAlpha = 0.55; g.lineWidth = 4; roundRect(g, 6, 6, 116, 116, 16); g.stroke(); g.globalAlpha = 1;
+  g.fillStyle = pal[1]; g.font = '700 64px ui-monospace, Menlo, monospace'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, 64, 68);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; texCache.set(k, t); return t;
+}
+
+// ---------------------------------------------------------------- actors
+function capsule(color, h = 1.1) {
+  const m = new THREE.Mesh(new THREE.CapsuleGeometry(0.36, h, 8, 20), new THREE.MeshStandardMaterial({ color, roughness: 0.55 }));
+  m.castShadow = true; const head = new THREE.Mesh(new THREE.SphereGeometry(0.3, 24, 16), m.material);
+  head.position.y = h / 2 + 0.62; head.castShadow = true; m.add(head); m.position.y = h / 2 + 0.36; return m;
+}
+const AX = -7.2, BX = 7.2, BEAM_Y = 1.35;
+const lanes = {};
+function buildLane(name, z, tileZ, color) {
+  const g = new THREE.Group(); scene.add(g);
+  const alice = capsule(0xb9c4e8); alice.position.set(AX - 1.1, alice.position.y, z); g.add(alice);
+  const bob = capsule(0xf2b483); bob.position.set(BX + 1.1, bob.position.y, z); g.add(bob);
+  const la = makeLabel('ALICE', { size: 60, color: '#dfe4ee' }); la.position.set(AX - 1.1, 2.75, z); g.add(la);
+  const lb = makeLabel('BOB', { size: 60, color: '#dfe4ee' }); lb.position.set(BX + 1.1, 2.75, z); g.add(lb);
+  // source box
+  const src = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.55, 0.55), new THREE.MeshStandardMaterial({ color: 0x5a606c, metalness: 0.5, roughness: 0.4 }));
+  src.position.set(AX, BEAM_Y, z); src.castShadow = true; g.add(src);
+  const post1 = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, BEAM_Y), new THREE.MeshStandardMaterial({ color: 0x8a8f99, metalness: 0.8, roughness: 0.3 }));
+  post1.position.set(AX, BEAM_Y / 2, z); g.add(post1);
+  // Bob's analyser: ring + detector
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(0.36, 0.06, 12, 40), new THREE.MeshStandardMaterial({ color: 0x9aa1ae, metalness: 0.8, roughness: 0.25 }));
+  ring.rotation.y = Math.PI / 2; ring.position.set(BX - 0.4, BEAM_Y, z); g.add(ring);
+  const slit = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.62, 0.05), new THREE.MeshStandardMaterial({ color: 0xf0a35e, emissive: 0x6b3d12 }));
+  ring.add(slit);
+  const post2 = post1.clone(); post2.position.x = BX - 0.4; g.add(post2);
+  const det = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.6, 0.6), src.material); det.position.set(BX + 0.2, BEAM_Y, z); det.castShadow = true; g.add(det);
+  const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.11, 16, 12), new THREE.MeshStandardMaterial({ color: 0x333333, emissive: 0x000000 }));
+  lamp.position.set(BX + 0.2, BEAM_Y + 0.42, z); g.add(lamp);
+  // faint beam path
+  const beam = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, BX - AX, 8), new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.35 }));
+  beam.rotation.z = Math.PI / 2; beam.position.set(0, BEAM_Y, z); g.add(beam);
+  // lane sign
+  const sign = makeLabel(name, { size: 92, weight: 700, color: '#' + new THREE.Color(color).getHexString() }); sign.position.set(-3.6, 2.35, z); g.add(sign);
+  // Bob's basis badge + outcome badge
+  const basisB = badge('basis', 0, 0.5); basisB.position.set(BX - 0.4, BEAM_Y + 0.85, z); basisB.visible = false; g.add(basisB);
+  const outB = badge('pol', 0, 0.5); outB.position.set(BX + 0.2, BEAM_Y + 1.0, z); outB.visible = false; g.add(outB);
+  // Eve
+  const eve = new THREE.Group(); eve.position.set(0, 0, z); g.add(eve);
+  const eveBody = capsule(0xd9655b); eveBody.position.z = -0.9; eve.add(eveBody);
+  const eveBox = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.7, 0.7), new THREE.MeshStandardMaterial({ color: 0x4a2422, metalness: 0.4, roughness: 0.4, emissive: 0x200807 }));
+  eveBox.position.y = BEAM_Y; eveBox.castShadow = true; eve.add(eveBox);
+  const le = makeLabel('EVE', { size: 48, color: '#ff8c80' }); le.position.set(0, 2.62, -0.9); eve.add(le);
+  const eveBasis = badge('basis', 0, 0.5); eveBasis.position.set(0, BEAM_Y + 0.85, 0.15); eveBasis.visible = false; eve.add(eveBasis);
+  eve.scale.setScalar(0.001); eve.visible = false;
+  lanes[name] = { name, z, tileZ, g, signObj: sign, ring, slit, lamp, basisB, outB, eve, eveBasis, alice, sign, tiles: [], extras: [] };
+}
+buildLane('BB84', 2.6, 3.9, 0x8fb0ea);
+buildLane('B92', -2.6, -1.1, 0xf0a35e);
+
+// ---------------------------------------------------------------- clock, tweens, abortable sleeps
+let paused = false, speed = 1, simTime = 0, token = 0;
+const tweens = [];
+const ABORT = Symbol('abort');
+function tween(dur, fn, ease = (t) => t) {
+  const my = token;
+  const p = new Promise((res, rej) => tweens.push({ t0: simTime, dur: dur / 1000, fn, ease, res, rej, my }));
+  p.catch(() => {});
+  return p;
+}
+const easeIO = (t) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
+const sleep = (ms) => tween(ms, () => {});
+function check(my) { if (my !== token) throw ABORT; }
+
+// camera
+const cam = { pos: new THREE.Vector3(0, 9, 19), look: new THREE.Vector3(0, 0.6, 0.4) };
+camera.position.copy(cam.pos); camera.lookAt(cam.look);
+const SHOTS = {
+  intro: [[0, 10.5, 20.5], [0, 0.6, 0.2]],
+  overview: [[0, 8.2, 15.8], [0, 0.6, 0.4]],
+  bb84: [[0, 6.3, 15.8], [0.2, 0.9, 2.2]],
+  b92: [[0.3, 9.6, 9.6], [0.3, 0.3, -2.2]],
+  wide: [[0, 9, 17.5], [0, 0.4, 0.2]],
+};
+async function shot(name, ms = 2200) {
+  const [p, l] = SHOTS[name]; const p0 = cam.pos.clone(), l0 = cam.look.clone();
+  const p1 = new THREE.Vector3(...p), l1 = new THREE.Vector3(...l);
+  await tween(ms, (t) => { cam.pos.lerpVectors(p0, p1, t); cam.look.lerpVectors(l0, l1, t); }, easeIO);
+}
+function shotNow(name) { const [p, l] = SHOTS[name]; cam.pos.set(...p); cam.look.set(...l); }
+
+// ---------------------------------------------------------------- UI helpers
+const $ = (id) => document.getElementById(id);
+async function say(text, holdMs) { $('sub').textContent = text; if (holdMs) await sleep(holdMs); }
+function setCP(n, title) { $('cpText').textContent = `Checkpoint ${String(n).padStart(2, '0')} · ${title}`; dots.forEach((d, i) => d.classList.toggle('on', i === n - 1)); }
+const pct = (x) => (100 * x).toFixed(1) + '%';
+const stats = { BB84: { n: 0, kept: 0, errors: 0 }, B92: { n: 0, kept: 0, errors: 0 } };
+function resetStats() { for (const k in stats) Object.assign(stats[k], { n: 0, kept: 0, errors: 0 }); drawStats(); }
+function drawStats() {
+  for (const p of ['BB84', 'B92']) {
+    const s = stats[p], card = $('card' + p);
+    const q = (k) => card.querySelector(`[data-k="${k}"]`);
+    q('n').textContent = s.n.toLocaleString(); q('kept').textContent = s.kept.toLocaleString();
+    q('rate').textContent = s.n ? pct(s.kept / s.n) : '—';
+    q('keepBar').style.width = s.n ? (100 * s.kept / s.n) + '%' : '0';
+    const qb = q('qber'); qb.textContent = s.kept ? `${s.errors} / ${pct(s.errors / s.kept)}` : '—';
+    qb.style.color = s.kept && s.errors / s.kept > 0.11 ? 'var(--red)' : '';
+  }
+}
+function showCard(p, on) { $('card' + p).classList.toggle('hide', !on); }
+
+// ---------------------------------------------------------------- tiles + photons
+function addTile(L, text, state) {
+  const idx = L.tiles.length; const perRow = 15;
+  const m = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.5, 0.1), [0, 1, 2, 3, 4, 5].map((i) => new THREE.MeshStandardMaterial(
+    i === 4 ? { map: tileTex(text, state), roughness: 0.5 } : { color: 0x2a2e37, roughness: 0.5 })));
+  m.position.set(-2.4 + (idx % perRow) * 0.6, 0.27, L.tileZ); m.castShadow = true; m.scale.setScalar(0.01);
+  scene.add(m); L.tiles.push(m);
+  tween(350, (t) => m.scale.setScalar(Math.max(0.01, t)), (t) => 1 - (1 - t) ** 3);
+  return m;
+}
+function setTile(m, text, state) { m.material[4].map = tileTex(text, state); m.material[4].needsUpdate = true; if (state === 'drop' || state === 'q') tween(400, (t) => (m.position.y = 0.27 - 0.12 * t)); }
+function clearLane(L) {
+  for (const t of L.tiles) scene.remove(t); L.tiles.length = 0;
+  for (const e of L.extras) (e.parent || scene).remove(e); L.extras.length = 0;
+  L.basisB.visible = L.outB.visible = L.eveBasis.visible = false;
+}
+async function rotateSlit(L, basis) { const a0 = L.slit.rotation.x, a1 = -basis * Math.PI / 180; await tween(350, (t) => (L.slit.rotation.x = a0 + (a1 - a0) * t), easeIO); }
+function flashLamp(L, col) {
+  L.lamp.material.emissive.set(col); L.lamp.material.color.set(col);
+  tween(700, (t) => L.lamp.material.emissive.setRGB(...new THREE.Color(col).multiplyScalar(1 - t).toArray()));
+}
+function glowDot(color) {
+  const d = new THREE.Mesh(new THREE.SphereGeometry(0.09, 16, 12), new THREE.MeshBasicMaterial({ color }));
+  const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: haloTex, color, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
+  halo.scale.set(0.8, 0.8, 1); d.add(halo); return d;
+}
+const haloTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'); const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.35, 'rgba(255,255,255,.35)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })();
+
+// One fully animated photon round. r = round record from qkd-sim.js
+async function playRound(L, r, protocol, { dur = 1700, eveOn = false } = {}) {
+  const my = token;
+  const isB92 = protocol === 'B92';
+  const tile = addTile(L, String(r.bit), 'pending');
+  const ph = glowDot(0xfff1dc); ph.position.set(AX + 0.4, BEAM_Y, L.z); scene.add(ph); L.extras.push(ph);
+  const b = badge('pol', r.sent, 0.5); b.position.y = 0.5; ph.add(b);
+  L.basisB.visible = true; setBadge(L.basisB, 'basis', r.bBasis); rotateSlit(L, r.bBasis);
+  L.outB.visible = false;
+  const fly = (x0, x1, d) => tween(d, (t) => (ph.position.x = x0 + (x1 - x0) * t));
+  if (eveOn && r.eveBasis !== null) {
+    await fly(AX + 0.4, -0.4, dur * 0.45); check(my);
+    L.eveBasis.visible = true; setBadge(L.eveBasis, 'basis', r.eveBasis);
+    ph.visible = false; await sleep(dur * 0.22); check(my);
+    // she resends what she measured (before noise)
+    const resent = r.flipped ? (r.recv + 90) % 180 : r.recv;
+    setBadge(b, 'pol', resent); ph.visible = true;
+    await fly(0.4, BX - 0.4, dur * 0.4); check(my);
+  } else {
+    await fly(AX + 0.4, BX - 0.4, dur * 0.85); check(my);
+  }
+  if (r.flipped) setBadge(b, 'pol', r.recv);
+  scene.remove(ph);
+  L.outB.visible = true; setBadge(L.outB, 'pol', r.out);
+  const kept = r.keep, err = r.err;
+  flashLamp(L, err ? 0xff6b5e : kept ? 0x7fd1a0 : 0x777b85);
+  if (isB92) setTile(tile, kept ? String(r.bobBit) : '?', err ? 'err' : kept ? 'kept' : 'q');
+  else setTile(tile, kept ? String(r.bobBit) : String(r.bit), err ? 'err' : kept ? 'kept' : 'drop');
+  const s = stats[protocol]; s.n++; if (kept) s.kept++; if (err) s.errors++; drawStats();
+  await sleep(dur * 0.25); check(my);
+}
+
+// Fast stream: many photons as streaks, stats ramp up to the precomputed result.
+async function stream(L, res, ms, protocol, color) {
+  const my = token; const total = res.rounds.length; let done = 0; const s = stats[protocol];
+  const base = { ...s };
+  await tween(ms, (t) => {
+    const target = Math.floor(t * total);
+    while (done < target) {
+      const r = res.rounds[done++]; s.n++; if (r.keep) s.kept++; if (r.err) s.errors++;
+      if (done % Math.max(1, Math.floor(total / 90)) === 0) {
+        const d = glowDot(r.err ? 0xff6b5e : color); d.scale.setScalar(0.7); d.position.set(AX + 0.4, BEAM_Y, L.z); scene.add(d);
+        const t0 = simTime; fastDots.push({ d, t0, z: L.z });
+      }
+    }
+    drawStats();
+  });
+  check(my);
+  void base;
+}
+const fastDots = [];
+
+// ---------------------------------------------------------------- the storyboard
+const N_FAST = 2000;
+let seedCounter = 11;
+const rng = () => mulberry32(seedCounter++);
+
+async function showEve(on, ms = 1200) {
+  for (const L of Object.values(lanes)) {
+    L.eve.visible = true; const s0 = L.eve.scale.x, s1 = on ? 1 : 0.001;
+    tween(ms, (t) => L.eve.scale.setScalar(s0 + (s1 - s0) * t), easeIO).then(() => { if (!on) L.eve.visible = false; });
+  }
+  await sleep(ms);
+}
+function eveNow(on) { for (const L of Object.values(lanes)) { L.eve.visible = on; L.eve.scale.setScalar(on ? 1 : 0.001); } }
+
+const CHECKPOINTS = [
+  { title: 'Two protocols, one goal', setup() { shotNow('intro'); eveNow(false); }, async run() {
+    $('title').classList.remove('hide');
+    await sleep(2600); $('title').classList.add('hide');
+    await shot('overview', 3000);
+    await say('Alice wants to share a secret key with Bob, one photon at a time.', 3600);
+    await say('Front lane: BB84. Alice uses four polarisations in two bases, + and ×.', 2000);
+    const L = lanes.BB84; const row = [0, 90, 45, 135].map((a, i) => { const b = badge('pol', a, 0.55); b.position.set(AX - 0.6 + i * 0.68, 2.25, L.z + 0.3); scene.add(b); L.extras.push(b); return b; });
+    await sleep(2400);
+    await say('Back lane: B92. Alice uses only two: horizontal for 0 and diagonal for 1.', 1200);
+    const L2 = lanes.B92; [0, 45].forEach((a, i) => { const b = badge('pol', a, 0.55); b.position.set(AX - 0.3 + i * 0.75, 2.25, L2.z + 0.3); scene.add(b); L2.extras.push(b); });
+    await sleep(3000);
+    await say('These two states are not orthogonal, so no single measurement can always tell them apart.', 4200);
+    void row;
+  } },
+  { title: 'BB84 · sifting', setup() { shotNow('bb84'); eveNow(false); }, async run() {
+    showCard('BB84', true);
+    await say('For every photon Bob picks a basis at random: + or ×.', 3000);
+    const res = runBB84(10, {}, rng());
+    for (let i = 0; i < res.rounds.length; i++) {
+      const r = res.rounds[i];
+      if (i === 0) $('sub').textContent = 'Same basis as Alice: Bob reads her bit exactly. Kept.';
+      if (i === 3) $('sub').textContent = 'Different basis: his result is a coin flip, so the bit is thrown away.';
+      if (i === 6) $('sub').textContent = 'Later they compare bases in public, never the bits. That is sifting.';
+      await playRound(lanes.BB84, r, 'BB84', { dur: i < 3 ? 2100 : 1500 });
+    }
+    await say(`Fast-forward: ${N_FAST.toLocaleString()} photons. About half survive sifting.`, 0);
+    await stream(lanes.BB84, runBB84(N_FAST, {}, rng()), 4500, 'BB84', 0x8fb0ea);
+    await say('BB84 keeps about 50% of photons, with zero errors on an ideal channel.', 3800);
+  } },
+  { title: 'B92 · conclusive or not', setup() { shotNow('b92'); eveNow(false); showCard('BB84', true); lanes.BB84.signObj.visible = false; }, async run() {
+    showCard('B92', true);
+    await say('In B92, Bob also picks + or ×, but he listens for the result that is impossible for one of the states.', 4400);
+    const res = runB92(12, {}, rng());
+    for (let i = 0; i < res.rounds.length; i++) {
+      const r = res.rounds[i];
+      if (i === 0) $('sub').textContent = 'If Bob measures + and sees vertical, it cannot have been horizontal, so Alice sent 1.';
+      if (i === 4) $('sub').textContent = 'If he measures × and sees anti-diagonal, it cannot have been diagonal, so Alice sent 0.';
+      if (i === 8) $('sub').textContent = 'Any other click is inconclusive. Bob announces only which rounds were conclusive.';
+      await playRound(lanes.B92, r, 'B92', { dur: i < 4 ? 2100 : 1500 });
+    }
+    await say(`Fast-forward: ${N_FAST.toLocaleString()} photons.`, 0);
+    await stream(lanes.B92, runB92(N_FAST, {}, rng()), 4500, 'B92', 0xf0a35e);
+    await say('B92 is simpler to build, but keeps only about 25% of photons: half of BB84.', 4200);
+  } },
+  { title: 'Enter Eve', setup() { shotNow('overview'); eveNow(false); showCard('BB84', true); showCard('B92', true); }, async run() {
+    resetStats(); clearLane(lanes.BB84); clearLane(lanes.B92);
+    await say('Now Eve intercepts every photon in both lanes, measures it in a random basis and resends what she saw.', 0);
+    await showEve(true, 1600); await sleep(2600);
+    await say('When she guesses the wrong basis she sends the wrong state, and Bob starts seeing errors.', 0);
+    const a = runBB84(8, { eve: 1 }, rng()), b = runB92(8, { eve: 1 }, rng());
+    for (let i = 0; i < 8; i++) {
+      await Promise.all([playRound(lanes.BB84, a.rounds[i], 'BB84', { dur: 1900, eveOn: true }), playRound(lanes.B92, b.rounds[i], 'B92', { dur: 1900, eveOn: true })]);
+    }
+    await say(`Fast-forward: ${N_FAST.toLocaleString()} photons in each lane.`, 0);
+    await Promise.all([stream(lanes.BB84, runBB84(N_FAST, { eve: 1 }, rng()), 4500, 'BB84', 0x8fb0ea), stream(lanes.B92, runB92(N_FAST, { eve: 1 }, rng()), 4500, 'B92', 0xf0a35e)]);
+    await say('BB84 error rate jumps to about 25%. B92 jumps to about 33%.', 4000);
+    await say('And B92 suddenly keeps more bits (about 37% instead of 25%): another sign that someone is on the line.', 4800);
+  } },
+  { title: 'Noise is not Eve', setup() { shotNow('overview'); eveNow(true); showCard('BB84', true); showCard('B92', true); }, async run() {
+    resetStats(); clearLane(lanes.BB84); clearLane(lanes.B92);
+    await say('Real fibres add noise too. Here Eve leaves, and 5% of photons get flipped by the channel.', 0);
+    await showEve(false, 1400); await sleep(2800);
+    await Promise.all([stream(lanes.BB84, runBB84(N_FAST, { noise: 0.05 }, rng()), 4000, 'BB84', 0x8fb0ea), stream(lanes.B92, runB92(N_FAST, { noise: 0.05 }, rng()), 4000, 'B92', 0xf0a35e)]);
+    await say('Noise gives BB84 about 5% errors and B92 about 9%: B92 is more sensitive to the same channel.', 4600);
+    await say('Intercept-resend gives a fixed, much larger jump. Above about 11%, BB84 aborts: no safe key.', 4600);
+  } },
+  { title: 'Side by side', setup() { shotNow('wide'); eveNow(false); showCard('BB84', false); showCard('B92', false); }, async run() {
+    showCard('BB84', false); showCard('B92', false);
+    await shot('wide', 1600);
+    await say('Each number is the mean of 50 independent runs of 2,000 photons.', 0);
+    buildTable(N_FAST, 50, 1, 0);
+    $('panel').classList.add('show');
+    await sleep(6500);
+    await say('BB84: more key per photon and a clearer Eve signature. B92: fewer states, simpler hardware.', 6000);
+    await say('');
+    $('explore').classList.add('show');
+    try { window.parent.postMessage({ type: 'qkd-scene-complete', scene: 'part3' }, '*'); } catch (e) {}
+    window.dispatchEvent(new CustomEvent('qkd-scene-complete', { detail: { scene: 'part3' } }));
+  } },
+];
+
+// ---------------------------------------------------------------- comparison table
+let lastTable = null;
+function buildTable(n, reps, eve, noise) {
+  const sc = [['Ideal channel', { eve: 0, noise: 0 }], [`Noise ${Math.round(noise * 100) || 5}%`, { eve: 0, noise: noise || 0.05 }], [`Eve ${Math.round(eve * 100)}%`, { eve, noise: 0 }]];
+  const out = {};
+  for (const [lab, o] of sc) out[lab] = { BB84: repeat(runBB84, n, o, reps, 1), B92: repeat(runB92, n, o, reps, 1001) };
+  lastTable = { n, reps, scenarios: sc.map(([l, o]) => ({ label: l, ...o })), out };
+  const f = (s) => `${(100 * s.mean).toFixed(1)} ± ${(100 * s.sd).toFixed(1)}%`;
+  const bar = (v, col, max = 0.6) => `<div class="cmp"><div class="bar"><i style="width:${Math.min(100, 100 * v / max)}%;background:${col}"></i></div></div>`;
+  const ideal = out['Ideal channel'];
+  const [noiseLab, eveLab] = [sc[1][0], sc[2][0]];
+  let h = `<tr><th>Metric</th><th style="color:var(--blue)">BB84</th><th></th><th style="color:var(--orange)">B92</th><th></th></tr>`;
+  h += `<tr><td>States Alice sends</td><td class="n">4 (0°, 90°, 45°, 135°)</td><td></td><td class="n">2 (0°, 45°)</td><td></td></tr>`;
+  h += `<tr><td>Keep rate · ideal</td><td class="n">${f(ideal.BB84.keepRate)}</td><td>${bar(ideal.BB84.keepRate.mean, 'var(--blue)')}</td><td class="n">${f(ideal.B92.keepRate)}</td><td>${bar(ideal.B92.keepRate.mean, 'var(--orange)')}</td></tr>`;
+  h += `<tr><td>Key bits from ${n.toLocaleString()} photons</td><td class="n">${Math.round(ideal.BB84.kept.mean).toLocaleString()}</td><td></td><td class="n">${Math.round(ideal.B92.kept.mean).toLocaleString()}</td><td></td></tr>`;
+  h += `<tr><td>QBER · ideal</td><td class="n">${f(ideal.BB84.qber)}</td><td>${bar(ideal.BB84.qber.mean, 'var(--blue)')}</td><td class="n">${f(ideal.B92.qber)}</td><td>${bar(ideal.B92.qber.mean, 'var(--orange)')}</td></tr>`;
+  h += `<tr><td>QBER · ${noiseLab.toLowerCase()} (no Eve)</td><td class="n">${f(out[noiseLab].BB84.qber)}</td><td>${bar(out[noiseLab].BB84.qber.mean, 'var(--blue)')}</td><td class="n">${f(out[noiseLab].B92.qber)}</td><td>${bar(out[noiseLab].B92.qber.mean, 'var(--orange)')}</td></tr>`;
+  h += `<tr><td>QBER · ${eveLab.toLowerCase()} intercept-resend</td><td class="n" style="color:var(--red)">${f(out[eveLab].BB84.qber)}</td><td>${bar(out[eveLab].BB84.qber.mean, 'var(--red)')}</td><td class="n" style="color:var(--red)">${f(out[eveLab].B92.qber)}</td><td>${bar(out[eveLab].B92.qber.mean, 'var(--red)')}</td></tr>`;
+  h += `<tr><td>Keep rate · ${eveLab.toLowerCase()}</td><td class="n">${f(out[eveLab].BB84.keepRate)}</td><td></td><td class="n">${f(out[eveLab].B92.keepRate)}</td><td></td></tr>`;
+  $('cmpTable').innerHTML = h;
+  $('panelSub').textContent = `Simulation · ${reps} runs × ${n.toLocaleString()} photons per cell · mean ± sd`;
+}
+$('eveR').oninput = (e) => ($('eveV').textContent = e.target.value + '%');
+$('noiseR').oninput = (e) => ($('noiseV').textContent = e.target.value + '%');
+$('runBtn').onclick = () => buildTable(+$('nSel').value, 50, +$('eveR').value / 100, +$('noiseR').value / 100);
+$('dl').onclick = () => {
+  const n = lastTable ? lastTable.n : N_FAST;
+  const data = { type: 'SIMULATION', model: 'see qkd-sim.js header', table: lastTable,
+    sampleRuns: { BB84_ideal_seed1: runBB84(n, {}, mulberry32(1)), B92_ideal_seed1: runB92(n, {}, mulberry32(1)),
+      BB84_eve_seed1: runBB84(n, { eve: 1 }, mulberry32(1)), B92_eve_seed1: runB92(n, { eve: 1 }, mulberry32(1)) } };
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(data)], { type: 'application/json' }));
+  a.download = 'b92-vs-bb84-raw-results.json'; a.click();
+};
+
+// ---------------------------------------------------------------- player
+const dots = CHECKPOINTS.map((c, i) => { const d = document.createElement('i'); d.title = c.title; d.onclick = () => go(i); $('dots').appendChild(d); return d; });
+let cur = 0;
+async function go(i) {
+  token++; const my = token;
+  for (const tw of tweens.splice(0)) tw.rej(ABORT);
+  for (const f of fastDots.splice(0)) scene.remove(f.d);
+  cur = Math.max(0, Math.min(CHECKPOINTS.length - 1, i));
+  $('panel').classList.remove('show'); $('explore').classList.remove('show'); $('title').classList.add('hide');
+  showCard('BB84', false); showCard('B92', false); say('');
+  clearLane(lanes.BB84); clearLane(lanes.B92); resetStats();
+  const cp = CHECKPOINTS[cur]; setCP(cur + 1, cp.title); lanes.BB84.signObj.visible = true; cp.setup();
+  try {
+    await cp.run(); check(my);
+    await sleep(1200); check(my);
+    if (cur < CHECKPOINTS.length - 1) go(cur + 1);
+  } catch (e) { if (e !== ABORT) console.error(e); }
+}
+$('prevB').onclick = () => go(cur - 1);
+$('nextB').onclick = () => go(cur + 1);
+$('playB').onclick = () => { paused = !paused; $('playB').textContent = paused ? '▶︎' : '❚❚'; $('playB').classList.toggle('on', paused); };
+$('spdB').onclick = () => { speed = speed === 1 ? 2 : speed === 2 ? 0.5 : 1; $('spdB').textContent = speed + '×'; };
+addEventListener('keydown', (e) => { if (e.key === ' ') $('playB').click(); if (e.key === 'ArrowRight') go(cur + 1); if (e.key === 'ArrowLeft') go(cur - 1); });
+
+// ---------------------------------------------------------------- render loop
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  if (!paused) {
+    simTime += dt * speed;
+    for (let i = tweens.length - 1; i >= 0; i--) {
+      const tw = tweens[i]; const t = tw.dur <= 0 ? 1 : Math.min(1, (simTime - tw.t0) / tw.dur);
+      tw.fn(tw.ease(t));
+      if (t >= 1) { tweens.splice(i, 1); tw.res(); }
+    }
+    for (let i = fastDots.length - 1; i >= 0; i--) {
+      const f = fastDots[i]; const t = (simTime - f.t0) / 0.9; f.d.position.x = AX + 0.4 + (BX - 0.8 - AX) * t;
+      if (t >= 1) { scene.remove(f.d); fastDots.splice(i, 1); }
+    }
+  }
+  const bob = Math.sin(now / 900) * 0.04;
+  for (const L of Object.values(lanes)) L.eve.children[0].position.y = 0.91 + bob;
+  camera.position.copy(cam.pos); camera.position.x += Math.sin(now / 6000) * 0.15; camera.lookAt(cam.look);
+  renderer.render(scene, camera);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+const params = new URLSearchParams(location.search);
+const startAt = Math.max(0, (+params.get('cp') || 1) - 1);
+if (params.get('speed')) { speed = +params.get('speed'); $('spdB').textContent = speed + '×'; }
+window.qkdPart3 = { go, CHECKPOINTS, setSpeed: (s) => (speed = s) };
+if (params.get('autoplay') !== '0') go(startAt); else { setCP(startAt + 1, CHECKPOINTS[startAt].title); CHECKPOINTS[startAt].setup(); }
+</script>
+</body>
+</html>
