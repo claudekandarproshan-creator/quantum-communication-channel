@@ -3,7 +3,7 @@
 import * as THREE from '../player/vendor/three.module.min.js';
 
 const Q = new URLSearchParams(location.search);
-const SPEED = +Q.get('speed') || 1;
+const SPEED = +Q.get('speed') || 1.7;   // default ~24 s total; ?speed=1 for the slow cut
 const $ = id => document.getElementById(id);
 const post = (p, b) => fetch(p, { method: 'POST', body: JSON.stringify(b || {}) }).catch(() => {});
 
