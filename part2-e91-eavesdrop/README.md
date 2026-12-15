@@ -25,7 +25,7 @@ Keys/buttons: Space pause, Restart, "Skip to try it". Runtime ≈ 99 s, then sta
 
 **Chaining with the other parts:** supports `?autoplay=1`; when the story ends it calls
 `window.parent.postMessage({type:'qkd-scene-complete', scene:'part2'}, '*')`. It also starts on a
-`{type:'qkd-scene-play'}` message. `?speed=2` plays faster.
+`{type:'qkd-scene-play'}` message. `?speed=2` plays faster. `?next=<url>` shows a "Next" button at the end (it does not auto-advance, so the interactive part stays usable).
 
 ## Assumptions and simplifications
 

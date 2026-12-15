@@ -86,7 +86,7 @@
 <div id="alarm">BELL TEST FAILED · KEY DISCARDED<small>S ≤ 2 → NO ENTANGLEMENT LEFT → SOMEONE MEASURED</small></div>
 <div id="caption" class="off"></div>
 <div id="controls">
-  <button id="bpause">❚❚ PAUSE</button><button id="brestart">↺ RESTART</button><button id="bskip">SKIP TO TRY IT ▸</button>
+  <button id="bpause">❚❚ PAUSE</button><button id="brestart">↺ RESTART</button><button id="bskip">SKIP TO TRY IT ▸</button><button id="bnext" style="display:none;border-color:var(--orange)">NEXT: B92 VS BB84 ▸</button>
 </div>
 <div id="play-panel" class="panel hidden">
   <div class="ptitle">YOUR TURN · DIAL IT</div>
@@ -435,6 +435,7 @@ let T = 0, si = 0, paused = false, started = false, speedMul = +(params.get('spe
 function finished() {
   if (done) return; done = true;
   try { window.parent.postMessage({ type: 'qkd-scene-complete', scene: 'part2' }, '*'); } catch (e) {}
+  if (params.get('next')) $('bnext').style.display = '';
 }
 function enterPlay() {
   show('play-panel', true); $('caption').classList.add('side'); show('bell', true); controls.enabled = true; shot('free', .6);
@@ -462,6 +463,7 @@ function skipToPlay() { reset(); eveRise = 1; T = 91; si = story.findIndex(s => 
 $('bpause').onclick = () => { paused = !paused; $('bpause').textContent = paused ? '▶ PLAY' : '❚❚ PAUSE'; };
 $('brestart').onclick = () => { reset(); };
 $('bskip').onclick = skipToPlay;
+$('bnext').onclick = () => { location.href = params.get('next'); };
 function start() { $('start').style.display = 'none'; started = true; reset(); }
 $('bstart').onclick = start;
 if (params.get('autoplay') === '1') start();
