@@ -433,11 +433,10 @@ const story = [
   { t: 99, cap: '', run() { finished(); } },
 ];
 const STORY_END = 99;
-const EMBED = params.get('embed') === '1'; // opened inside BB84 scene 01: go straight to the sliders, never signal scene-complete
 let T = 0, si = 0, paused = false, started = false, speedMul = +(params.get('speed') || 1), done = false;
 function finished() {
   if (done) return; done = true;
-  if (!EMBED) try { window.parent.postMessage({ type: 'qkd-scene-complete', scene: 'part2' }, '*'); } catch (e) {}
+  try { window.parent.postMessage({ type: 'qkd-scene-complete', scene: 'part2' }, '*'); } catch (e) {}
   if (params.get('next')) $('bnext').style.display = '';
 }
 function enterPlay() {
@@ -469,8 +468,7 @@ $('bskip').onclick = skipToPlay;
 $('bnext').onclick = () => { location.href = params.get('next'); };
 function start() { $('start').style.display = 'none'; started = true; reset(); }
 $('bstart').onclick = start;
-if (params.get('autoplay') === '1' || EMBED) start();
-if (EMBED) { skipToPlay(); $('bskip').style.display = 'none'; $('checkpoint').textContent = 'EVE\'S TAP · E91 VIEW'; }
+if (params.get('autoplay') === '1') start();
 addEventListener('message', e => { if (e.data && e.data.type === 'qkd-scene-play') start(); });
 addEventListener('keydown', e => { if (e.code === 'Space') $('bpause').click(); });
 // deterministic hooks for screenshots/tests
