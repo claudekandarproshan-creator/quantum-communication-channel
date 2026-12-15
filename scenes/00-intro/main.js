@@ -1,5 +1,5 @@
 // Checkpoint 00 · Meet Alice, Bob and Eve. Illustrative scripted scene (SIMULATION, no physics claims).
-import { THREE, run, smooth, win, clamp, lerp, $, makeHuman, monolith, makePhoton, glowTex, textTex } from '../_common/engine.js';
+import { THREE, run, smooth, win, clamp, lerp, $, makeHuman, swapModel, monolith, makePhoton, glowTex, textTex } from '../_common/engine.js';
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const ALICE = V(-16, 0, 0), BOB = V(16, 0, 0), EVE = V(2, 0, -11);
 const KEY = 'BDAC'; // mock FAT answer key, 4 answers
@@ -46,6 +46,7 @@ run({
     }
     const alice = makeHuman(0x4cc3ff); alice.position.copy(ALICE); alice.position.z = 0.6; scene.add(alice);
     const bob = makeHuman(0xffb84c); bob.position.copy(BOB); bob.position.z = 0.6; bob.rotation.y = 0; scene.add(bob);
+    swapModel('alice', alice); swapModel('bob', bob);
     const eve = makeHuman(0x2a2d38, { hood: true }); eve.position.copy(EVE); scene.add(eve);
     const hill = new THREE.Mesh(new THREE.CylinderGeometry(4.5, 6, 1.0, 24), new THREE.MeshStandardMaterial({ color: 0x14171f })); hill.position.set(EVE.x, 0.5 - 0.99, EVE.z); scene.add(hill);
     const laptop = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.08, 0.8), new THREE.MeshBasicMaterial({ color: 0xff3a3a })); laptop.position.set(EVE.x + 1.2, 1.0, EVE.z + 1); scene.add(laptop);

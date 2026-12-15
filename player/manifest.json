@@ -1,8 +1,10 @@
 {
-  "generated": "2026-12-15T07:35:38.028Z",
+  "generated": "2026-12-15T08:37:34.901Z",
   "scenes": {
     "00": "../scenes/00-intro/index.html",
     "01": "../scenes/01-bb84-eve/index.html",
+    "02": "../scenes/02-b92/index.html",
+    "03": "../scenes/03-e91/index.html",
     "04": "../scenes/04-earth-moon/index.html",
     "05": "../scenes/05-applications/index.html",
     "06": "../scenes/06-trusted-nodes/index.html",

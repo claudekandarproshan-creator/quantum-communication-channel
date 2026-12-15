@@ -2,7 +2,7 @@
 // Model: Alice sends bit b in basis Z (0→|0>, 1→|1>) or X (0→|+>, 1→|->). A measurement in the same basis
 // returns the sent bit; in the other basis it returns a fair random bit. Eve (every photon) measures in a random
 // basis and resends what she measured. Sifting keeps rounds where Alice's and Bob's bases match.
-import { THREE, run, smooth, win, clamp, lerp, $, mulberry32, monolith, makePhoton, setPhoton, glowTex } from '../_common/engine.js';
+import { THREE, run, smooth, win, clamp, lerp, $, mulberry32, monolith, makeHuman, swapModel, makePhoton, setPhoton, glowTex } from '../_common/engine.js';
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const AX = -11, BX = 11, EX = 0, FY = 2.4;
 // Mandatory 8-round sequence (project requirements): Alice bit / basis, Bob basis, Bob's example result.
@@ -89,6 +89,9 @@ run({
   build(scene) {
     const mkNode = (x, col) => { const m = monolith(col, 3.6, 7, 1.4); m.position.set(x, 0, -1); scene.add(m); const pad = new THREE.Mesh(new THREE.CylinderGeometry(2.4, 2.6, .25, 32), new THREE.MeshStandardMaterial({ color: 0x1a2030, metalness: .5 })); pad.position.set(x, .12, 0); scene.add(pad); return m; };
     mkNode(AX, 0x4cc3ff); mkNode(BX, 0xffb84c);
+    const alice = makeHuman(0x4cc3ff, { scale: 1.15 }); alice.position.set(AX + 2.6, 0.25, 1.2); scene.add(alice); swapModel('alice', alice);
+    const bob = makeHuman(0xffb84c, { scale: 1.15 }); bob.position.set(BX - 2.6, 0.25, 1.2); scene.add(bob); swapModel('bob', bob);
+    const eveFig = makeHuman(0x2a2d38, { hood: true, scale: 1.15 }); eveFig.position.set(EX + 2.2, -6, -1.5); scene.add(eveFig);
     const fibre = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, BX - AX, 10), new THREE.MeshBasicMaterial({ color: 0x3a5a8a, transparent: true, opacity: .6 })); fibre.rotation.z = Math.PI / 2; fibre.position.set(0, FY, 0); scene.add(fibre);
     // Eve's pylon
     const eve = new THREE.Group();
@@ -104,6 +107,7 @@ run({
     const intro = ['Z0', 'Z1', 'X0', 'X1'].map((k, i) => { const p = makePhoton(COL[k[0]], ang(k[0], +k[1])); p.position.set(-4.5 + i * 3, 4.6, 2); p.visible = false; p.scale.setScalar(1.6); scene.add(p); return p; });
     return {
       update(t) {
+        alice.rotation.y = 0.5 + Math.sin(t) * .1; bob.rotation.y = -0.5 - Math.sin(t) * .1; eveFig.position.y = -6 * (1 - smooth(46, 50, t) * (1 - smooth(92, 96, t))); eveFig.rotation.y = -0.6;
         eve.visible = true; const eIn = smooth(46, 50, t) * (1 - smooth(92, 96, t)); eve.position.y = -5 * (1 - eIn); ring.rotation.z = t * 2; eyeG.material.opacity = .6 + .4 * Math.sin(t * 6); cut.visible = eIn > .9;
         intro.forEach((p, i) => { p.visible = t > 6 && t < 14; p.position.y = 4.6 + Math.sin(t * 2 + i) * .15; p.rotation.y = t * .6; });
         burst.visible = false;

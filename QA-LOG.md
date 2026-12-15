@@ -35,3 +35,8 @@ Run with `node tools/qa/player-e2e.mjs` (headless Chromium, swiftshader WebGL) p
 | 04 Earth–Moon, 05 Applications, 06 Trusted nodes, 07 QRNG | scenes/04–07 | PASS |
 | Drag-orbit, pinch/wheel zoom, double-tap reset on every Three.js scene | scenes/_common/userview.js | PASS (zoom/yaw/pitch verified headless) |
 | Player e2e | tools/qa/player-e2e.mjs | 19/19 |
+
+## 2026-12-15 round 2
+- Player: Pause (P) and ∑ Math panel (M) added; pause verified on 00 (native) and 02 (frame freeze).
+- New engine scenes 02-b92 and 03-e91 replace the older fallbacks; 00 and 01 upgraded (bloom, floating glass shapes, characters). Zero console errors; player e2e passes.
+- Alice/Bob models: put files in scenes/assets/ and list them in scenes/assets/models.json ({"alice":"alice.glb","bob":"bob.glb"}).

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Checkpoint 03 · E91 entanglement and the Bell test · Simulation</title>
+<link rel="stylesheet" href="../_common/style.css">
+<script type="importmap">{ "imports": { "three": "../04-earth-moon/vendor/three/three.module.min.js", "three/addons/": "../04-earth-moon/vendor/three/addons/" } }</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud">
+  <div id="chapter">BEFORE THE BIT<span class="sub" id="sub">CHECKPOINT 03 // E91 · ENTANGLED PAIRS</span></div>
+  <div id="tag" class="mono tagbox">SIMULATION · IDEAL |Φ⁺⟩ PAIRS · SEEDED PRNG</div>
+  <div id="tablePanel" class="panel hidden noview">
+    <div class="ph mono" id="tHead">BB84 · 8 ROUNDS</div>
+    <table class="tbl" id="tbl"></table>
+    <div class="ph mono" style="margin-top:8px">SIFTED KEY (kept rounds)</div>
+    <div class="small mono" id="kRow">Alice <span id="kA" class="keybits">·····</span> &nbsp; Bob <span id="kB" class="keybits">·····</span></div>
+  </div>
+  <div id="sidePanel" class="panel hidden noview">
+    <div class="ph mono" id="sHead">10,000 ROUNDS</div>
+    <div class="small" id="sBody"></div>
+  </div>
+  <div id="labels"></div>
+  <div id="title" class="card hidden">
+    <div class="t-sub mono accent">CHECKPOINT 03</div>
+    <div class="t-big">E91 · Entanglement</div>
+    <div class="t-body">Pairs from one source · key from matching angles · security from the Bell test</div>
+  </div>
+  <div id="outro" class="card hidden">
+    <div class="t-big2">Eve is caught by physics, not by luck.</div>
+    <div class="t-body">Untouched pairs break the classical limit (S ≈ 2.83). Tampered pairs fall to S ≤ 2. That Bell violation is E91's extra advantage over BB84.</div>
+    <div class="t-sub mono accent">CHECKPOINT 03 COMPLETE</div>
+  </div>
+  <div id="caption"><span></span></div>
+  <div id="fade"></div>
+  <div id="foot" class="mono">simulation · ideal single photons, no loss · Bob's mismatched-basis results are random (seeded) · drag to orbit · pinch / scroll to zoom · double-tap to reset</div>
+  <div id="controls" class="mono"><div id="bar"><div id="barFill"></div></div><span id="hint">SPACE pause · ← → seek · R replay</span></div>
+</div>
+<script type="module" src="main.js"></script>
+</body>
+</html>
