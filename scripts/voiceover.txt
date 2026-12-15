@@ -1,5 +1,5 @@
 [CHECKPOINT 00 · THE PAPER THAT MUST NOT LEAK]
-cp00-l01: It's the night before the FAT exam at BIT Chennai.
+cp00-l01: It's the night before the FAT exam at VIT Chennai.
 cp00-l02: Meet Alice. She is a faculty coordinator in the Exam Cell, and she holds the answer key for tomorrow's paper.
 cp00-l03: Meet Bob. He is a faculty coordinator at the Examination Centre across the city. He needs that answer key, and nobody else may see it.
 cp00-l04: And meet Eve. She is a hacker, and she wants the answer key for herself. Tonight she will try every trick she knows.

@@ -10,5 +10,11 @@
   <script type="module" crossorigin src="./assets/index-3LMejP-W.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-By5Rt4VR.css">
 </head>
-<body><div id="root"></div></body>
+<body>
+<script>
+/* No voice-over in the story: keep every media element muted and drop the "Tap for voice-over" / sound buttons. */
+(function(){var op=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){this.muted=true;this.volume=0;return op.call(this);};
+setInterval(function(){document.querySelectorAll('audio,video').forEach(function(m){m.muted=true;m.volume=0;});
+document.querySelectorAll('button').forEach(function(b){if(/voice-over|^sound( on| off)?$/i.test(b.textContent.trim()))b.style.display='none';});},150);})();
+</script><div id="root"></div></body>
 </html>

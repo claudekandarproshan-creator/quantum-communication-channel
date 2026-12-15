@@ -33,7 +33,7 @@ run({
     [56, 72, 'Now Eve measures and resends. The pairs stop being entangled, the key rounds disagree, and S falls to 2 or below.'],
     [72, 86, 'That is E91\'s advantage over BB84: security is proven by a Bell violation, not only by an error rate.']
   ],
-  labels: [{ a: 6, b: 88, html: '<b>ALICE</b>', pos: () => V(AX, 6.2, 0) }, { a: 6, b: 88, html: '<b>BOB</b>', pos: () => V(BX, 6.2, 0) }, { a: 6, b: 60, html: 'ENTANGLED-PAIR SOURCE', pos: () => V(0, 5.4, 0) }, { a: 56, b: 82, html: 'EVE', cls: 'eve', pos: () => V(7, 5.2, 0) }],
+  labels: [{ a: 6, b: 88, html: '<b>ALICE</b>', pos: () => V(AX, 7.6, 0) }, { a: 6, b: 88, html: '<b>BOB</b>', pos: () => V(BX, 7.6, 0) }, { a: 6, b: 60, html: 'ENTANGLED-PAIR SOURCE', pos: () => V(0, 5.4, 0) }, { a: 56, b: 82, html: 'EVE', cls: 'eve', pos: () => V(7, 5.2, 0) }],
   hud(t, show) {
     show('tablePanel', win(t, 30, 82, 0.6)); show('sidePanel', win(t, 14, 88, 0.6));
     const eve = t > 56, C = eve ? C1 : C0, k = t < 44 ? 0 : 1, on = t > 44;
@@ -47,15 +47,15 @@ run({
   },
   build(scene) {
     for (const [x, c] of [[AX, 0x4cc3ff], [BX, 0xffb84c]]) { const m = monolith(c, 3.6, 7, 1.4); m.position.set(x, 0, -1); scene.add(m); }
-    const alice = makeHuman(0x4cc3ff, { scale: 1.15 }); alice.position.set(AX + 2.6, 0.25, 1.2); scene.add(alice); swapModel('alice', alice);
-    const bob = makeHuman(0xffb84c, { scale: 1.15 }); bob.position.set(BX - 2.6, 0.25, 1.2); scene.add(bob); swapModel('bob', bob);
+    const alice = makeHuman(0x4cc3ff, { scale: 1.6 }); alice.position.set(AX + 2.6, 0.25, 1.2); scene.add(alice); swapModel('alice', alice);
+    const bob = makeHuman(0xffb84c, { scale: 1.6 }); bob.position.set(BX - 2.6, 0.25, 1.2); scene.add(bob); swapModel('bob', bob);
     const src = new THREE.Mesh(new THREE.IcosahedronGeometry(1.4, 1), new THREE.MeshBasicMaterial({ color: 0xb56bff, wireframe: true })); src.position.set(0, FY, 0); scene.add(src);
     const core = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex('#b56bff'), color: 0xb56bff, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false })); core.scale.set(5, 5, 1); core.position.copy(src.position); scene.add(core);
     const mkBeam = (x1, x2) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, Math.abs(x2 - x1), 8), new THREE.MeshBasicMaterial({ color: 0x7a5ad8, transparent: true, opacity: .5 })); m.rotation.z = Math.PI / 2; m.position.set((x1 + x2) / 2, FY, 0); scene.add(m); };
     mkBeam(AX + 1.5, -1.4); mkBeam(1.4, BX - 1.5);
     const mkP = c => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex('#fff'), color: c, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false })); s.scale.set(1.3, 1.3, 1); s.visible = false; scene.add(s); return s; };
     const pl = Array.from({ length: 10 }, () => mkP(0x7cf0c8)), pr = Array.from({ length: 10 }, () => mkP(0x7cf0c8));
-    const eve = makeHuman(0x2a2d38, { hood: true, scale: 1.15 }); eve.position.set(7, -6, -3); scene.add(eve);
+    const eve = makeHuman(0x2a2d38, { hood: true, scale: 1.6 }); eve.position.set(7, -6, -3); scene.add(eve);
     const ring = new THREE.Mesh(new THREE.TorusGeometry(1.1, 0.06, 8, 36), new THREE.MeshBasicMaterial({ color: 0xff3030 })); ring.rotation.y = Math.PI / 2; scene.add(ring); ring.visible = false;
     return { update(t) {
       alice.rotation.y = 0.5 + Math.sin(t) * .1; bob.rotation.y = -0.5 - Math.sin(t) * .1; src.rotation.y = t * .8; src.rotation.x = t * .5; core.scale.setScalar(5 + Math.sin(t * 4) * .5);

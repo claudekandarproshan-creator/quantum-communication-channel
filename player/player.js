@@ -247,11 +247,12 @@ function setColors(fromHex, toHex) {
 }
 
 // Pose the 3D world for "progress" u in [0,1] across the departure + tunnel.
-function poseDepart(u, time) {
+function poseDepart(u, time, flyT = 0) {
+  const ext = 40 * (1 - Math.exp(-flyT / 0.9)), fovRelax = 25 * (1 - Math.exp(-flyT / 0.8)); // keep gliding and ease to rest instead of stopping dead
   const approach = ease(clamp01(u / 0.55));
   const through = clamp01((u - 0.55) / 0.45);
-  camera.position.set(Math.sin(time * 0.6) * 0.15 * (1 - approach), 2.8 + 0.4 * approach, 15 - 12.5 * approach - 40 * through * through);
-  camera.fov = 50 + 50 * through * through; camera.updateProjectionMatrix();
+  camera.position.set(Math.sin(time * 0.6) * 0.15 * (1 - approach), 2.8 + 0.4 * approach, 15 - 12.5 * approach - 40 * through * through - ext);
+  camera.fov = 50 + 50 * through * through - fovRelax; camera.updateProjectionMatrix();
   camera.lookAt(0, DOOR_H / 2, camera.position.z - 10);
   const open = ease(clamp01((u - 0.18) / 0.35));
   panels.forEach(h => { h.rotation.y = h.userData.side * open * 1.75; });
@@ -299,12 +300,22 @@ function updateHud() {
   $('back').disabled = busy || index <= 0;
   $('fwd').disabled = busy || index >= STORY.length - 1;
   $('replay').disabled = busy || index < 0;
+  $('homeBtn').style.display = index === STORY.length - 1 && !busy ? '' : 'none';
 }
 
+let ccOn = true;
+// Same-origin tuning of every scene: one logo only (the player's), no play gates, optional captions.
+function tune(frame) {
+  try {
+    const d = frame.contentDocument; if (!d || !d.head) return;
+    let st = d.getElementById('player-tune'); if (!st) { st = d.createElement('style'); st.id = 'player-tune'; d.head.appendChild(st); }
+    st.textContent = '#chapter,#checkpoint{display:none!important}#start,#playBtn{display:none!important}' + (ccOn ? '' : '#caption,.caption{display:none!important}');
+  } catch (e) {}
+}
 function loadInto(frame, i) {
   return new Promise(resolve => {
     const { url, kind } = sceneUrl(i);
-    let done = false; const finish = () => { if (!done) { done = true; resolve(kind); } };
+    let done = false; const finish = () => { if (!done) { done = true; tune(frame); resolve(kind); } };
     frame.onload = finish;
     setTimeout(finish, 8000);  // never hang the story on a slow scene
     frame.dataset.scene = STORY[i].id; frame.dataset.kind = kind;
@@ -345,14 +356,15 @@ async function go(target, dir) {
   });
   // 2) keep flying through the tunnel until the next scene has loaded
   let ready = false; loaded.then(() => { ready = true; });
-  await renderLoop((ms, time) => { poseDepart(1, time + ms / 1000); return !ready; });
+  let flyMs = 0;
+  await renderLoop((ms, time) => { flyMs = ms; poseDepart(1, time + ms / 1000, ms / 1000); return !ready; });
   index = target; log.push(to.id); updateHud();
   // 3) emerge: a portal opens in the middle of the tunnel onto the new scene
   nextFrame.classList.add('emerging');
   const ring = $('ring'); ring.style.opacity = 1;
   const maxR = Math.hypot(innerWidth, innerHeight) * 0.6;
   await renderLoop((ms, time) => {
-    poseDepart(1, time);
+    poseDepart(1, time, (flyMs + ms) / 1000);
     const k = ease(clamp01(ms / tEmerge)), r = 4 + k * maxR;
     nextFrame.style.clipPath = `circle(${r}px at 50% 50%)`;
     ring.style.transform = `scale(${(r * 2) / 10})`;
@@ -404,7 +416,7 @@ async function startCaptions(i) {
   stopCaptions(); const token = capToken;
   const lines = await captionsFor(i);
   if (token !== capToken) return;
-  const voice = $('voice').classList.contains('on') && 'speechSynthesis' in window;
+  const voice = false; // no voice-over in the story
   if (voice) {
     let k = 0;
     const next = () => {
@@ -458,8 +470,7 @@ $('mathClose').onclick = () => { document.body.classList.remove('math-open'); $(
 const forward = () => go(index + 1, 1), back = () => go(index - 1, -1);
 $('fwd').onclick = forward; $('back').onclick = back; $('replay').onclick = replay;
 const toggle = (id, fn) => { $(id).onclick = () => { $(id).classList.toggle('on'); fn && fn($(id).classList.contains('on')); }; };
-toggle('cc', on => document.body.classList.toggle('hide-cc', !on));
-toggle('voice', () => { if (index >= 0 && !busy) startCaptions(index); });
+toggle('cc', on => { ccOn = on; document.body.classList.toggle('hide-cc', !on); if (liveFrame) tune(liveFrame); });
 toggle('auto', on => { if (!on) clearAuto(); });
 addEventListener('keydown', e => {
   if ($('splash').classList.contains('gone') === false) return;
@@ -467,7 +478,6 @@ addEventListener('keydown', e => {
   else if (e.key === 'ArrowLeft') back();
   else if (e.key === 'r' || e.key === 'R') replay();
   else if (e.key === 'c' || e.key === 'C') $('cc').click();
-  else if (e.key === 'v' || e.key === 'V') $('voice').click();
   else if (e.key === 'm' || e.key === 'M') $('math').click();
   else if (e.key === 'p' || e.key === 'P') $('pause').click();
 });
@@ -480,3 +490,17 @@ updateHud();
 setColors(STORY[0].color, STORY[0].color); canvas.classList.add('on');
 renderLoop((ms, time) => { poseDepart(0, time); return !$('splash').classList.contains('gone'); });
 if (Q.has('autostart')) begin();
+
+// ------------------------------------------------------------------ home page (shown at the last checkpoint)
+STORY.forEach((st, k) => { const b = document.createElement('button'); b.innerHTML = `<b>CHECKPOINT ${st.id}</b>${st.title}`; b.onclick = () => { document.body.classList.remove('home-open'); if (k !== index) go(k, k > index ? 1 : -1); else replay(); }; $('homeGrid').appendChild(b); });
+$('homeBtn').onclick = () => document.body.classList.add('home-open');
+$('homeClose').onclick = () => document.body.classList.remove('home-open');
+$('homeStart').onclick = () => { document.body.classList.remove('home-open'); go(0, -1); };
+
+// ------------------------------------------------------------------ backing track (continues across checkpoints)
+const bgm = new Audio('audio/backing.mpeg'); bgm.loop = true; bgm.volume = 0.35;
+const bgmStart = () => { if ($('music').classList.contains('on')) bgm.play().catch(() => {}); };
+$('begin').addEventListener('click', bgmStart);
+toggle('music', on => { on ? bgm.play().catch(() => {}) : bgm.pause(); });
+addEventListener('keydown', e => { if ($('splash').classList.contains('gone') && (e.key === 'b' || e.key === 'B')) $('music').click(); });
+window.__player.bgm = bgm;

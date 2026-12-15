@@ -2,7 +2,7 @@
 // Pure ES module: runs in the browser and in Node (see run-sim.mjs). No randomness outside the seeded PRNG,
 // except the AES-GCM nonce, which uses crypto.getRandomValues as real AES-GCM must.
 
-export const MESSAGE = 'BIT CHENNAI ANSWER KEY  Q1:B Q2:D Q3:A Q4:C Q5:B Q6:A';
+export const MESSAGE = 'VIT CHENNAI ANSWER KEY  Q1:B Q2:D Q3:A Q4:C Q5:B Q6:A';
 export const QBER_THRESHOLD = 0.11;   // abort above 11 % (standard BB84 bound used as policy)
 export const SAMPLE_BITS = 64;         // sifted bits disclosed publicly for the QBER check, then thrown away
 

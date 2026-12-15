@@ -64,3 +64,15 @@ body.math-open #mathPanel{transform:none}
 #mathBody .eq{font:500 14px 'JetBrains Mono',ui-monospace,monospace;background:#ffffff0d;border-left:3px solid #7fd0ff;padding:8px 10px;margin:8px 0}
 #mathBody .note{color:#ffb84c}
 #pause.on{border-color:#ffb84c;color:#ffb84c}
+
+#caption{display:none!important}
+#home{position:fixed;inset:0;z-index:40;display:none;align-items:center;justify-content:center;background:radial-gradient(ellipse at center,#10192ff0,#05070bfa)}
+body.home-open #home{display:flex}
+#homeBox{width:min(900px,94vw);max-height:92vh;overflow:auto;text-align:center;color:#e6ecff}
+#homeBox h2{font:700 clamp(32px,5vw,56px) Rajdhani,sans-serif;letter-spacing:.06em;margin:4px 0;text-transform:uppercase}
+#homeBox .kicker{font:600 13px Rajdhani,sans-serif;letter-spacing:.2em;color:#7fd0ff}
+#homeGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin:18px 0}
+#homeGrid button{padding:14px 12px;border:1px solid #3a4870;background:#0b1224cc;color:#e6ecff;border-radius:10px;cursor:pointer;text-align:left;font:600 15px Rajdhani,sans-serif}
+#homeGrid button:hover{border-color:#7fd0ff;background:#12203c}
+#homeGrid b{display:block;color:#7fd0ff;font-size:12px;letter-spacing:.18em;margin-bottom:4px}
+#homeBtns button{margin:4px;padding:9px 18px;border-radius:18px;border:1px solid #3a4870;background:#0b1224cc;color:#e6ecff;cursor:pointer}

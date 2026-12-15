@@ -2,7 +2,7 @@
 
 A self-contained Three.js scene (no CDN, vendored three r170) that shows a **trusted-node QKD network** as the application of everything before it: QRNG, BB84, E91, QBER checks, and AES-GCM.
 
-**Story.** Alice (Exam Cell, BIT Chennai) must get the exam answer key to Bob (Examination Centre). One fibre is too long, so a trusted university **Relay R** joins two QKD hops:
+**Story.** Alice (Exam Cell, VIT Chennai) must get the exam answer key to Bob (Examination Centre). One fibre is too long, so a trusted university **Relay R** joins two QKD hops:
 
 | Beat | t (s) | What happens | Number shown |
 |---|---|---|---|

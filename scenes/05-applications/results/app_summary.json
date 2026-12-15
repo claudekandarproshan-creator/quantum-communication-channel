@@ -1,6 +1,6 @@
 {
   "type": "SIMULATION (idealised BB84 key + one-time pad / AES-GCM-128)",
-  "message": "BIT CHENNAI ANSWER KEY  Q1:B Q2:D Q3:A Q4:C Q5:B Q6:A",
+  "message": "VIT CHENNAI ANSWER KEY  Q1:B Q2:D Q3:A Q4:C Q5:B Q6:A",
   "message_bits": 424,
   "qber_sample_bits": 64,
   "qber_abort_threshold": 0.11,

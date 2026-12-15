@@ -10,12 +10,12 @@ Viewer controls: Back / Replay / Next only. No checkpoint menu (linear story).
 
 ## CHECKPOINT 00 · The Paper That Must Not Leak
 
-*Visual source:* NEW 3D scene: BIT Chennai campus at night, three character models (new, more detailed than last project)  
+*Visual source:* NEW 3D scene: VIT Chennai campus at night, three character models (new, more detailed than last project)  
 *Length:* ≈85 s
 
 | ID | Time | Narration (voiceover) | On-screen caption | Visual beat |
 |---|---|---|---|---|
-| `cp00-l01` | 0.0–4.6 | It's the night before the FAT exam at BIT Chennai. | BIT Chennai · the night before the FAT exam | Wide establishing shot, campus at night, Exam Cell building lit. SIMULATION tag top-right from frame 1. |
+| `cp00-l01` | 0.0–4.6 | It's the night before the FAT exam at VIT Chennai. | VIT Chennai · the night before the FAT exam | Wide establishing shot, campus at night, Exam Cell building lit. SIMULATION tag top-right from frame 1. |
 | `cp00-l02` | 4.6–13.2 | Meet Alice. She is a faculty coordinator in the Exam Cell, and she holds the answer key for tomorrow's paper. | ALICE · Faculty coordinator, Exam Cell | Dolly to Alice at her desk with a sealed answer-key folder. Blue name card. |
 | `cp00-l03` | 13.2–23.8 | Meet Bob. He is a faculty coordinator at the Examination Centre across the city. He needs that answer key, and nobody else may see it. | BOB · Faculty coordinator, Examination Centre | Cut to Bob at the Exam Centre. Green name card. A fibre line glows between the two buildings. |
 | `cp00-l04` | 23.8–33.6 | And meet Eve. She is a hacker, and she wants the answer key for herself. Tonight she will try every trick she knows. | EVE · Hacker / eavesdropper | Red-lit figure with a laptop crouched by the fibre line between the buildings. Red name card. |

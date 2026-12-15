@@ -9,7 +9,7 @@ export const STORY = [
     id: '00', title: 'Meet Alice, Bob and Eve', color: 0x4cc3ff,
     fallback: [],
     narration: [
-      'BIT Chennai. Exam week.',
+      'VIT Chennai. Exam week.',
       'Alice and Bob are faculty coordinators. Tonight Alice must send the answer key to Bob.',
       'Eve is a hacker who wants that answer key for herself.',
       'Alice will not trust an ordinary channel. She will send the key on single photons of light.'

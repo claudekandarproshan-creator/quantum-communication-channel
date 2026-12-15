@@ -10,7 +10,7 @@
       "number": "00",
       "title": "The Paper That Must Not Leak",
       "header": "CHECKPOINT 00 · THE PAPER THAT MUST NOT LEAK",
-      "source": "NEW 3D scene: BIT Chennai campus at night, three character models (new, more detailed than last project)",
+      "source": "NEW 3D scene: VIT Chennai campus at night, three character models (new, more detailed than last project)",
       "duration_s": 84.6,
       "lines": [
         {
@@ -18,8 +18,8 @@
           "start": 0.0,
           "end": 4.6,
           "duration": 4.6,
-          "narration": "It's the night before the FAT exam at BIT Chennai.",
-          "caption": "BIT Chennai · the night before the FAT exam",
+          "narration": "It's the night before the FAT exam at VIT Chennai.",
+          "caption": "VIT Chennai · the night before the FAT exam",
           "beat": "Wide establishing shot, campus at night, Exam Cell building lit. SIMULATION tag top-right from frame 1."
         },
         {

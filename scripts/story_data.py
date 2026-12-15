@@ -10,10 +10,10 @@ PORTAL = 3.0  # door/portal fly-through after the last line of each checkpoint
 
 CHECKPOINTS = [
  dict(id="cp00", n="00", title="The Paper That Must Not Leak",
-  source="NEW 3D scene: BIT Chennai campus at night, three character models (new, more detailed than last project)",
+  source="NEW 3D scene: VIT Chennai campus at night, three character models (new, more detailed than last project)",
   lines=[
-   ("It's the night before the FAT exam at BIT Chennai.",
-    "BIT Chennai · the night before the FAT exam",
+   ("It's the night before the FAT exam at VIT Chennai.",
+    "VIT Chennai · the night before the FAT exam",
     "Wide establishing shot, campus at night, Exam Cell building lit. SIMULATION tag top-right from frame 1."),
    ("Meet Alice. She is a faculty coordinator in the Exam Cell, and she holds the answer key for tomorrow's paper.",
     "ALICE · Faculty coordinator, Exam Cell",

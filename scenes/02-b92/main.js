@@ -29,7 +29,7 @@ run({
     [56, 72, 'With Eve intercepting, errors appear in the certain bits too, so Alice and Bob catch her here as well.'],
     [72, 80, 'Fewer bits, same alarm: that is the price and the promise of B92.']
   ],
-  labels: [{ a: 6, b: 45, html: '<b>ALICE</b> · |0⟩ or |+⟩ only', pos: () => V(AX, 6.2, 0) }, { a: 6, b: 80, html: '<b>BOB</b> · random Z / X', pos: () => V(BX, 6.2, 0) }],
+  labels: [{ a: 6, b: 45, html: '<b>ALICE</b> · |0⟩ or |+⟩ only', pos: () => V(AX, 7.6, 0) }, { a: 6, b: 80, html: '<b>BOB</b> · random Z / X', pos: () => V(BX, 7.6, 0) }],
   hud(t, show) {
     show('tablePanel', win(t, 13.5, 46, 0.6)); show('sidePanel', win(t, 46, 81, 0.6));
     const c = ['<tr><th>#</th><th>Bit</th><th>State</th><th>Bob</th><th>Out</th><th>Result</th></tr>'];
@@ -46,8 +46,8 @@ run({
   },
   build(scene) {
     for (const [x, c] of [[AX, 0x4cc3ff], [BX, 0xffb84c]]) { const m = monolith(c, 3.6, 7, 1.4); m.position.set(x, 0, -1); scene.add(m); }
-    const alice = makeHuman(0x4cc3ff, { scale: 1.15 }); alice.position.set(AX + 2.6, 0.25, 1.2); scene.add(alice); swapModel('alice', alice);
-    const bob = makeHuman(0xffb84c, { scale: 1.15 }); bob.position.set(BX - 2.6, 0.25, 1.2); scene.add(bob); swapModel('bob', bob);
+    const alice = makeHuman(0x4cc3ff, { scale: 1.6 }); alice.position.set(AX + 2.6, 0.25, 1.2); scene.add(alice); swapModel('alice', alice);
+    const bob = makeHuman(0xffb84c, { scale: 1.6 }); bob.position.set(BX - 2.6, 0.25, 1.2); scene.add(bob); swapModel('bob', bob);
     const fibre = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, BX - AX, 10), new THREE.MeshBasicMaterial({ color: 0x3a5a8a, transparent: true, opacity: .6 })); fibre.rotation.z = Math.PI / 2; fibre.position.set(0, FY, 0); scene.add(fibre);
     const ph = Array.from({ length: 8 }, () => { const p = makePhoton(0xffffff, 0); p.visible = false; scene.add(p); return p; });
     const eve = new THREE.Mesh(new THREE.BoxGeometry(1.8, 4, 1.8), new THREE.MeshStandardMaterial({ color: 0x1a0d10, emissive: 0x551010 })); eve.position.set(EX, -5, 0); scene.add(eve);

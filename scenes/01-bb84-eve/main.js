@@ -56,9 +56,9 @@ run({
     [92, 97, 'Alice and Bob see the high error rate, throw the key away, and send nothing secret.']
   ],
   labels: [
-    { a: 6, b: 44, html: '<b>ALICE</b> · EXAM CELL', pos: () => V(AX, 6.2, 0) },
-    { a: 6, b: 97, html: '<b>BOB</b> · EXAM CENTRE', pos: () => V(BX, 6.2, 0) },
-    { a: 47, b: 90, html: 'EVE · INTERCEPT & RESEND', cls: 'eve', pos: () => V(EX, 6.0, -1) },
+    { a: 6, b: 44, html: '<b>ALICE</b> · EXAM CELL', pos: () => V(AX, 7.6, 0) },
+    { a: 6, b: 97, html: '<b>BOB</b> · EXAM CENTRE', pos: () => V(BX, 7.6, 0) },
+    { a: 47, b: 90, html: 'EVE · INTERCEPT & RESEND', cls: 'eve', pos: () => V(EX, 6.4, -1) },
     { a: 6, b: 14, html: 'Z basis: | and —', pos: () => V(-3, 5, 2) },
     { a: 6, b: 14, html: 'X basis: / and \\', pos: () => V(3, 5, 2) },
   ],
@@ -89,9 +89,9 @@ run({
   build(scene) {
     const mkNode = (x, col) => { const m = monolith(col, 3.6, 7, 1.4); m.position.set(x, 0, -1); scene.add(m); const pad = new THREE.Mesh(new THREE.CylinderGeometry(2.4, 2.6, .25, 32), new THREE.MeshStandardMaterial({ color: 0x1a2030, metalness: .5 })); pad.position.set(x, .12, 0); scene.add(pad); return m; };
     mkNode(AX, 0x4cc3ff); mkNode(BX, 0xffb84c);
-    const alice = makeHuman(0x4cc3ff, { scale: 1.15 }); alice.position.set(AX + 2.6, 0.25, 1.2); scene.add(alice); swapModel('alice', alice);
-    const bob = makeHuman(0xffb84c, { scale: 1.15 }); bob.position.set(BX - 2.6, 0.25, 1.2); scene.add(bob); swapModel('bob', bob);
-    const eveFig = makeHuman(0x2a2d38, { hood: true, scale: 1.15 }); eveFig.position.set(EX + 2.2, -6, -1.5); scene.add(eveFig);
+    const alice = makeHuman(0x4cc3ff, { scale: 1.6 }); alice.position.set(AX + 2.6, 0.25, 1.2); scene.add(alice); swapModel('alice', alice);
+    const bob = makeHuman(0xffb84c, { scale: 1.6 }); bob.position.set(BX - 2.6, 0.25, 1.2); scene.add(bob); swapModel('bob', bob);
+    const eveFig = makeHuman(0x2a2d38, { hood: true, scale: 1.6 }); eveFig.position.set(EX + 2.2, -6, -1.5); scene.add(eveFig);
     const fibre = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, BX - AX, 10), new THREE.MeshBasicMaterial({ color: 0x3a5a8a, transparent: true, opacity: .6 })); fibre.rotation.z = Math.PI / 2; fibre.position.set(0, FY, 0); scene.add(fibre);
     // Eve's pylon
     const eve = new THREE.Group();

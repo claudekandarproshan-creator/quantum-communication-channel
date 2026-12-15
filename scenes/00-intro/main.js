@@ -15,7 +15,7 @@ run({
     [42, [-8, 6, 16], [-8, 3, 0]], [50, [0, 5, 14], [0, 3, 0]], [58, [10, 4, 12], [14, 2.5, 0]], [62, [14, 5, 14], [16, 2.5, 0]]
   ],
   captions: [
-    [5.5, 13, 'BIT Chennai, exam week. Alice is a faculty coordinator in the exam cell.'],
+    [5.5, 13, 'VIT Chennai, exam week. Alice is a faculty coordinator in the exam cell.'],
     [17, 25, 'Bob is a faculty coordinator at the examination centre across campus.'],
     [28, 37, 'Eve is a hacker. She wants the FAT answer key for herself.'],
     [38, 46, 'Alice must send the answer key to Bob. First it becomes bits: eight bits for every letter.'],
@@ -23,9 +23,9 @@ run({
     [54, 58.2, 'Eve is watching the fibre. She is about to try to stop the photons.']
   ],
   labels: [
-    { a: 6, b: 16, html: '<b>ALICE</b> · EXAM CELL · VIT CHENNAI', pos: () => V(-16, 5.4, 0) },
-    { a: 17, b: 27, html: '<b>BOB</b> · EXAMINATION CENTRE', pos: () => V(16, 5.4, 0) },
-    { a: 28, b: 58, html: 'EVE · HACKER', cls: 'eve', pos: () => V(2, 5.3, -11) },
+    { a: 6, b: 16, html: '<b>ALICE</b> · EXAM CELL · VIT CHENNAI', pos: () => V(-16, 6.8, 0) },
+    { a: 17, b: 27, html: '<b>BOB</b> · EXAMINATION CENTRE', pos: () => V(16, 6.8, 0) },
+    { a: 28, b: 58, html: 'EVE · HACKER', cls: 'eve', pos: () => V(2, 6.8, -11) },
     { a: 38, b: 46, html: 'FAT ANSWER KEY', pos: () => V(-12, 7.0, 0) },
   ],
   hud(t, show) {
@@ -44,10 +44,10 @@ run({
       const desk = new THREE.Mesh(new THREE.BoxGeometry(5, 1.1, 1.8), new THREE.MeshStandardMaterial({ color: 0x252c3a, metalness: .4, roughness: .5 })); desk.position.set(p.x, 0.55, p.z - 1.6); scene.add(desk);
       const screen = new THREE.Mesh(new THREE.BoxGeometry(1.6, 1, 0.1), new THREE.MeshBasicMaterial({ color: col })); screen.position.set(p.x, 1.8, p.z - 1.9); scene.add(screen);
     }
-    const alice = makeHuman(0x4cc3ff); alice.position.copy(ALICE); alice.position.z = 0.6; scene.add(alice);
-    const bob = makeHuman(0xffb84c); bob.position.copy(BOB); bob.position.z = 0.6; bob.rotation.y = 0; scene.add(bob);
+    const alice = makeHuman(0x4cc3ff, { scale: 1.5 }); alice.position.copy(ALICE); alice.position.z = 0.6; scene.add(alice);
+    const bob = makeHuman(0xffb84c, { scale: 1.5 }); bob.position.copy(BOB); bob.position.z = 0.6; bob.rotation.y = 0; scene.add(bob);
     swapModel('alice', alice); swapModel('bob', bob);
-    const eve = makeHuman(0x2a2d38, { hood: true }); eve.position.copy(EVE); scene.add(eve);
+    const eve = makeHuman(0x2a2d38, { hood: true, scale: 1.5 }); eve.position.copy(EVE); scene.add(eve);
     const hill = new THREE.Mesh(new THREE.CylinderGeometry(4.5, 6, 1.0, 24), new THREE.MeshStandardMaterial({ color: 0x14171f })); hill.position.set(EVE.x, 0.5 - 0.99, EVE.z); scene.add(hill);
     const laptop = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.08, 0.8), new THREE.MeshBasicMaterial({ color: 0xff3a3a })); laptop.position.set(EVE.x + 1.2, 1.0, EVE.z + 1); scene.add(laptop);
     const eveLight = new THREE.PointLight(0xff3030, 0, 18); eveLight.position.set(EVE.x, 3, EVE.z + 2); scene.add(eveLight);

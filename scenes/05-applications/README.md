@@ -3,7 +3,7 @@
 **Type: SIMULATION (idealised).** BB84 key generation is a seeded Monte Carlo; the encryption is real: a one-time pad (XOR) and
 standard AES-GCM-128 via WebCrypto with a fresh 96-bit nonce per encryption. Mock payload only.
 
-Alice (Exam Cell, BIT Chennai) sends the answer key to Bob (Examination Centre) using a key grown with BB84.
+Alice (Exam Cell, VIT Chennai) sends the answer key to Bob (Examination Centre) using a key grown with BB84.
 
 | Beat | Time (s) | What is shown |
 |---|---|---|

@@ -1,5 +1,5 @@
 // Checkpoint 06 · Trusted quantum nodes — scripted 3D explainer (Three.js).
-// Story: Alice (Exam Cell, BIT Chennai) must get the exam answer key to Bob (Examination Centre).
+// Story: Alice (Exam Cell, VIT Chennai) must get the exam answer key to Bob (Examination Centre).
 // One QKD link cannot span the distance, so a trusted university relay R joins two hops:
 //   hop A–R builds K_AR (BB84), hop R–B builds K_RB (BB84 aborted by Eve's QBER, then E91 passes).
 // The QRNG session key K_S is forwarded by one-time-pad re-encryption:
@@ -43,7 +43,7 @@ console.assert(K.c1 === '1101' && K.r === '1011' && K.c2 === '0111' && K.b === '
 window.__sim = { SIM: { ar: { ...SIM.ar, rounds: undefined }, rbEve: { ...SIM.rbEve, rounds: undefined }, rb: SIM.rb }, K };
 
 // ---------------------------------------------------------------- AES-GCM with WebCrypto (real cipher, mock payload)
-const PAPER = 'BIT CHENNAI · MOCK EXAM · ANSWER KEY\nQ1 B   Q2 D   Q3 A   Q4 C   Q5 B';
+const PAPER = 'VIT CHENNAI · MOCK EXAM · ANSWER KEY\nQ1 B   Q2 D   Q3 A   Q4 C   Q5 B';
 const AES = { ready: false };
 const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
 (async () => {
@@ -320,7 +320,7 @@ function paperTexture(locked) {
   const c = document.createElement('canvas'); c.width = 256; c.height = 340; const g = c.getContext('2d');
   g.fillStyle = '#f4efe4'; g.fillRect(0, 0, 256, 340);
   g.fillStyle = '#1b1b1b'; g.font = 'bold 22px Inter, sans-serif'; g.fillText('ANSWER KEY', 30, 46);
-  g.font = '14px Inter, sans-serif'; g.fillText('BIT Chennai · mock exam', 30, 70);
+  g.font = '14px Inter, sans-serif'; g.fillText('VIT Chennai · mock exam', 30, 70);
   g.fillStyle = '#9a9a9a'; for (let i = 0; i < 9; i++) g.fillRect(30, 100 + i * 22, 140 + (i * 37) % 60, 7);
   if (locked) {
     g.fillStyle = 'rgba(10,12,18,.86)'; g.fillRect(0, 0, 256, 340);
@@ -338,7 +338,7 @@ scene.add(paper);
 const labelsEl = $('labels');
 function label(html, cls = '') { const d = document.createElement('div'); d.className = 'lbl ' + cls; d.innerHTML = html; labelsEl.appendChild(d); return d; }
 const LBL = [
-  { el: label('<b>ALICE</b> · EXAM CELL · BIT CHENNAI'), pos: () => A.nodePos.clone().add(V(0, 2.2, 0)), vis: t => win(t, 7.5, 104) },
+  { el: label('<b>ALICE</b> · EXAM CELL · VIT CHENNAI'), pos: () => A.nodePos.clone().add(V(0, 2.2, 0)), vis: t => win(t, 7.5, 104) },
   { el: label('<b>BOB</b> · EXAMINATION CENTRE'), pos: () => B.nodePos.clone().add(V(0, 2.2, 0)), vis: t => win(t, 7.5, 104) * (1 - win(t, 36.5, 47.5)) },
   { el: label('<b>RELAY R</b> · TRUSTED UNIVERSITY NODE'), pos: () => R.nodePos.clone().add(V(0, 3.2, 0)), vis: t => win(t, 19, 104) },
   { el: label('<b>EVE</b> · TAP ON THE FIBRE', 'eve'), pos: () => EVE.g.position.clone().add(V(0, 1.6, 0)), vis: t => win(t, 37.5, 46) },
@@ -398,7 +398,7 @@ function cameraAt(t) {
 
 // ---------------------------------------------------------------- captions (voiceover lines)
 const CAPTIONS = [
-  [6.8, 11, 'Alice runs the Exam Cell at BIT Chennai. Bob runs the Examination Centre. The answer key must reach him unread.'],
+  [6.8, 11, 'Alice runs the Exam Cell at VIT Chennai. Bob runs the Examination Centre. The answer key must reach him unread.'],
   [11, 15.6, 'One fibre all the way? Photons get absorbed along the glass. Past a few hundred kilometres almost none arrive.'],
   [15.6, 21.5, 'So the university adds a node in the middle: Relay R. Two short quantum links instead of one long one.'],
   [21.5, 27.5, 'Hop A–R runs BB84. Alice sends photons in random bases; Alice and the relay keep only the rounds where bases matched.'],

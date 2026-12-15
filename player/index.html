@@ -17,7 +17,7 @@
 </div>
 
 <div id="splash">
-  <div class="kicker">BIT CHENNAI · QUANTUM COMMUNICATION</div>
+  <div class="kicker">VIT CHENNAI · QUANTUM COMMUNICATION</div>
   <h1>Before the Bit</h1>
   <p>Alice must send the exam answer key to Bob. Eve wants it. A linear journey through BB84, B92, E91, entanglement, applications, trusted nodes and QRNG.</p>
   <button id="begin">Enter the story ▶</button>
@@ -33,16 +33,18 @@
     <button id="back" title="Back to the previous checkpoint (←)">◀ Back</button>
     <button id="replay" title="Replay this checkpoint (R)">⟲ Replay</button>
     <button id="pause" title="Pause / resume the scene (Space)">⏸ Pause</button>
+    <button id="homeBtn" style="display:none" title="All checkpoints">⌂ Home</button>
     <button id="fwd" title="Forward to the next checkpoint (→)">Forward ▶</button>
     <span class="sep"></span>
     <button id="math" class="toggle" title="Show the mathematics behind this checkpoint (M)">∑ Math</button>
+    <button id="music" class="toggle on" title="Backing track (B)">♪ Music</button>
     <button id="cc" class="toggle on" title="Captions (C)">CC</button>
-    <button id="voice" class="toggle" title="Read narration aloud (V)">🔊 Voice</button>
     <button id="auto" class="toggle on" title="Go on automatically when a checkpoint ends">Auto</button>
   </div>
 </div>
 <aside id="mathPanel" aria-label="Mathematics"><div id="mathHead"><b>THE MATHS</b><span id="mathCp"></span><button id="mathClose" title="Close">✕</button></div><div id="mathBody"></div></aside>
 <div id="caption" role="status" aria-live="polite"></div>
+<div id="home" aria-label="All checkpoints"><div id="homeBox"><div class="kicker">VIT CHENNAI · QUANTUM COMMUNICATION</div><h2>Before the Bit</h2><p>Pick any checkpoint to watch it again.</p><div id="homeGrid"></div><div id="homeBtns"><button id="homeStart">⟲ Whole story from the start</button><button id="homeClose">Close</button></div></div></div>
 <div id="nextNote"></div>
 
 <script type="module" src="player.js"></script>
