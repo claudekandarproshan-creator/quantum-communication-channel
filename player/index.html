@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Before the Bit: Alice, Bob and Eve</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="player.css">
+</head>
+<body>
+<div id="stage">
+  <iframe id="sceneA" class="scene" title="Checkpoint scene" allow="autoplay; fullscreen"></iframe>
+  <iframe id="sceneB" class="scene" title="Checkpoint scene" allow="autoplay; fullscreen"></iframe>
+  <canvas id="portal"></canvas>
+  <div id="ring"></div>
+  <div id="flash"></div>
+  <div id="card"><div class="cp" id="cardCp"></div><div class="t" id="cardTitle"></div></div>
+</div>
+
+<div id="splash">
+  <div class="kicker">BIT CHENNAI · QUANTUM COMMUNICATION</div>
+  <h1>Before the Bit</h1>
+  <p>Alice must send the exam answer key to Bob. Eve wants it. A linear journey through BB84, B92, E91, entanglement, applications, trusted nodes and QRNG.</p>
+  <button id="begin">Enter the story ▶</button>
+</div>
+
+<div id="brand"><b>BEFORE THE BIT</b><span id="brandSub">STORY // ALL CHECKPOINTS, IN ORDER</span></div>
+<div id="hud">
+  <div id="where"><span id="hudCp"></span><span id="hudTitle"></span></div>
+  <div id="dots" aria-hidden="true"></div>
+  <div id="controls">
+    <button id="back" title="Back to the previous checkpoint (←)">◀ Back</button>
+    <button id="replay" title="Replay this checkpoint (R)">⟲ Replay</button>
+    <button id="fwd" title="Forward to the next checkpoint (→)">Forward ▶</button>
+    <span class="sep"></span>
+    <button id="cc" class="toggle on" title="Captions (C)">CC</button>
+    <button id="voice" class="toggle" title="Read narration aloud (V)">🔊 Voice</button>
+    <button id="auto" class="toggle on" title="Go on automatically when a checkpoint ends">Auto</button>
+  </div>
+</div>
+<div id="caption" role="status" aria-live="polite"></div>
+<div id="nextNote"></div>
+
+<script type="module" src="player.js"></script>
+</body>
+</html>

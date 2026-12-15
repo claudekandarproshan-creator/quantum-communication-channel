@@ -1,0 +1,26 @@
+# QA log
+
+Run with `node tools/qa/player-e2e.mjs` (headless Chromium, swiftshader WebGL) plus a separate QA-reviewer pass that hammered the controls.
+
+## 2026-12-15 12:15 IST: player + current scenes on main
+
+| Module | Source used | Result | Notes |
+|---|---|---|---|
+| Player shell (order, Forward/Back/Replay, end stops, no picker) | player/ | PASS | 19/19 checks; order log 0,1,2,3,4,5,6,7,6,5 |
+| Door/portal transition | player/ | PASS | Gate, tunnel and portal-open reveal on every move |
+| Captions | player/story.js | PASS | No scripts/ files yet, built-in narration used |
+| Auto-advance on `qkd-scene-complete` | player/ | PASS | 3 s countdown; cancelled by Back/Replay |
+| 00 Intro | placeholder | PENDING | Real scene not on main yet |
+| 01 BB84 with Eve | placeholder | PENDING | Real scene not on main yet |
+| 02 B92 | part3-b92-vs-bb84 (fallback) | PASS | Loads, no console errors |
+| 03 E91 | part2-e91-eavesdrop (fallback) | PASS | Loads, no console errors |
+| 04 Entanglement | part1-entanglement (fallback) | PASS | Loads, no console errors; Earth–Moon version pending |
+| 05 Applications | placeholder | PENDING | Real scene not on main yet |
+| 06 Trusted nodes | placeholder | PENDING | Real scene not on main yet |
+| 07 QRNG | scenes/07-qrng (cp6 sandbox dist) | PASS | Loads, no console errors; last checkpoint so no completion signal needed |
+
+## Fixed after the QA-reviewer pass
+1. A stale Replay load could restart captions 8 s later on another checkpoint → navigation token.
+2. Going Back to a finished checkpoint never auto-advanced again → completion reset on each visit.
+3. Auto button off-screen at 390 px wide → controls wrap.
+4. Captions covered the HUD on phones → raised on narrow screens.

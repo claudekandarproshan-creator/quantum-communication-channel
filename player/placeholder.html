@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Checkpoint placeholder</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+html,body{margin:0;height:100%;background:#05070d;color:#dfe7ff;font-family:system-ui,Segoe UI,Roboto,sans-serif;overflow:hidden}
+.wrap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center}
+.cp{letter-spacing:.35em;font-size:13px;color:#7fb4ff}
+h1{margin:0;font-size:clamp(28px,5vw,56px);font-weight:700}
+p{margin:0;max-width:640px;color:#9aa6c4;line-height:1.5}
+.bar{width:min(520px,70vw);height:4px;background:#1b2238;border-radius:2px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#4cc3ff,#b56bff)}
+.orb{width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#9fe3ff,#3b6dff 45%,#120c33 75%);box-shadow:0 0 60px #3b6dff88;animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.tag{font-size:12px;color:#ffcf6b;border:1px solid #ffcf6b55;padding:4px 10px;border-radius:12px}
+</style></head><body>
+<div class="wrap">
+  <div class="orb"></div>
+  <div class="cp" id="cp">CHECKPOINT</div>
+  <h1 id="title">Scene</h1>
+  <p id="desc">This checkpoint's 3D scene is still being built. The player will load it automatically once it lands on main.</p>
+  <div class="tag">PLACEHOLDER</div>
+  <div class="bar"><i id="fill"></i></div>
+</div>
+<script>
+const q = new URLSearchParams(location.search);
+const id = q.get('scene') || '??';
+document.getElementById('cp').textContent = 'CHECKPOINT ' + id;
+document.getElementById('title').textContent = q.get('title') || 'Scene';
+document.title = 'Checkpoint ' + id + ' (placeholder)';
+const DUR = parseFloat(q.get('dur') || '6') * 1000;
+let t0 = 0, done = false, raf = 0;
+function tick(now) {
+  if (!t0) t0 = now;
+  const k = Math.min(1, (now - t0) / DUR);
+  document.getElementById('fill').style.width = (k * 100) + '%';
+  if (k >= 1 && !done) { done = true; parent.postMessage({ type: 'qkd-scene-complete', scene: id }, '*'); }
+  if (k < 1) raf = requestAnimationFrame(tick);
+}
+function start() { cancelAnimationFrame(raf); t0 = 0; done = false; raf = requestAnimationFrame(tick); }
+addEventListener('message', e => { if (e.data && (e.data.type === 'qkd-replay' || e.data.type === 'qkd-scene-play')) start(); });
+if (q.get('autoplay') !== '0') start();
+</script>
+</body></html>
