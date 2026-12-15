@@ -38,6 +38,16 @@ window.__data = { seedEve8: SEED, rowsA, rowsB, BIG0, BIG1 };
 const TA0 = 14, DA = 3.0, TB0 = 52, DB = 3.4, TEND = 100;
 const roundStart = (phase, i) => phase === 'A' ? TA0 + i * DA : TB0 + i * DB;
 
+// Interactable: after Eve intercepts, the viewer can open the E91 eavesdrop view (part2) over the scene, play with it, close it and carry on.
+const ov = { open: false };
+{
+  const ovEl = $('eveOv'), fr = $('eveFrame');
+  const openOv = () => { if (ov.open) return; ov.open = true; postMessage({ type: 'qkd-pause' }, '*'); fr.src = '../../part2-e91-eavesdrop/index.html?embed=1'; ovEl.classList.remove('hidden'); };
+  const closeOv = () => { if (!ov.open) return; ov.open = false; ovEl.classList.add('hidden'); fr.src = 'about:blank'; focus(); postMessage({ type: 'qkd-play' }, '*'); };
+  $('eveTap').onclick = openOv; $('eveClose').onclick = closeOv;
+  addEventListener('keydown', e => { if (e.code === 'Escape') closeOv(); });
+  addEventListener('message', e => { if (e.data && e.data.type === 'qkd-replay') closeOv(); });
+}
 run({
   id: '01', duration: TEND,
   keys: [
@@ -64,6 +74,7 @@ run({
   ],
   hud(t, show) {
     const inA = t >= TA0 - 1 && t < TEND - 0, onTable = win(t, TA0 - 0.5, 80, 0.6);
+    show('eveTap', win(t, 52, 80, 0.6) * (ov.open ? 0 : 1));
     show('tablePanel', onTable); show('sidePanel', win(t, 81, 98, 0.5));
     const phase = t < 48 ? 'A' : 'B'; const rows = phase === 'A' ? rowsA : rowsB;
     const cells = [];
