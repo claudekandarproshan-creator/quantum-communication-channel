@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkpoint 04 · Entanglement from Earth to the Moon · Simulation</title>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": {
+    "three": "./vendor/three/three.module.min.js",
+    "three/addons/": "./vendor/three/addons/"
+} }
+</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud">
+  <div id="chapter">BEFORE THE BIT<span class="sub">CHECKPOINT 04 // ENTANGLEMENT ACROSS SPACE</span></div>
+  <div id="tag" class="mono tagbox">SIMULATION · IDEAL BELL STATE |Φ⁺⟩ · DISTANCE DRAWN 2× SHORTER</div>
+
+  <div id="statePanel" class="panel hidden">
+    <div class="ph mono">SHARED STATE</div>
+    <div class="formula">|Φ<sup>+</sup>⟩ = <span class="acc">(|00⟩ + |11⟩)</span> / √2</div>
+    <div class="small mono">one state for the pair · no state for either qubit alone</div>
+  </div>
+
+  <div id="distPanel" class="panel hidden">
+    <div class="ph mono">EARTH → MOON</div>
+    <div class="row"><span class="dim mono">distance</span><span id="distVal" class="big mono">0 km</span></div>
+    <div class="row"><span class="dim mono">light travel time</span><span id="ltVal" class="big mono accent">0.00 s</span></div>
+    <div id="slowmo" class="small mono dim">slow motion · real flight takes 1.28 s</div>
+  </div>
+
+  <div id="alicePanel" class="panel side hidden">
+    <div class="ph mono">ALICE · EARTH STATION</div>
+    <div id="aBits" class="bits"></div>
+    <div id="aStat" class="small mono"></div>
+  </div>
+  <div id="bobPanel" class="panel side hidden">
+    <div class="ph mono">BOB · MOON BASE</div>
+    <div id="bBits" class="bits"></div>
+    <div id="bStat" class="small mono"></div>
+  </div>
+  <div id="matchPanel" class="panel hidden"></div>
+
+  <div id="evePanel" class="panel hidden">
+    <div class="ph mono" style="color:#ff6b6b">MONOGAMY OF ENTANGLEMENT</div>
+    <div class="small">If Alice and Bob share a <b>maximally</b> entangled pair, a third system cannot be correlated with it. Eve can only grab a photon by measuring it, which breaks the pair.</div>
+    <div class="small mono dim" style="margin-top:6px">CHSH: no Eve S = 2√2 ≈ 2.83 · any measure-and-resend attack S ≤ 2</div>
+  </div>
+
+  <div id="labels"></div>
+
+  <div id="title" class="card hidden">
+    <div class="t-sub mono accent">CHECKPOINT 04</div>
+    <div class="t-big">Entangled from Earth to the Moon</div>
+    <div class="t-body">Two qubits · one state · 384,400 km</div>
+  </div>
+  <div id="outro" class="card hidden">
+    <div class="t-big2">Correlated, not communicating.</div>
+    <div class="t-body">Results match instantly at any distance, yet no message moves faster than light.<br>And because entanglement can't be shared with a third party, Eve's grab always leaves fingerprints.</div>
+    <div class="t-sub mono accent">CHECKPOINT 04 COMPLETE</div>
+    <a id="nextBtn" class="mono hidden" href="#">NEXT →</a>
+  </div>
+
+  <div id="caption"><span></span></div>
+  <div id="fade"></div>
+  <div id="foot" class="mono">simulation · ideal |Φ⁺⟩ pairs, lossless · seeded pseudo-random numbers stand in for quantum randomness · Earth and Moon drawn to size, distance shortened 2× · Earth texture procedural</div>
+  <div id="controls" class="mono">
+    <div id="bar"><div id="barFill"></div></div>
+    <span id="hint">SPACE pause · ← → seek · R replay</span>
+  </div>
+</div>
+<script type="module" src="main.js"></script>
+</body>
+</html>
