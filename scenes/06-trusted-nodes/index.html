@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkpoint 06 · Trusted quantum nodes · Simulation</title>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three/three.module.min.js", "three/addons/": "./vendor/three/addons/" } }
+</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="labels"></div>
+<div id="hud">
+  <div id="chapter" class="mono"><b>BEFORE THE BIT</b><br><span class="accent">CHECKPOINT 06 // TRUSTED QUANTUM NODES</span></div>
+  <div id="tag" class="mono tagbox">SIMULATION · IDEAL DEVICES · 4-BIT TEACHING KEYS</div>
+
+  <div id="hopAR" class="panel hop hidden"></div>
+  <div id="hopRB" class="panel hop hidden"></div>
+  <div id="ksPanel" class="panel hidden"></div>
+
+  <div id="xor" class="panel hidden">
+    <div class="ph mono" id="xorStep"></div>
+    <div class="xeq mono" id="xorEq"></div>
+    <div class="small dim" id="xorNote"></div>
+  </div>
+
+  <div id="question" class="card hidden">
+    <div class="mono accent t-sub">PAUSE · INSIDE THE RELAY</div>
+    <div class="t-big2">Who can read the session key right now?</div>
+    <div class="choices">
+      <div class="choice" data-c="eve">Eve<br><span class="dim small">the hacker on the line</span></div>
+      <div class="choice" data-c="bob">Bob<br><span class="dim small">the exam centre</span></div>
+      <div class="choice" data-c="relay">Relay R<br><span class="dim small">the university node</span></div>
+    </div>
+    <div class="mono dim t-sub" id="qTimer"></div>
+    <div id="qAnswer" class="hidden">
+      <div class="t-body"><b class="accent">Relay R.</b> It has just decrypted K<sub>S</sub> = 1011 and holds it in plain form in memory.<br>
+      Eve saw only 1101, which is useless without K<sub>AR</sub>. Bob has nothing yet.<br>
+      So a relay must be a <b>trusted node</b>: locked, guarded and audited, because whoever controls it can read every key it forwards.</div>
+    </div>
+  </div>
+
+  <div id="aes" class="panel hidden"></div>
+  <div id="outcomes" class="panel hidden"></div>
+
+  <div id="title" class="card">
+    <div class="mono accent t-sub">CHECKPOINT 06</div>
+    <div class="t-big">Trusted quantum nodes</div>
+    <div class="t-body">Everything so far, working together to deliver one exam answer key.</div>
+    <button id="playBtn" class="mono">▶ PLAY</button>
+  </div>
+  <div id="recap" class="card hidden">
+    <div class="mono accent t-sub">WHAT EACH PIECE DID</div>
+    <div class="t-big2">The answer key arrived. Eve got nothing.</div>
+    <div class="recap-grid">
+      <div><b>QRNG</b><span>picked the session key K<sub>S</sub></span></div>
+      <div><b>BB84 · E91</b><span>built a separate key on each hop (B92 works here too)</span></div>
+      <div><b>QBER check</b><span>caught Eve and aborted the bad hop</span></div>
+      <div><b>Trusted relay</b><span>forwarded K<sub>S</sub> by one-time-pad re-encryption</span></div>
+      <div><b>AES-GCM</b><span>locked the answer key and detected tampering</span></div>
+    </div>
+    <div class="small dim mono recap-note">Assumed: authenticated classical channel, physically secure relay. Omitted in this prototype: error reconciliation, privacy amplification, finite-key bounds.</div>
+    <a id="nextBtn" class="mono hidden" href="#">NEXT ▸</a>
+  </div>
+
+  <div id="caption"></div>
+  <div id="controls" class="mono">
+    <button id="bBack" title="Back 10 s (←)">« 10s</button>
+    <button id="bPause" title="Pause (space)">❚❚</button>
+    <button id="bFwd" title="Forward 10 s (→)">10s »</button>
+    <button id="bReplay" title="Replay (R)">↺ REPLAY</button>
+    <div id="scrub"><div id="scrubFill"></div></div>
+  </div>
+</div>
+<script type="module" src="main.js"></script>
+</body>
+</html>
