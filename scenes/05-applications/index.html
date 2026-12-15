@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkpoint 05 · Applications: sending the answer key</title>
+<meta name="claude:search" content="3D animated explainer: Alice and Bob use a BB84 quantum key to encrypt an exam answer key with a one-time pad and AES-GCM. Bitstreams of message, key and ciphertext flow between stations. Eve taps the quantum channel, corrupting Bob's key; decrypted characters garble, QBER jumps to 28% and the protocol aborts.">
+<style>
+  :root { --orange:#f08a45; --cyan:#5fd4ff; --green:#4ee39a; --red:#ff4d5e; --violet:#b48cff;
+          --mono: ui-monospace, "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+          --sans: Inter, "Helvetica Neue", Arial, sans-serif; }
+  html, body { margin:0; height:100%; background:#000; overflow:hidden; color:#e9e9ea; font-family:var(--sans); }
+  canvas { display:block; }
+  .hud { position:fixed; pointer-events:none; }
+  #tl { top:30px; left:40px; width:520px; }
+  #checkpoint { font-family:var(--mono); color:var(--orange); letter-spacing:.18em; font-size:15px; }
+  #runlabel { font-family:var(--mono); font-size:12px; letter-spacing:.16em; margin-top:8px; color:#bfc3cc; min-height:16px; }
+  #runlabel.eve { color:var(--red); }
+  .panel { background:rgba(12,13,18,.8); border:1px solid #262933; border-radius:8px; padding:12px 16px;
+           backdrop-filter:blur(4px); transition:opacity .6s, transform .6s; }
+  .panel.hidden { opacity:0; transform:translateY(-8px); }
+  .ptitle { font-family:var(--mono); color:var(--orange); font-size:11px; letter-spacing:.16em; margin-bottom:8px; }
+  #bitstream { margin-top:14px; }
+  .brow { display:flex; align-items:baseline; font-family:var(--mono); font-size:13px; margin:3px 0; white-space:nowrap; }
+  .brow .lab { width:118px; font-size:10.5px; letter-spacing:.08em; color:#9a9ea8; flex:none; }
+  .brow .bits { letter-spacing:.06em; color:#e8e8ea; }
+  .brow .bits i { font-style:normal; margin-right:7px; }
+  .b1 { color:var(--orange); } .b0 { color:var(--cyan); } .bx { color:var(--red) !important; text-decoration:underline; font-weight:700; }
+  .brow.op .lab { color:#6d717b; }
+  #tr { top:28px; right:36px; width:300px; display:flex; flex-direction:column; gap:10px; align-items:stretch; }
+  .tag { align-self:flex-end; font-family:var(--mono); font-size:12px; letter-spacing:.14em; border:1px solid #3a3d44;
+         background:rgba(15,16,20,.75); padding:7px 11px; border-radius:4px; color:#d9d9dc; }
+  .row { display:flex; justify-content:space-between; font-family:var(--mono); font-size:12px; color:#bdbdc2; margin-top:6px; letter-spacing:.05em; }
+  .row b { color:#fff; font-weight:600; } .row b.bad { color:var(--red); } .row b.good { color:var(--green); }
+  .gauge { position:relative; height:10px; background:#1d1f25; border-radius:5px; margin:8px 0 22px; }
+  .gauge .fill { position:absolute; left:0; top:0; bottom:0; border-radius:5px; background:var(--green); transition:width .3s, background .3s; }
+  .gauge .mk { position:absolute; top:-5px; width:2px; height:20px; background:#ddd; }
+  .gauge .mk span { position:absolute; top:22px; transform:translateX(-50%); white-space:nowrap; font-family:var(--mono); font-size:9.5px; color:#9a9a9f; }
+  #qbig { font-family:var(--mono); font-size:34px; font-weight:600; margin-top:2px; }
+  #qbig.bad { color:var(--red); }
+  #chars { left:50%; bottom:92px; transform:translateX(-50%); width:min(900px,92vw); }
+  .crow { display:flex; align-items:center; font-family:var(--mono); margin:4px 0; }
+  .crow .lab { width:150px; font-size:10.5px; letter-spacing:.1em; color:#9a9ea8; flex:none; }
+  .crow .txt { font-size:16px; letter-spacing:.02em; white-space:pre; }
+  .crow .txt span.ok { color:var(--green); } .crow .txt span.no { color:var(--red); } .crow .txt span.in { color:#fff; } .crow .txt span.pend { color:#3b3e46; }
+  .crow .cnt { margin-left:auto; font-size:12px; color:#cfd2d8; padding-left:12px; white-space:nowrap; }
+  #caption { position:fixed; bottom:24px; left:50%; transform:translateX(-50%); background:rgba(0,0,0,.9); padding:9px 20px;
+             font-size:21px; line-height:1.32; max-width:min(1040px,88vw); text-align:center; transition:opacity .4s; }
+  #caption.off { opacity:0; }
+  #title { position:fixed; top:40%; left:50%; transform:translate(-50%,-50%); text-align:center; pointer-events:none; transition:opacity 1s; }
+  #title h1 { font-weight:600; font-size:52px; margin:0; color:rgba(255,255,255,.92); letter-spacing:-.01em; }
+  #title div { font-family:var(--mono); color:rgba(240,138,69,.85); letter-spacing:.2em; font-size:13px; margin-top:12px; }
+  #banner { position:fixed; top:47%; left:50%; transform:translate(-50%,-50%) scale(.96); font-family:var(--mono); letter-spacing:.16em;
+            padding:14px 28px; font-size:18px; border-radius:6px; opacity:0; transition:opacity .5s, transform .5s; pointer-events:none; text-align:center; }
+  #banner.on { opacity:1; transform:translate(-50%,-50%) scale(1); }
+  #banner.bad { border:1px solid var(--red); color:var(--red); background:rgba(40,5,8,.85); }
+  #banner.good { border:1px solid var(--green); color:var(--green); background:rgba(4,30,18,.85); }
+  #banner.info { border:1px solid var(--orange); color:var(--orange); background:rgba(30,16,4,.85); }
+  #banner small { display:block; font-size:11px; margin-top:6px; letter-spacing:.1em; opacity:.85; }
+  #summary { top:50%; left:50%; transform:translate(-50%,-50%); width:min(820px,90vw); }
+  #summary table { width:100%; border-collapse:collapse; font-family:var(--mono); font-size:13px; }
+  #summary th, #summary td { text-align:left; padding:6px 8px; border-bottom:1px solid #23262e; }
+  #summary th { color:#9a9ea8; font-weight:500; font-size:11px; letter-spacing:.1em; }
+  #summary td.good { color:var(--green); } #summary td.bad { color:var(--red); }
+  #sweep { display:flex; gap:14px; align-items:flex-end; height:120px; margin:14px 4px 4px; }
+  #sweep .col { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%; font-family:var(--mono); font-size:11px; color:#bfc3cc; }
+  #sweep .bar { width:60%; border-radius:3px 3px 0 0; background:linear-gradient(180deg,var(--green),#1e7a52); transition:height .8s; }
+  #sweep .bar.mid { background:linear-gradient(180deg,var(--orange),#7a4a1e); } #sweep .bar.low { background:linear-gradient(180deg,var(--red),#7a1e28); }
+  .note { font-family:var(--mono); font-size:10.5px; color:#8a8d96; margin-top:10px; line-height:1.5; }
+  #controls { position:fixed; left:40px; bottom:24px; display:flex; gap:6px; pointer-events:auto; z-index:5; }
+  button { font-family:var(--mono); font-size:11px; letter-spacing:.1em; color:#ddd; background:rgba(16,17,22,.85); border:1px solid #33363d;
+           padding:7px 10px; border-radius:4px; cursor:pointer; }
+  button:hover { border-color:var(--orange); color:#fff; }
+  #start { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(0,0,0,.55); z-index:10; }
+  #start button { font-size:15px; padding:14px 26px; border-color:var(--orange); color:#fff; }
+  #timebar { position:fixed; left:0; bottom:0; height:2px; background:var(--orange); opacity:.7; width:0; }
+  body.record *, body.record *::before { transition:none !important; }
+  #summary.panel { background:rgba(8,9,13,.95); }
+  body.compact #chars, body.compact #caption { font-size:18px; }
+</style>
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
+</head>
+<body>
+<div id="tl" class="hud">
+  <div id="checkpoint">CHECKPOINT 05 · APPLICATIONS</div>
+  <div id="runlabel"></div>
+  <div class="panel hidden" id="bitstream">
+    <div class="ptitle">BITSTREAM · FIRST 6 CHARACTERS (48 BITS)</div>
+    <div class="brow"><span class="lab">ANSWER KEY M</span><span class="bits" id="bM"></span></div>
+    <div class="brow op"><span class="lab">⊕ ALICE'S KEY</span><span class="bits" id="bKA"></span></div>
+    <div class="brow"><span class="lab">= CIPHERTEXT C</span><span class="bits" id="bC"></span></div>
+    <div class="brow op"><span class="lab">⊕ BOB'S KEY</span><span class="bits" id="bKB"></span></div>
+    <div class="brow"><span class="lab">= BOB GETS M′</span><span class="bits" id="bMB"></span></div>
+  </div>
+</div>
+<div id="tr" class="hud">
+  <div class="tag" id="simtag">SIMULATION · IDEALISED BB84 + OTP / AES-GCM</div>
+  <div class="panel hidden" id="metrics">
+    <div class="ptitle">KEY CHECK · SAMPLE QBER</div>
+    <div id="qbig">—</div>
+    <div class="gauge"><div class="fill" id="qfill"></div>
+      <div class="mk" style="left:36.67%"><span>11% ABORT LINE</span></div></div>
+    <div class="row"><span>PHOTONS SENT</span><b id="mPh">0</b></div>
+    <div class="row"><span>KEY BITS (UNDISCLOSED)</span><b id="mKey">0</b></div>
+    <div class="row"><span>BOB'S KEY BIT ERRORS</span><b id="mKerr">—</b></div>
+    <div class="row"><span>AES-GCM TAG (128-BIT KEY)</span><b id="mGcm">—</b></div>
+  </div>
+</div>
+<div id="chars" class="hud panel hidden">
+  <div class="crow"><span class="lab">INPUT · ALICE</span><span class="txt" id="cIn"></span><span class="cnt" id="nIn"></span></div>
+  <div class="crow"><span class="lab">OUTPUT · BOB</span><span class="txt" id="cBob"></span><span class="cnt" id="nBob"></span></div>
+  <div class="crow"><span class="lab">EVE'S BEST READ</span><span class="txt" id="cEve"></span><span class="cnt" id="nEve"></span></div>
+</div>
+<div id="title"><h1>Locking the answer key</h1><div>CHECKPOINT 05 · FROM QUANTUM KEY TO REAL ENCRYPTION</div></div>
+<div id="banner"></div>
+<div id="summary" class="hud panel hidden">
+  <div class="ptitle">WHAT EVE'S INTERFERENCE DID · COMPUTED, NOT SCRIPTED</div>
+  <table>
+    <tr><th></th><th>RUN 1 · CLEAN</th><th>RUN 2 · EVE INTERCEPTS 100%</th></tr>
+    <tr><td>Sample QBER (64 bits)</td><td id="s1q"></td><td id="s2q"></td></tr>
+    <tr><td>Bob's key bits wrong</td><td id="s1k"></td><td id="s2k"></td></tr>
+    <tr><td>One-time pad: characters Bob recovers</td><td id="s1c"></td><td id="s2c"></td></tr>
+    <tr><td>Characters Eve can read</td><td id="s1e"></td><td id="s2e"></td></tr>
+    <tr><td>AES-GCM decryption</td><td id="s1g"></td><td id="s2g"></td></tr>
+    <tr><td>Protocol decision</td><td id="s1d"></td><td id="s2d"></td></tr>
+  </table>
+  <div class="ptitle" style="margin-top:16px">BOB'S CHARACTERS RECOVERED VS EVE'S INTERCEPT FRACTION · MEAN OF 20 SEEDS</div>
+  <div id="sweep"></div>
+  <div class="note" id="sumnote"></div>
+</div>
+<div id="caption" class="off"></div>
+<div id="controls">
+  <button id="bPrev" title="Previous beat">◀ BACK</button>
+  <button id="bPlay">❚❚ PAUSE</button>
+  <button id="bNext" title="Next beat">NEXT ▶</button>
+  <button id="bRestart">↺ REPLAY</button>
+</div>
+<div id="start"><button id="startBtn">▶ PLAY CHECKPOINT 05</button></div>
+<div id="timebar"></div>
+
+<script type="module">
+import * as THREE from 'three';
+import { EffectComposer } from './vendor/jsm/postprocessing/EffectComposer.js';
+import { RenderPass } from './vendor/jsm/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from './vendor/jsm/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from './vendor/jsm/postprocessing/OutputPass.js';
+import { oneTimePadRun, aesGcmRun, QBER_THRESHOLD, SAMPLE_BITS } from './sim.js';
+
+const params = new URLSearchParams(location.search);
+const SPEED = Math.max(0.25, Math.min(4, +params.get('speed') || 1));
+const SEED = +params.get('seed') || 2026;
+const RECORD = params.get('record') === '1';
+if (RECORD) document.body.classList.add('record');
+const $ = (id) => document.getElementById(id);
+
+// ───────────────────────── simulation (all on-screen numbers come from here) ─────────────────────────
+const run1 = oneTimePadRun({ seed: SEED, eve: 0 });
+const run2 = oneTimePadRun({ seed: SEED, eve: 1 });
+let gcm1 = null, gcm2 = null;
+const gcmReady = (async () => {
+  try { gcm1 = await aesGcmRun(run1); gcm2 = await aesGcmRun(run2); }
+  catch (e) { gcm1 = gcm2 = { ok: null, err: String(e) }; }
+})();
+const SWEEP = [0, 0.25, 0.5, 0.75, 1].map((f) => {
+  let c = 0, pass = 0; const N = 20;
+  for (let s = 0; s < N; s++) { const o = oneTimePadRun({ seed: 1000 + s, eve: f }); c += o.bobCharsOK / o.nChars; pass += o.delivered; }
+  return { f, bob: c / N, pass: pass / N };
+});
+window.__qkd05 = { run1, run2, SWEEP, get gcm() { return { gcm1, gcm2 }; } };
+
+// ───────────────────────── timeline ─────────────────────────
+const PH = [
+  { id: 'title',   t0: 0,  t1: 6  },
+  { id: 'r1key',   t0: 6,  t1: 16, cap: [[0, 'Alice and Bob already share a secret key, grown photon by photon with BB84.'], [5, 'They sacrifice 64 key bits to check for errors: 0 wrong. The channel is clean.']] },
+  { id: 'r1enc',   t0: 16, t1: 27, cap: [[0, 'Alice turns the answer key into bits: 8 bits for every character.'], [5, 'Each message bit is XOR-ed with one fresh key bit. That is a one-time pad.']] },
+  { id: 'r1send',  t0: 27, t1: 39, cap: [[0, 'The ciphertext can travel over any ordinary channel. Eve can copy it, but without the key it is noise.'], [6, 'Bob XORs with his identical key, and every character comes back exactly.']] },
+  { id: 'swap',    t0: 39, t1: 43, cap: [[0, 'Run 2. Same message, same seed, but this time Eve taps the quantum channel.']] },
+  { id: 'r2key',   t0: 43, t1: 55, cap: [[0, 'Eve measures every photon in a random basis and resends what she saw.'], [6, 'Half the time she guesses the wrong basis, and she flips about a quarter of Bob\'s key bits.']] },
+  { id: 'r2send',  t0: 55, t1: 68, cap: [[0, 'Suppose Bob ignored the warning and decrypted anyway.'], [5, 'Every wrong key bit flips one message bit. Most characters come out garbled, and Eve still cannot read it either.']] },
+  { id: 'r2abort', t0: 68, t1: 80, cap: [[0, 'He never has to guess. The 64-bit sample shows the error rate is far above the 11% abort line.'], [6, 'So the key is thrown away and nothing is sent. With AES-GCM, a wrong key fails the tag check and releases zero characters.']] },
+  { id: 'summary', t0: 80, t1: 96, cap: [[0, 'Quantum key distribution does not stop Eve from listening. It makes her listening visible, before the secret is ever sent.']] },
+];
+const TOTAL = PH[PH.length - 1].t1;
+const phaseOf = (t) => PH.find((p) => t >= p.t0 && t < p.t1) || PH[PH.length - 1];
+const clamp01 = (x) => Math.max(0, Math.min(1, x));
+const smooth = (x) => { x = clamp01(x); return x * x * (3 - 2 * x); };
+const seg = (t, a, b) => clamp01((t - a) / (b - a));
+
+// ───────────────────────── renderer / scene ─────────────────────────
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: RECORD });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+document.body.prepend(renderer.domElement);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x020306);
+scene.fog = new THREE.FogExp2(0x020306, 0.018);
+const camera = new THREE.PerspectiveCamera(42, innerWidth / innerHeight, 0.1, 400);
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.85, 0.5, 0.55);
+composer.addPass(bloom);
+composer.addPass(new OutputPass());
+
+scene.add(new THREE.HemisphereLight(0x8fa8ff, 0x0a0710, 0.55));
+const key = new THREE.DirectionalLight(0xffffff, 1.2); key.position.set(6, 14, 10); scene.add(key);
+
+// floor: dark glossy disc with radial grid and light rings
+{
+  const floor = new THREE.Mesh(new THREE.CircleGeometry(60, 96), new THREE.MeshStandardMaterial({ color: 0x07080c, metalness: 0.7, roughness: 0.35 }));
+  floor.rotation.x = -Math.PI / 2; scene.add(floor);
+  const grid = new THREE.PolarGridHelper(40, 24, 16, 96, 0x1b2233, 0x10141e); grid.position.y = 0.01; scene.add(grid);
+}
+// starfield
+{
+  const g = new THREE.BufferGeometry(); const n = 1600; const p = new Float32Array(n * 3);
+  const r = mulberry(7);
+  for (let i = 0; i < n; i++) { const th = r() * Math.PI * 2, ph = Math.acos(r() * 1.6 - 0.6), R = 120 + r() * 80;
+    p[i * 3] = R * Math.sin(ph) * Math.cos(th); p[i * 3 + 1] = R * Math.cos(ph); p[i * 3 + 2] = R * Math.sin(ph) * Math.sin(th); }
+  g.setAttribute('position', new THREE.BufferAttribute(p, 3));
+  scene.add(new THREE.Points(g, new THREE.PointsMaterial({ color: 0x8090b0, size: 0.6, sizeAttenuation: true, fog: false })));
+}
+function mulberry(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+// text helpers (canvas textures)
+function makeLabel(text, color = '#ffffff', size = 64, sub = '') {
+  const c = document.createElement('canvas'); c.width = 768; c.height = sub ? 200 : 120; const x = c.getContext('2d');
+  x.font = `600 ${size}px Inter, Helvetica, Arial, sans-serif`; x.fillStyle = color; x.textAlign = 'center'; x.textBaseline = 'middle';
+  x.fillText(text, 384, 60);
+  if (sub) { x.font = `500 30px ui-monospace, Menlo, monospace`; x.fillStyle = '#9aa3b5'; x.fillText(sub, 384, 150); }
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false, toneMapped: false }));
+  s.scale.set(6, 6 * c.height / c.width, 1); return s;
+}
+// "paper" screen: shows characters in a grid with per-char colours
+function makePaper(w, h, title, accent) {
+  const c = document.createElement('canvas'); c.width = 1024; c.height = 640; const x = c.getContext('2d');
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
+  const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tex, transparent: true, side: THREE.DoubleSide, toneMapped: false }));
+  const frame = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(w * 1.02, h * 1.03)), new THREE.LineBasicMaterial({ color: accent }));
+  mesh.add(frame);
+  let last = '';
+  mesh.userData.draw = (chars, cols, status = '') => {
+    const keyStr = chars.join('') + cols.join('') + status; if (keyStr === last) return; last = keyStr;
+    x.clearRect(0, 0, 1024, 640);
+    x.fillStyle = 'rgba(8,12,20,0.86)'; x.fillRect(0, 0, 1024, 640);
+    x.fillStyle = '#' + new THREE.Color(accent).getHexString(); x.font = '600 44px ui-monospace, Menlo, monospace'; x.textBaseline = 'top';
+    x.fillText(title, 40, 30);
+    x.fillStyle = 'rgba(255,255,255,.08)'; x.fillRect(40, 92, 944, 3);
+    x.font = '600 50px ui-monospace, Menlo, monospace';
+    const per = 18; const cw = 52;
+    chars.forEach((ch, i) => { const r = Math.floor(i / per), k = i % per;
+      x.fillStyle = cols[i] || '#ffffff'; x.fillText(ch, 40 + k * cw, 122 + r * 86); });
+    if (status) { x.font = '600 40px ui-monospace, Menlo, monospace'; x.fillStyle = status.startsWith('✗') ? '#ff4d5e' : '#4ee39a'; x.fillText(status, 40, 560); }
+    tex.needsUpdate = true;
+  };
+  return mesh;
+}
+
+// ───────────────────────── stations ─────────────────────────
+function station(name, sub, color, x) {
+  const g = new THREE.Group(); g.position.set(x, 0, 0);
+  const metal = new THREE.MeshStandardMaterial({ color: 0x1a1d26, metalness: 0.85, roughness: 0.28 });
+  const glow = new THREE.MeshBasicMaterial({ color, toneMapped: false });
+  const base = new THREE.Mesh(new THREE.CylinderGeometry(3.4, 3.8, 0.6, 6), metal); base.position.y = 0.3; g.add(base);
+  const base2 = new THREE.Mesh(new THREE.CylinderGeometry(2.6, 3.0, 0.4, 6), metal); base2.position.y = 0.8; g.add(base2);
+  const rim = new THREE.Mesh(new THREE.TorusGeometry(3.1, 0.05, 8, 6), glow); rim.rotation.x = Math.PI / 2; rim.position.y = 0.62; rim.rotation.z = Math.PI / 6; g.add(rim);
+  // tower with light strips
+  const tower = new THREE.Mesh(new THREE.BoxGeometry(1.1, 3.6, 1.1), metal); tower.position.set(0, 2.8, -1.4); g.add(tower);
+  for (let i = 0; i < 5; i++) { const s = new THREE.Mesh(new THREE.BoxGeometry(1.14, 0.05, 1.14), glow); s.position.set(0, 1.4 + i * 0.7, -1.4); g.add(s); }
+  // XOR mixer: two counter-rotating rings + core
+  const mixer = new THREE.Group(); mixer.position.set(0, 3.2, 0.4);
+  const r1 = new THREE.Mesh(new THREE.TorusGeometry(0.9, 0.06, 12, 48), glow);
+  const r2 = new THREE.Mesh(new THREE.TorusGeometry(0.7, 0.04, 12, 48), new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false }));
+  const core = new THREE.Mesh(new THREE.IcosahedronGeometry(0.32, 1), new THREE.MeshStandardMaterial({ color, emissive: color, emissiveIntensity: 0.6, metalness: 0.3, roughness: 0.3 }));
+  mixer.add(r1, r2, core); g.add(mixer);
+  const xorLab = makeLabel('⊕', '#ffffff', 90); xorLab.scale.set(1.6, 0.25, 1); xorLab.position.set(0, 4.35, 0.4); g.add(xorLab);
+  const lab = makeLabel(name, '#' + new THREE.Color(color).getHexString(), 70, sub); lab.position.set(0, 0.05, 4.4); lab.scale.set(5, 1.3, 1); g.add(lab);
+  const light = new THREE.PointLight(color, 18, 14, 1.6); light.position.set(0, 3, 2); g.add(light);
+  scene.add(g);
+  return { g, mixer, r1, r2, core, light };
+}
+const A = station('ALICE', 'EXAM CELL · BIT CHENNAI', 0x5fd4ff, -13);
+const B = station('BOB', 'EXAMINATION CENTRE', 0x4ee39a, 13);
+const paperA = makePaper(5.4, 3.4, 'ANSWER KEY · INPUT', 0x5fd4ff); paperA.position.set(-13, 7.6, 0); scene.add(paperA);
+const paperB = makePaper(5.4, 3.4, "BOB'S DECRYPTION", 0x4ee39a); paperB.position.set(13, 7.6, 0); scene.add(paperB);
+
+// ───────────────────────── channels ─────────────────────────
+const qCurve = new THREE.CatmullRomCurve3([new THREE.Vector3(-12, 3.2, 0.4), new THREE.Vector3(-6, 5.6, 0.4), new THREE.Vector3(0, 6.4, 0.4), new THREE.Vector3(6, 5.6, 0.4), new THREE.Vector3(12, 3.2, 0.4)]);
+const qTubeMat = new THREE.MeshStandardMaterial({ color: 0x9d7bff, transparent: true, opacity: 0.16, metalness: 0.2, roughness: 0.1, depthWrite: false });
+const qTube = new THREE.Mesh(new THREE.TubeGeometry(qCurve, 160, 0.42, 20, false), qTubeMat); scene.add(qTube);
+const qCoreMat = new THREE.MeshBasicMaterial({ color: 0x6b4cc8, toneMapped: false, transparent: true, opacity: 0.6 });
+scene.add(new THREE.Mesh(new THREE.TubeGeometry(qCurve, 160, 0.04, 6, false), qCoreMat));
+// tube support rings
+for (let i = 1; i < 10; i++) { const u = i / 10; const p = qCurve.getPointAt(u); const tg = qCurve.getTangentAt(u);
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(0.55, 0.05, 8, 24), new THREE.MeshStandardMaterial({ color: 0x2a2d38, metalness: 0.9, roughness: 0.3 }));
+  ring.position.copy(p); ring.lookAt(p.clone().add(tg)); scene.add(ring); }
+const qLab = makeLabel('QUANTUM CHANNEL · PHOTONS', '#b48cff', 40); qLab.position.set(0, 7.5, 0.4); qLab.scale.set(5, 0.8, 1); scene.add(qLab);
+
+// public (classical) channel: rail at z=+2.6
+const cStart = new THREE.Vector3(-11.5, 1.3, 2.6), cEnd = new THREE.Vector3(11.5, 1.3, 2.6);
+{
+  const rail = new THREE.Mesh(new THREE.BoxGeometry(23, 0.12, 0.9), new THREE.MeshStandardMaterial({ color: 0x141821, metalness: 0.8, roughness: 0.35 }));
+  rail.position.set(0, 1.05, 2.6); scene.add(rail);
+  for (const dz of [-0.45, 0.45]) { const l = new THREE.Mesh(new THREE.BoxGeometry(23, 0.03, 0.03), new THREE.MeshBasicMaterial({ color: 0x2a7fa8, toneMapped: false })); l.position.set(0, 1.13, 2.6 + dz); scene.add(l); }
+  const cl = makeLabel('PUBLIC CHANNEL · CIPHERTEXT', '#5fd4ff', 40); cl.position.set(0, 0.45, 4.0); cl.scale.set(5, 0.8, 1); scene.add(cl);
+}
+
+// photons (quantum channel)
+const NPH = 70;
+const photonGeo = new THREE.SphereGeometry(0.16, 16, 12);
+const photons = new THREE.InstancedMesh(photonGeo, new THREE.MeshBasicMaterial({ toneMapped: false }), NPH);
+photons.instanceMatrix.setUsage(THREE.DynamicDrawUsage); scene.add(photons);
+const photonTrail = new THREE.InstancedMesh(new THREE.SphereGeometry(0.09, 8, 6), new THREE.MeshBasicMaterial({ toneMapped: false, transparent: true, opacity: 0.5 }), NPH * 3);
+photonTrail.instanceMatrix.setUsage(THREE.DynamicDrawUsage); scene.add(photonTrail);
+
+// ciphertext bit cubes (public channel), one per bit of the message
+const NB = run1.C.length;
+const cubes = new THREE.InstancedMesh(new THREE.BoxGeometry(0.22, 0.22, 0.22), new THREE.MeshBasicMaterial({ toneMapped: false }), NB);
+cubes.instanceMatrix.setUsage(THREE.DynamicDrawUsage); scene.add(cubes);
+// message bits pouring from paper into Alice's mixer, and key bits from tube end; output bits rising at Bob
+const NMIX = 96;
+const mixBits = new THREE.InstancedMesh(new THREE.BoxGeometry(0.14, 0.14, 0.14), new THREE.MeshBasicMaterial({ toneMapped: false }), NMIX * 2);
+mixBits.instanceMatrix.setUsage(THREE.DynamicDrawUsage); scene.add(mixBits);
+
+// ───────────────────────── Eve ─────────────────────────
+const eve = new THREE.Group(); scene.add(eve);
+{
+  const body = new THREE.Mesh(new THREE.OctahedronGeometry(0.9, 0), new THREE.MeshStandardMaterial({ color: 0x150608, metalness: 0.9, roughness: 0.25, emissive: 0x3a0008 }));
+  const wire = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.OctahedronGeometry(0.93, 0)), new THREE.LineBasicMaterial({ color: 0xff2a44 }));
+  const eye = new THREE.Mesh(new THREE.SphereGeometry(0.2, 16, 12), new THREE.MeshBasicMaterial({ color: 0xff3048, toneMapped: false })); eye.position.set(0, -0.2, 0.75);
+  const ringA = new THREE.Mesh(new THREE.TorusGeometry(1.5, 0.035, 8, 64), new THREE.MeshBasicMaterial({ color: 0xff2a44, toneMapped: false }));
+  const ringB = new THREE.Mesh(new THREE.TorusGeometry(1.9, 0.02, 8, 64), new THREE.MeshBasicMaterial({ color: 0x7a1020, toneMapped: false }));
+  for (let i = 0; i < 4; i++) { const arm = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.08, 1.4), new THREE.MeshStandardMaterial({ color: 0x22252e, metalness: 0.9, roughness: 0.3 }));
+    arm.position.set(Math.cos(i * Math.PI / 2) * 1.1, 0, Math.sin(i * Math.PI / 2) * 1.1); arm.rotation.y = -i * Math.PI / 2; eve.add(arm);
+    const rotor = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.4, 0.03, 24), new THREE.MeshBasicMaterial({ color: 0x551018, transparent: true, opacity: 0.6, toneMapped: false }));
+    rotor.position.set(Math.cos(i * Math.PI / 2) * 1.75, 0.15, Math.sin(i * Math.PI / 2) * 1.75); eve.add(rotor); }
+  eve.add(body, wire, eye, ringA, ringB);
+  eve.userData = { body, ringA, ringB, eye };
+  const el = makeLabel('EVE', '#ff4d5e', 70, 'INTERCEPT · RESEND'); el.position.set(0, 2.1, 0); el.scale.set(3.6, 0.95, 1); eve.add(el);
+  const pl = new THREE.PointLight(0xff2040, 12, 10, 1.6); pl.position.set(0, -0.5, 0); eve.add(pl);
+}
+const beamMat = new THREE.MeshBasicMaterial({ color: 0xff2a44, transparent: true, opacity: 0, toneMapped: false, depthWrite: false, blending: THREE.AdditiveBlending });
+const beam = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.55, 1, 20, 1, true), beamMat); scene.add(beam);
+const evePaper = makePaper(4.2, 2.65, "EVE'S BEST READ", 0xff4d5e); scene.add(evePaper);
+// abort shield (wire dome over the quantum channel's end)
+const shieldMat = new THREE.MeshBasicMaterial({ color: 0xff2a44, wireframe: true, transparent: true, opacity: 0, toneMapped: false });
+const shield = new THREE.Mesh(new THREE.IcosahedronGeometry(4.4, 2), shieldMat); shield.position.set(13, 3.2, 0); scene.add(shield);
+const okMat = new THREE.MeshBasicMaterial({ color: 0x4ee39a, wireframe: true, transparent: true, opacity: 0, toneMapped: false });
+const okDome = new THREE.Mesh(new THREE.IcosahedronGeometry(3.4, 2), okMat); okDome.position.set(13, 7.6, 0); scene.add(okDome);
+
+// ───────────────────────── HUD helpers ─────────────────────────
+const cache = {};
+const setHTML = (id, html) => { if (cache[id] !== html) { cache[id] = html; $(id).innerHTML = html; } };
+const setText = (id, s) => { if (cache[id] !== s) { cache[id] = s; $(id).textContent = s; } };
+const setCls = (el, cls, on) => el.classList.toggle(cls, !!on);
+const esc = (c) => (c === '<' ? '&lt;' : c === '>' ? '&gt;' : c === '&' ? '&amp;' : c);
+function bitHTML(bits, n, ref) {
+  let s = '';
+  for (let i = 0; i < 48; i++) {
+    if (i % 8 === 0) s += i ? '</i><i>' : '<i>';
+    if (i >= n) { s += '<span style="color:#2c2f37">·</span>'; continue; }
+    const bad = ref && bits[i] !== ref[i];
+    s += `<span class="${bad ? 'bx' : bits[i] ? 'b1' : 'b0'}">${bits[i]}</span>`;
+  }
+  return s + '</i>';
+}
+function charHTML(chars, n, ref) {
+  let s = '';
+  for (let i = 0; i < chars.length; i++) {
+    if (i >= n) { s += '<span class="pend">·</span>'; continue; }
+    const cls = !ref ? 'in' : chars[i] === ref[i] ? 'ok' : 'no';
+    s += `<span class="${cls}">${esc(chars[i])}</span>`;
+  }
+  return s;
+}
+const pct = (x) => (100 * x).toFixed(1) + '%';
+
+// ───────────────────────── per-frame update, a pure function of t ─────────────────────────
+const tmpM = new THREE.Matrix4(), tmpQ = new THREE.Quaternion(), tmpS = new THREE.Vector3(), tmpP = new THREE.Vector3();
+const col = new THREE.Color();
+const C_VIOLET = new THREE.Color(0xc9b0ff), C_RED = new THREE.Color(0xff2a44), C_ONE = new THREE.Color(0xf08a45), C_ZERO = new THREE.Color(0x5fd4ff), C_WHITE = new THREE.Color(0xffffff), C_GREEN = new THREE.Color(0x4ee39a);
+function setInst(mesh, i, p, s, c) { tmpS.setScalar(s); tmpM.compose(p, tmpQ, tmpS); mesh.setMatrixAt(i, tmpM); if (c) mesh.setColorAt(i, c); }
+
+const CAM = [ // time, position, target
+  [0, [0, 16, 40], [0, 4, 0]], [6, [0, 10, 30], [0, 4, 0]], [16, [-7, 8, 17], [-12, 5, 0]], [27, [0, 7, 24], [0, 3, 1.5]],
+  [33, [7, 8, 18], [12, 5, 0]], [39, [0, 12, 30], [0, 4, 0]], [45, [-2, 9, 19], [0, 6, 0]], [55, [0, 8, 24], [0, 4, 1]],
+  [61, [6, 8, 17], [11, 5.5, 0]], [68, [2, 9, 22], [6, 4.5, 0]], [80, [0, 14, 36], [0, 4, 0]], [96, [0, 15, 38], [0, 4, 0]],
+];
+const camP = new THREE.Vector3(), camT = new THREE.Vector3();
+function cameraAt(t) {
+  let i = 0; while (i < CAM.length - 2 && t >= CAM[i + 1][0]) i++;
+  const [ta, pa, la] = CAM[i], [tb, pb, lb] = CAM[i + 1];
+  const k = smooth((t - ta) / Math.max(0.001, Math.min(tb - ta, 4.5)));
+  camP.set(...pa).lerp(tmpP.set(...pb), k); camT.set(...la).lerp(tmpP.set(...lb), k);
+  camP.x += Math.sin(t * 0.13) * 0.8; camP.y += Math.sin(t * 0.21) * 0.3;
+  camera.position.copy(camP); camera.lookAt(camT);
+}
+
+let completed = false;
+function update(t) {
+  const ph = phaseOf(t);
+  const isRun2 = t >= 39;
+  const run = isRun2 ? run2 : run1;
+  const gcm = isRun2 ? gcm2 : gcm1;
+  const r0 = isRun2 ? 43 : 6;       // key phase start of current run
+  const e0 = isRun2 ? 55 : 16;      // encryption/send start
+  cameraAt(t);
+
+  // title + run label
+  $('title').style.opacity = t < 5 ? 1 - smooth((t - 3.5) / 1.5) : 0;
+  setText('runlabel', t < 6 ? '' : isRun2 ? 'RUN 2 · EVE ON THE QUANTUM CHANNEL · SEED ' + SEED : 'RUN 1 · CLEAN CHANNEL · SEED ' + SEED);
+  setCls($('runlabel'), 'eve', isRun2);
+
+  // caption
+  let cap = '';
+  if (ph.cap) for (const [dt, s] of ph.cap) if (t >= ph.t0 + dt) cap = s;
+  setText('caption', cap); setCls($('caption'), 'off', !cap || t > ph.t1 - 0.25 && ph.id !== 'summary');
+
+  // station animation
+  const spin = t * 1.3;
+  for (const S of [A, B]) { S.r1.rotation.set(spin, spin * 0.5, 0); S.r2.rotation.set(-spin * 0.8, 0, spin); S.core.rotation.y = spin; }
+  const mixA = ph.id === 'r1enc' || (ph.id === 'r2send' && t < 59);
+  A.core.scale.setScalar(mixA ? 1.3 + 0.2 * Math.sin(t * 9) : 1);
+  const mixB = (t > 33 && t < 39) || (t > 61 && t < 68);
+  B.core.scale.setScalar(mixB ? 1.3 + 0.2 * Math.sin(t * 9) : 1);
+
+  // ── photons on the quantum channel (key phases) ──
+  const evePresent = t >= 41;
+  const eveU = 0.5;
+  for (let i = 0; i < NPH; i++) {
+    const ts = r0 + i * 0.12, life = 2.2; const u = (t - ts) / life;
+    if (u <= 0 || u >= 1) { setInst(photons, i, tmpP.set(0, -50, 0), 0.0001, C_VIOLET); for (let k = 0; k < 3; k++) setInst(photonTrail, i * 3 + k, tmpP.set(0, -50, 0), 0.0001, C_VIOLET); continue; }
+    const rd = run.key.rounds[i];
+    const hit = isRun2 && rd && rd.intercepted && u > eveU;
+    col.copy(hit ? C_RED : C_VIOLET);
+    qCurve.getPointAt(u, tmpP);
+    const wob = hit ? 0.15 * Math.sin(t * 40 + i) : 0; tmpP.y += wob;
+    setInst(photons, i, tmpP, hit && Math.abs(u - eveU) < 0.04 ? 2.2 : 1, col);
+    for (let k = 0; k < 3; k++) { const uu = Math.max(0, u - 0.018 * (k + 1)); qCurve.getPointAt(uu, tmpP); setInst(photonTrail, i * 3 + k, tmpP, 1 - k * 0.25, col); }
+  }
+  photons.instanceMatrix.needsUpdate = true; photons.instanceColor && (photons.instanceColor.needsUpdate = true);
+  photonTrail.instanceMatrix.needsUpdate = true; photonTrail.instanceColor && (photonTrail.instanceColor.needsUpdate = true);
+  const tubeRed = isRun2 ? smooth(seg(t, 47, 50)) : 0;
+  qTubeMat.color.copy(C_VIOLET).lerp(C_RED, tubeRed); qCoreMat.color.set(0x6b4cc8).lerp(C_RED, tubeRed);
+  qTubeMat.opacity = 0.16 + 0.1 * tubeRed;
+
+  // ── Eve: lurks in the dark during run 1, dives onto the tube in run 2 ──
+  const eDive = smooth(seg(t, 41, 45));
+  const lurk = new THREE.Vector3(-3 + Math.sin(t * 0.4) * 2, 10 + Math.sin(t * 0.7) * 0.4, -12);
+  const strike = new THREE.Vector3(0, 9.4 + Math.sin(t * 1.4) * 0.2, 0.4);
+  eve.position.copy(lurk).lerp(strike, eDive);
+  eve.userData.ringA.rotation.set(Math.PI / 2 + Math.sin(t) * 0.3, t * 1.5, 0); eve.userData.ringB.rotation.set(Math.PI / 2, 0, -t * 0.8);
+  eve.rotation.y = t * 0.6;
+  eve.visible = t >= 6;
+  const beamOn = isRun2 && t >= 45 && t < 68 ? 1 : 0;
+  beamMat.opacity = beamOn * (0.35 + 0.15 * Math.sin(t * 20));
+  { const top = eve.position.clone(), bot = qCurve.getPointAt(eveU); const len = top.distanceTo(bot);
+    beam.position.copy(top).add(bot).multiplyScalar(0.5); beam.scale.set(1, len, 1); beam.lookAt(bot); beam.rotateX(Math.PI / 2); }
+  evePaper.position.copy(eve.position); evePaper.position.x += 4.6; evePaper.position.y += 0.6;
+  evePaper.visible = t >= 30 && (t < 39 || t >= 62);
+  evePaper.lookAt(camera.position);
+
+  // ── encryption at Alice: message bits drop from paper, key bits come out of the tube end ──
+  const encOn = isRun2 ? (t >= 55 && t < 60) : (t >= 18 && t < 27);
+  const encT0 = isRun2 ? 55 : 18, encDur = isRun2 ? 5 : 9;
+  for (let i = 0; i < NMIX; i++) {
+    const ts = encT0 + (i / NMIX) * (encDur - 1.4); const u = (t - ts) / 1.4;
+    if (!encOn || u <= 0 || u >= 1) { setInst(mixBits, i, tmpP.set(0, -50, 0), 0.0001, C_WHITE); setInst(mixBits, NMIX + i, tmpP.set(0, -50, 0), 0.0001, C_WHITE); continue; }
+    const b = run.M[i % run.M.length], kb = run.key.keyA[i % run.M.length];
+    tmpP.set(-13 + (Math.sin(i * 7.3) * 1.8) * (1 - u), 6 - 2.8 * smooth(u), 0.4); setInst(mixBits, i, tmpP, 1, b ? C_ONE : C_ZERO);
+    const ek = qCurve.getPointAt(0.02); tmpP.copy(ek).lerp(new THREE.Vector3(-13, 3.2, 0.4), smooth(u)); tmpP.y += Math.sin(u * Math.PI) * 0.8;
+    setInst(mixBits, NMIX + i, tmpP, 0.9, kb ? C_ONE : C_ZERO);
+  }
+  mixBits.instanceMatrix.needsUpdate = true; mixBits.instanceColor && (mixBits.instanceColor.needsUpdate = true);
+
+  // ── ciphertext cubes on the public channel ──
+  const sendT0 = isRun2 ? 58 : 27, sendSpacing = isRun2 ? 0.008 : 0.013, travel = 3.2;
+  const sendOn = isRun2 ? (t >= 58 && t < 68) : (t >= 27 && t < 39);
+  for (let i = 0; i < NB; i++) {
+    const ts = sendT0 + i * sendSpacing; const u = (t - ts) / travel;
+    if (!sendOn || u <= 0) {
+      if (sendOn) { tmpP.set(-12.2 + (i % 8) * 0.0, 1.45, 2.6); setInst(cubes, i, tmpP, 0.0001, C_WHITE); } else setInst(cubes, i, tmpP.set(0, -50, 0), 0.0001, C_WHITE);
+      continue;
+    }
+    if (u >= 1) { // arrived: stack into a grid above Bob's rail end, coloured by decrypted bit correctness
+      const k = i, row = Math.floor(k / 32), c = k % 32;
+      tmpP.set(9.2 + c * 0.14, 1.4 + row * 0.16, 3.6);
+      const okBit = run.Mb[i] === run.M[i];
+      setInst(cubes, i, tmpP, 0.55, okBit ? C_GREEN : C_RED); continue;
+    }
+    tmpP.copy(cStart).lerp(cEnd, u); tmpP.y += 0.18 + Math.sin(u * Math.PI * 6 + i) * 0.05; tmpP.z += ((i % 4) - 1.5) * 0.18;
+    setInst(cubes, i, tmpP, 1, run.C[i] ? C_ONE : C_ZERO);
+  }
+  cubes.instanceMatrix.needsUpdate = true; cubes.instanceColor && (cubes.instanceColor.needsUpdate = true);
+
+  // ── papers ──
+  const n = run.nChars;
+  const typeIn = Math.floor(n * seg(t, isRun2 ? 43 : 7, isRun2 ? 45 : 12));
+  paperA.userData.draw(run.input.map((c, i) => (i < typeIn ? c : ' ')), run.input.map(() => '#e8f6ff'));
+  const decT0 = isRun2 ? 61 : 33;
+  const nDec = Math.floor(n * seg(t, decT0, decT0 + 4));
+  const aborted = isRun2 && t >= 70;
+  let statusB = '';
+  if (!isRun2 && t >= 36.5) statusB = `✓ ${run.bobCharsOK}/${n} CHARACTERS · AES-GCM ${gcm && gcm.ok ? 'TAG OK' : '…'}`;
+  if (isRun2 && t >= 65) statusB = `✗ ${run.bobCharsOK}/${n} CHARACTERS INTACT`;
+  if (aborted) statusB = `✗ ABORTED · QBER ${pct(run.key.sampleQBER)} > 11%`;
+  paperB.userData.draw(aborted ? run.input.map(() => ' ') : run.bob.map((c, i) => (i < nDec ? c : ' ')),
+    run.bob.map((c, i) => (c === run.input[i] ? '#4ee39a' : '#ff4d5e')), statusB);
+  const nEve = Math.floor(n * seg(t, isRun2 ? 62 : 30.5, isRun2 ? 65 : 33));
+  evePaper.userData.draw(run.evesView.map((c, i) => (i < nEve ? c : ' ')), run.evesView.map((c, i) => (c === run.input[i] ? '#4ee39a' : '#ff4d5e')),
+    `${run.eveCharsOK}/${n} READABLE`);
+  okMat.opacity = !isRun2 && t >= 36.5 ? 0.25 * smooth(seg(t, 36.5, 37.5)) : 0;
+  okDome.rotation.y = t * 0.3;
+  shieldMat.opacity = aborted ? 0.35 * smooth(seg(t, 70, 71)) : 0; shield.rotation.y = -t * 0.4;
+  B.light.color.set(aborted ? 0xff2a44 : 0x4ee39a);
+
+  // ── HUD panels ──
+  const showBits = (t >= 18 && t < 39) || (t >= 55 && t < 80);
+  setCls($('bitstream'), 'hidden', !showBits);
+  if (showBits) {
+    const bt0 = isRun2 ? 55 : 18;
+    const nM = Math.floor(48 * seg(t, bt0, bt0 + 2.5)), nK = Math.floor(48 * seg(t, bt0 + 1.5, bt0 + 4)), nC = Math.floor(48 * seg(t, bt0 + 3, bt0 + 5.5));
+    const nKB = Math.floor(48 * seg(t, decT0 - 0.5, decT0 + 1.5)), nMB = Math.floor(48 * seg(t, decT0 + 1, decT0 + 3));
+    setHTML('bM', bitHTML(run.M, nM)); setHTML('bKA', bitHTML(run.key.keyA, nK)); setHTML('bC', bitHTML(run.C, nC));
+    setHTML('bKB', bitHTML(run.key.keyB, nKB, run.key.keyA)); setHTML('bMB', bitHTML(run.Mb, nMB, run.M));
+  }
+  const showMetrics = t >= 8 && t < 80.5;
+  setCls($('metrics'), 'hidden', !showMetrics);
+  if (showMetrics) {
+    const kp = seg(t, r0, r0 + 9.5);
+    setText('mPh', Math.round(run.key.sentPhotons * kp).toLocaleString());
+    setText('mKey', Math.round(run.M.length * seg(t, r0 + 5, r0 + 9.5)).toString());
+    const qShown = t >= r0 + 5 ? (isRun2 ? run.key.sampleQBER * smooth(seg(t, r0 + 5, r0 + 8)) : 0) : null;
+    setText('qbig', qShown === null ? '—' : `${pct(qShown)}  (${Math.round(qShown * SAMPLE_BITS)}/${SAMPLE_BITS})`);
+    setCls($('qbig'), 'bad', qShown !== null && qShown > QBER_THRESHOLD);
+    $('qfill').style.width = qShown === null ? '0%' : Math.min(100, (qShown / 0.30) * 100) + '%';
+    $('qfill').style.background = qShown !== null && qShown > QBER_THRESHOLD ? 'var(--red)' : 'var(--green)';
+    const showK = t >= decT0;
+    setText('mKerr', showK ? `${run.key.fullErr} / ${run.M.length} (${pct(run.key.fullQBER)})` : '—');
+    setCls($('mKerr'), 'bad', showK && run.key.fullErr > 0); setCls($('mKerr'), 'good', showK && run.key.fullErr === 0);
+    const showG = isRun2 ? t >= 74 : t >= 36.5;
+    setText('mGcm', !showG || !gcm ? '—' : gcm.ok === null ? 'unavailable' : gcm.ok ? 'VERIFIED' : 'FAILED · 0 chars out');
+    setCls($('mGcm'), 'bad', showG && gcm && gcm.ok === false); setCls($('mGcm'), 'good', showG && gcm && gcm.ok);
+  }
+  const showChars = (t >= 12 && t < 39) || (t >= 45 && t < 80);
+  setCls($('chars'), 'hidden', !showChars);
+  if (showChars) {
+    setHTML('cIn', charHTML(run.input, typeIn)); setText('nIn', `${typeIn}/${n} chars`);
+    setHTML('cBob', aborted ? charHTML(run.input.map(() => ' '), n) : charHTML(run.bob, nDec, run.input));
+    setText('nBob', aborted ? 'ABORTED · 0 sent' : nDec ? `${countOK(run.bob, run.input, nDec)}/${n} match · ${pct(countOK(run.bob, run.input, nDec) / n)}` : '');
+    setHTML('cEve', charHTML(run.evesView, nEve, run.input)); setText('nEve', nEve ? `${countOK(run.evesView, run.input, nEve)}/${n} · ${pct(countOK(run.evesView, run.input, nEve) / n)}` : '');
+  }
+
+  // banners
+  let ban = null;
+  if (t >= 13 && t < 16 && !isRun2) ban = ['good', `KEY CHECK PASSED · QBER ${pct(run1.key.sampleQBER)}`, `${run1.key.sentPhotons} photons → ${run1.M.length} secret key bits after sifting and the 64-bit check`];
+  if (t >= 36.5 && t < 39) ban = ['good', `DELIVERED · ${run1.bobCharsOK}/${run1.nChars} CHARACTERS MATCH`, 'one-time pad and AES-GCM both decrypt exactly'];
+  if (t >= 39 && t < 43) ban = ['info', 'RUN 2 · EVE TAPS THE QUANTUM CHANNEL', 'intercept-resend on 100% of photons'];
+  if (t >= 70 && t < 80) ban = ['bad', `ABORT · SAMPLE QBER ${pct(run2.key.sampleQBER)} > 11%`, `key discarded · nothing sent${gcm2 && gcm2.ok === false && t >= 74 ? ' · AES-GCM tag check also fails with Bob\'s key' : ''}`];
+  const bn = $('banner');
+  if (ban) { bn.className = 'on ' + ban[0]; setHTML('banner', `${ban[1]}<small>${ban[2]}</small>`); } else bn.className = '';
+
+  // summary
+  setCls($('summary'), 'hidden', t < 81);
+  if (t >= 81) fillSummary(t);
+  $('timebar').style.width = (100 * Math.min(1, t / TOTAL)) + '%';
+
+  if (t >= TOTAL && !completed) { completed = true; try { window.parent.postMessage({ type: 'qkd-scene-complete', scene: '05' }, '*'); } catch (e) {} }
+}
+function countOK(a, b, n) { let k = 0; for (let i = 0; i < n; i++) k += a[i] === b[i]; return k; }
+let summaryDone = false;
+function fillSummary(t) {
+  if (!summaryDone) {
+    summaryDone = true;
+    const g = (r) => (r === null ? '…' : r.ok === null ? 'unavailable here' : r.ok ? 'tag verified · full text' : 'tag FAILED · 0 characters');
+    const cells = {
+      s1q: [pct(run1.key.sampleQBER), run1.delivered], s2q: [pct(run2.key.sampleQBER), run2.delivered],
+      s1k: [`${run1.key.fullErr}/${run1.M.length}`, run1.key.fullErr === 0], s2k: [`${run2.key.fullErr}/${run2.M.length} (${pct(run2.key.fullQBER)})`, false],
+      s1c: [`${run1.bobCharsOK}/${run1.nChars} (${pct(run1.bobCharsOK / run1.nChars)})`, true], s2c: [`${run2.bobCharsOK}/${run2.nChars} (${pct(run2.bobCharsOK / run2.nChars)})`, false],
+      s1e: [`${run1.eveCharsOK}/${run1.nChars}`, true], s2e: [`${run2.eveCharsOK}/${run2.nChars}`, true],
+      s1g: [g(gcm1), gcm1 && gcm1.ok], s2g: [g(gcm2), false],
+      s1d: [run1.delivered ? 'DELIVER' : 'ABORT', run1.delivered], s2d: [run2.delivered ? 'DELIVER' : 'ABORT', !run2.delivered],
+    };
+    for (const [id, [v, good]] of Object.entries(cells)) { const el = $(id); el.textContent = v; el.className = good ? 'good' : 'bad'; }
+    $('sweep').innerHTML = SWEEP.map((s) => `<div class="col"><div style="margin-bottom:4px">${pct(s.bob)}</div><div class="bar ${s.bob > 0.66 ? '' : s.bob > 0.33 ? 'mid' : 'low'}" style="height:0%" data-h="${Math.max(2, s.bob * 100)}"></div><div style="margin-top:6px">Eve ${s.f * 100}%</div><div style="color:#7d818b">QBER check passes ${Math.round(s.pass * 100)}%</div></div>`).join('');
+    $('sumnote').textContent = `Simulation, seed ${SEED} for runs 1 and 2; sweep uses seeds 1000–1019. Message ${run1.nChars} chars = ${run1.M.length} bits; ${SAMPLE_BITS} sifted bits disclosed for the QBER check and discarded. ` +
+      'Assumed authenticated classical channel; error correction and privacy amplification omitted, so even small noise garbles a raw one-time pad. Raw runs: results/app_runs.csv.';
+  }
+  if (t >= 82) for (const b of document.querySelectorAll('#sweep .bar')) b.style.height = b.dataset.h + '%';
+}
+
+// ───────────────────────── playback ─────────────────────────
+let T = 0, playing = false, last = 0;
+function start() { $('start').style.display = 'none'; playing = true; last = performance.now(); $('bPlay').textContent = '❚❚ PAUSE'; }
+function jump(t) { T = Math.max(0, Math.min(TOTAL, t)); completed = T >= TOTAL && completed; if (T < TOTAL) completed = false; }
+$('startBtn').onclick = start;
+$('bPlay').onclick = () => { if (!playing && $('start').style.display !== 'none') return start(); playing = !playing; last = performance.now(); $('bPlay').textContent = playing ? '❚❚ PAUSE' : '▶ PLAY'; };
+$('bRestart').onclick = () => { jump(0); summaryDone = false; start(); };
+$('bNext').onclick = () => { const i = PH.indexOf(phaseOf(T)); jump(i < PH.length - 1 ? PH[i + 1].t0 : TOTAL); };
+$('bPrev').onclick = () => { const i = PH.indexOf(phaseOf(T)); jump(T - PH[i].t0 > 1.5 || i === 0 ? PH[i].t0 : PH[i - 1].t0); };
+addEventListener('keydown', (e) => { if (e.code === 'Space') { e.preventDefault(); $('bPlay').click(); } if (e.code === 'ArrowRight') $('bNext').click(); if (e.code === 'ArrowLeft') $('bPrev').click(); });
+addEventListener('message', (e) => {
+  const d = e.data || {};
+  if (d.type === 'qkd-replay') { $('bRestart').click(); }
+  if (d.type === 'qkd-scene-play') start();
+  if (d.type === 'qkd-pause') { playing = false; $('bPlay').textContent = '▶ PLAY'; }
+});
+addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); composer.setSize(innerWidth, innerHeight); });
+
+// deterministic frame rendering for video export
+window.__renderAt = async (t) => { await gcmReady; $('start').style.display = 'none'; playing = false; T = t; if (t < 81) summaryDone = false; update(T); composer.render(); };
+window.__TOTAL = TOTAL;
+
+function loop(now) {
+  requestAnimationFrame(loop);
+  if (playing) { T += Math.min(0.1, (now - last) / 1000) * SPEED; if (T >= TOTAL) { T = TOTAL; } }
+  last = now;
+  update(T); composer.render();
+}
+update(0);
+requestAnimationFrame(loop);
+if (params.get('autoplay') === '1' && !RECORD) gcmReady.then(start);
+</script>
+</body>
+</html>
