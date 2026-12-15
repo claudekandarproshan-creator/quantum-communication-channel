@@ -81,3 +81,15 @@ body.home-open #home{display:flex}
 #vo,#live{position:fixed;left:18px;z-index:16;font:600 11px Rajdhani,sans-serif;letter-spacing:.12em;text-decoration:none;text-transform:uppercase}
 #vo{top:58px;color:#a7afbd}
 #live{top:76px;color:#f08a3c}
+
+.enc{display:inline-flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;color:#eafcff;padding:14px 30px;border-radius:14px;border:2px solid #4cf3ff;
+ background:linear-gradient(180deg,#123a52,#06141f);font:700 22px Rajdhani,sans-serif;letter-spacing:.14em;text-transform:uppercase;
+ text-shadow:0 0 8px #4cf3ff,0 0 18px #4cf3ff;box-shadow:0 0 12px #4cf3ff,0 0 34px #00b7ff88,inset 0 0 18px #4cf3ff66,0 8px 0 #0a5a78,0 16px 22px #000a;
+ transform:perspective(600px) rotateX(14deg);transition:transform .15s,box-shadow .15s;animation:encPulse 1.8s ease-in-out infinite}
+.enc small{font:600 11px Rajdhani,sans-serif;letter-spacing:.2em;color:#9fe8ff;text-shadow:none}
+.enc:hover{transform:perspective(600px) rotateX(4deg) translateY(4px);box-shadow:0 0 18px #7ffaff,0 0 50px #00d0ff,inset 0 0 22px #7ffaff88,0 3px 0 #0a5a78,0 8px 16px #000a}
+@keyframes encPulse{50%{filter:brightness(1.25) drop-shadow(0 0 10px #4cf3ff)}}
+#encBtn{position:fixed;left:50%;bottom:132px;margin-left:-150px;z-index:22;display:none}
+body.at-last #encBtn{display:inline-flex}
+body.home-open #encBtn{display:none}
+.enc-inline{transform:none}

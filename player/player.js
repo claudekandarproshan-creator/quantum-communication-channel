@@ -301,6 +301,7 @@ function updateHud() {
   $('fwd').disabled = busy || index >= STORY.length - 1;
   $('replay').disabled = busy || index < 0;
   $('homeBtn').style.display = index === STORY.length - 1 && !busy ? '' : 'none';
+  document.body.classList.toggle('at-last', index === STORY.length - 1 && !busy);
 }
 
 let ccOn = true;
