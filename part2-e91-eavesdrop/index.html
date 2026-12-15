@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkpoint 02 · Listening in on entanglement (E91 eavesdropping)</title>
+<style>
+  :root { --orange:#f08a45; --mono: ui-monospace, "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+          --sans: Inter, "Helvetica Neue", Arial, sans-serif; --red:#ff4d4d; --blue:#8fb8ff; }
+  html, body { margin:0; height:100%; background:#000; overflow:hidden; color:#e9e9ea; font-family:var(--sans); }
+  canvas { display:block; }
+  .hud { position:fixed; pointer-events:none; }
+  #tl { top:36px; left:44px; }
+  #checkpoint { font-family:var(--mono); color:var(--orange); letter-spacing:.18em; font-size:15px; }
+  .k { font-family:var(--mono); font-size:11px; letter-spacing:.16em; color:#9a9a9f; margin-top:14px; }
+  .bits { font-family:var(--mono); font-size:19px; letter-spacing:.2em; color:#fff; min-height:24px; font-weight:600; }
+  .bits .bad { color:var(--red); }
+  .bits .new { color:var(--orange); }
+  #tr { top:34px; right:40px; display:flex; flex-direction:column; align-items:flex-end; gap:12px; }
+  .tag { font-family:var(--mono); font-size:12px; letter-spacing:.14em; border:1px solid #3a3d44; background:rgba(15,16,20,.75);
+         padding:7px 11px; border-radius:4px; color:#d9d9dc; }
+  .panel { background:rgba(16,17,22,.78); border:1px solid #26282e; border-radius:8px; padding:14px 18px; width:300px;
+           backdrop-filter: blur(4px); transition: opacity .8s, transform .8s; }
+  .panel.hidden { opacity:0; transform:translateY(-8px); }
+  .ptitle { font-family:var(--mono); color:var(--orange); font-size:11px; letter-spacing:.16em; }
+  #sval { font-family:var(--mono); font-size:40px; font-weight:600; margin:6px 0 2px; transition:color .4s; }
+  #sval.low { color:var(--red); }
+  .bar { position:relative; height:10px; background:#1d1f25; border-radius:5px; margin:10px 0 26px; }
+  .bar .fill { position:absolute; left:0; top:0; bottom:0; border-radius:5px; background:var(--orange); transition:width .3s, background .4s; }
+  .bar .mk { position:absolute; top:-5px; width:2px; height:20px; background:#ddd; }
+  .bar .mk span { position:absolute; top:22px; transform:translateX(-50%); white-space:nowrap; font-family:var(--mono); font-size:9.5px; color:#9a9a9f; letter-spacing:.06em; }
+  .row { display:flex; justify-content:space-between; font-family:var(--mono); font-size:12px; color:#bdbdc2; margin-top:6px; letter-spacing:.06em; }
+  .row b { color:#fff; font-weight:600; }
+  .row b.low { color:var(--red); }
+  #caption { position:fixed; bottom:56px; left:50%; transform:translateX(-50%); background:rgba(0,0,0,.92); padding:10px 20px;
+             font-size:25px; line-height:1.3; max-width:min(1000px,86vw); text-align:center; transition:opacity .45s; }
+  #caption.off { opacity:0; }
+  #caption.side { left:40%; max-width:52vw; font-size:22px; }
+  #title { position:fixed; top:38%; left:50%; transform:translate(-50%,-50%); text-align:center; pointer-events:none; transition:opacity 1.2s; }
+  #title h1 { font-weight:600; font-size:54px; margin:0; color:rgba(255,255,255,.88); letter-spacing:-.01em; }
+  #title div { font-family:var(--mono); color:rgba(240,138,69,.75); letter-spacing:.2em; font-size:13px; margin-top:10px; }
+  #alarm { position:fixed; top:22%; left:50%; transform:translate(-50%,-50%) scale(.96); border:1px solid var(--red); color:var(--red);
+           background:rgba(40,5,5,.82); font-family:var(--mono); letter-spacing:.18em; padding:14px 26px; font-size:17px; border-radius:6px;
+           opacity:0; transition:opacity .5s, transform .5s; pointer-events:none; text-align:center; }
+  #alarm.on { opacity:1; transform:translate(-50%,-50%) scale(1); }
+  #alarm small { display:block; color:#ffb3b3; font-size:11px; margin-top:6px; letter-spacing:.12em; }
+  #controls { position:fixed; left:40px; bottom:22px; display:flex; gap:8px; pointer-events:auto; }
+  button { font-family:var(--mono); font-size:11px; letter-spacing:.12em; color:#ddd; background:rgba(16,17,22,.8); border:1px solid #33363d;
+           padding:7px 11px; border-radius:4px; cursor:pointer; }
+  button:hover { border-color:var(--orange); color:#fff; }
+  #play-panel { position:fixed; right:40px; bottom:22px; width:300px; pointer-events:auto; }
+  #play-panel label { display:block; font-family:var(--mono); font-size:11px; letter-spacing:.12em; color:#bdbdc2; margin-top:12px; }
+  #play-panel input[type=range] { width:100%; accent-color: var(--orange); }
+  .note { font-family:var(--mono); font-size:10px; color:#8a8a90; margin-top:10px; line-height:1.5; letter-spacing:.03em; }
+  #start { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(0,0,0,.55); z-index:10; }
+  #start button { font-size:15px; padding:14px 26px; border-color:var(--orange); color:#fff; }
+  #timebar { position:fixed; left:0; bottom:0; height:2px; background:var(--orange); opacity:.6; width:0; }
+</style>
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
+</head>
+<body>
+<div id="tl" class="hud">
+  <div id="checkpoint">CHECKPOINT 02 · LISTENING IN</div>
+  <div id="keyblock" style="opacity:0;transition:opacity .8s">
+    <div class="k">ALICE · KEY BITS</div><div class="bits" id="abits"></div>
+    <div class="k">BOB · KEY BITS</div><div class="bits" id="bbits"></div>
+  </div>
+</div>
+<div id="tr" class="hud">
+  <div class="tag">SIMULATION · IDEALISED E91</div>
+  <div class="panel hidden" id="bell">
+    <div class="ptitle">BELL TEST · CHSH SCORE S</div>
+    <div id="sval">—</div>
+    <div class="bar"><div class="fill" id="sfill"></div>
+      <div class="mk" style="left:66.67%"><span>2 · NO-ENTANGLEMENT LIMIT</span></div>
+      <div class="mk" style="left:94.28%;background:var(--orange)"><span style="top:-16px">2√2 ≈ 2.83</span></div>
+    </div>
+    <div class="row"><span>KEY ERRORS (QBER)</span><b id="qber">—</b></div>
+    <div class="row"><span>PAIRS MEASURED</span><b id="npairs">0</b></div>
+    <div class="row"><span>SIFTED KEY BITS</span><b id="nkey">0</b></div>
+    <div class="row"><span>EVE ON THE LINE</span><b id="evestat">NO</b></div>
+  </div>
+</div>
+<div id="title"><h1>Listening in on entanglement</h1><div>E91 · EAVESDROPPING</div></div>
+<div id="alarm">BELL TEST FAILED · KEY DISCARDED<small>S ≤ 2 → NO ENTANGLEMENT LEFT → SOMEONE MEASURED</small></div>
+<div id="caption" class="off"></div>
+<div id="controls">
+  <button id="bpause">❚❚ PAUSE</button><button id="brestart">↺ RESTART</button><button id="bskip">SKIP TO TRY IT ▸</button>
+</div>
+<div id="play-panel" class="panel hidden">
+  <div class="ptitle">YOUR TURN · DIAL IT</div>
+  <label>EVE INTERCEPTS <b id="fval">100%</b> OF BOB'S PHOTONS</label>
+  <input type="range" id="fslider" min="0" max="100" value="100">
+  <label>CHANNEL NOISE (DEPOLARISING) <b id="pval">0%</b></label>
+  <input type="range" id="pslider" min="0" max="30" value="0">
+  <div class="row"><span>EXPECTED S</span><b id="sexp">1.41</b></div>
+  <div class="row"><span>EXPECTED QBER</span><b id="qexp">25.0%</b></div>
+  <div class="note">Bell test fails (S ≤ 2) once Eve intercepts ≳ 59% with no noise. QBER flags her sooner: 10% interception already gives 2.5% errors.</div>
+</div>
+<div id="start"><button id="bstart">▶ PLAY CHECKPOINT 02</button></div>
+<div id="timebar"></div>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from './vendor/OrbitControls.js';
+import { samplePair, randomSettings, E91Stats, expectedS, expectedQBER } from './e91.js';
+
+const params = new URLSearchParams(location.search);
+const $ = id => document.getElementById(id);
+
+// ---------- renderer / scene ----------
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: params.has('capture') });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.prepend(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x030304);
+scene.fog = new THREE.Fog(0x030304, 18, 38);
+const camera = new THREE.PerspectiveCamera(40, innerWidth / innerHeight, 0.1, 100);
+camera.position.set(0, 9, 15);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enabled = false; controls.enableDamping = true; controls.maxPolarAngle = 1.45;
+controls.target.set(0, 1, 0);
+addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
+
+// ---------- textures ----------
+function canvasTex(w, h, draw) { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; }
+const holeTex = canvasTex(128, 128, (g, w, h) => {
+  g.fillStyle = '#3a3c41'; g.fillRect(0, 0, w, h);
+  const grd = g.createRadialGradient(64, 64, 4, 64, 64, 22); grd.addColorStop(0, '#060607'); grd.addColorStop(.6, '#0d0d0f'); grd.addColorStop(.75, '#55575d'); grd.addColorStop(1, '#3a3c41');
+  g.fillStyle = grd; g.beginPath(); g.arc(64, 64, 22, 0, 7); g.fill();
+});
+holeTex.wrapS = holeTex.wrapT = THREE.RepeatWrapping; holeTex.repeat.set(28, 14);
+const glowTex = canvasTex(128, 128, (g) => {
+  const grd = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+  grd.addColorStop(0, 'rgba(255,255,255,1)'); grd.addColorStop(.18, 'rgba(255,255,255,.85)'); grd.addColorStop(.45, 'rgba(255,255,255,.22)'); grd.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = grd; g.fillRect(0, 0, 128, 128);
+});
+glowTex.colorSpace = THREE.NoColorSpace;
+
+function labelSprite(text, sub = '', { color = '#f1f1f2', subColor = '#9a9a9f', scale = 1 } = {}) {
+  const c = document.createElement('canvas'); c.width = 768; c.height = 160; const g = c.getContext('2d');
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+  const mat = new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false, depthTest: false });
+  const s = new THREE.Sprite(mat); s.scale.set(3.2 * scale, 0.667 * scale, 1); s.renderOrder = 10;
+  s.userData.set = (t, st = '', col = color) => {
+    g.clearRect(0, 0, 768, 160); g.textAlign = 'center';
+    g.font = '600 46px ui-monospace, Menlo, monospace'; g.fillStyle = col; g.fillText(t, 384, 62);
+    if (st) { g.font = '36px ui-monospace, Menlo, monospace'; g.fillStyle = subColor; g.fillText(st, 384, 118); }
+    tex.needsUpdate = true;
+  };
+  s.userData.set(text, sub); return s;
+}
+
+// ---------- lights ----------
+scene.add(new THREE.HemisphereLight(0x8899bb, 0x050505, 0.35));
+const key = new THREE.SpotLight(0xffffff, 260, 40, 0.65, 0.6, 1.6); key.position.set(-3, 14, 7); key.target.position.set(0, 0, 0);
+key.castShadow = true; key.shadow.mapSize.set(1024, 1024); key.shadow.bias = -0.0004; scene.add(key, key.target);
+const rim = new THREE.SpotLight(0x6c86ff, 90, 40, 0.8, 0.8, 1.6); rim.position.set(8, 8, -10); scene.add(rim);
+const srcLight = new THREE.PointLight(0xff9a50, 6, 6, 1.5); srcLight.position.set(0, 1.4, 0.3); scene.add(srcLight);
+const eveLight = new THREE.PointLight(0xff3030, 0, 7, 1.5); eveLight.position.set(3.2, 2.2, 0.6); scene.add(eveLight);
+
+// ---------- table ----------
+const table = new THREE.Mesh(new THREE.BoxGeometry(28, 0.4, 14),
+  [null, null, new THREE.MeshStandardMaterial({ map: holeTex, roughness: .55, metalness: .45 }), null, null, null].map(m => m || new THREE.MeshStandardMaterial({ color: 0x1a1b1e, roughness: .6, metalness: .5 })));
+table.position.y = -0.2; table.receiveShadow = true; scene.add(table);
+
+const metal = new THREE.MeshStandardMaterial({ color: 0x15161a, roughness: .35, metalness: .8 });
+const metalLight = new THREE.MeshStandardMaterial({ color: 0x4a4c52, roughness: .3, metalness: .9 });
+const BEAM_Y = 1.2, AN_X = 5.0, DET_X = 6.6, EVE_X = 3.0;
+
+function post(x, z, h = BEAM_Y - 0.15) {
+  const g = new THREE.Group();
+  const rod = new THREE.Mesh(new THREE.CylinderGeometry(.06, .06, h, 16), metalLight); rod.position.y = h / 2; rod.castShadow = true;
+  const holder = new THREE.Mesh(new THREE.CylinderGeometry(.09, .09, .35, 16), metal); holder.position.y = h * .45;
+  const base = new THREE.Mesh(new THREE.CylinderGeometry(.22, .25, .08, 24), metal); base.position.y = .04;
+  const fork = new THREE.Mesh(new THREE.BoxGeometry(.5, .07, .25), metal); fork.position.set(0, .03, 0);
+  g.add(rod, holder, base, fork); g.position.set(x, 0, z); scene.add(g); return g;
+}
+
+// beams
+function beam(from, to, color, opacity = .35, r = .016) {
+  const d = new THREE.Vector3().subVectors(to, from); const len = d.length();
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, len, 8, 1, true),
+    new THREE.MeshBasicMaterial({ color, transparent: true, opacity, blending: THREE.AdditiveBlending, depthWrite: false }));
+  m.position.copy(from).addScaledVector(d, .5); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()); scene.add(m); return m;
+}
+const beamA = beam(new THREE.Vector3(-DET_X + .3, BEAM_Y, 0), new THREE.Vector3(0, BEAM_Y, 0), 0xff8a3d, .28);
+const beamB1 = beam(new THREE.Vector3(0, BEAM_Y, 0), new THREE.Vector3(EVE_X, BEAM_Y, 0), 0xff8a3d, .28);
+const beamB2 = beam(new THREE.Vector3(EVE_X, BEAM_Y, 0), new THREE.Vector3(DET_X - .3, BEAM_Y, 0), 0xff8a3d, .28);
+const pumpBeam = beam(new THREE.Vector3(0, BEAM_Y, -3.2), new THREE.Vector3(0, BEAM_Y, 0), 0x8a5cff, .55, .022);
+
+// pump laser
+const pump = new THREE.Group();
+const pbody = new THREE.Mesh(new THREE.CylinderGeometry(.32, .32, 2.2, 40), new THREE.MeshStandardMaterial({ color: 0x0c0c0e, roughness: .25, metalness: .7 }));
+pbody.rotation.x = Math.PI / 2; pbody.castShadow = true;
+const pcap = new THREE.Mesh(new THREE.CylinderGeometry(.18, .32, .25, 40), metalLight); pcap.rotation.x = Math.PI / 2; pcap.position.z = 1.2;
+const pring = new THREE.Mesh(new THREE.TorusGeometry(.12, .025, 12, 40), new THREE.MeshBasicMaterial({ color: 0x9b6bff })); pring.position.z = 1.33;
+pump.add(pbody, pcap, pring); pump.position.set(0, BEAM_Y, -4.5); scene.add(pump);
+post(0, -5.1); post(0, -3.9);
+const pumpLabel = labelSprite('PUMP LASER', '405 nm', { scale: .7 }); pumpLabel.position.set(0, 2.1, -4.5); scene.add(pumpLabel);
+
+// entangled-pair source (nonlinear crystal)
+const crystal = new THREE.Group();
+const cMesh = new THREE.Mesh(new THREE.BoxGeometry(.55, .55, .55), new THREE.MeshStandardMaterial({ color: 0x9fb6ff, transparent: true, opacity: .25, roughness: .05, metalness: .1, emissive: 0x223366, emissiveIntensity: .4 }));
+const cEdges = new THREE.LineSegments(new THREE.EdgesGeometry(cMesh.geometry), new THREE.LineBasicMaterial({ color: 0xdfe8ff, transparent: true, opacity: .8 }));
+const cGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0xff9a50, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, opacity: .5 }));
+cGlow.scale.set(1.4, 1.4, 1);
+crystal.add(cMesh, cEdges, cGlow); crystal.position.set(0, BEAM_Y, 0); crystal.rotation.y = .3; scene.add(crystal);
+post(0, 0, BEAM_Y - .28);
+const srcLabel = labelSprite('ENTANGLED-PAIR SOURCE', '|Φ+⟩ = (|HH⟩ + |VV⟩)/√2', { scale: .8 }); srcLabel.position.set(0, 2.35, 0); scene.add(srcLabel);
+
+// analysers + detectors
+function analyser(x, name) {
+  const g = new THREE.Group();
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(.42, .06, 16, 48), metal); ring.rotation.y = Math.PI / 2; ring.castShadow = true;
+  const disc = new THREE.Mesh(new THREE.CircleGeometry(.4, 48), new THREE.MeshStandardMaterial({ color: 0x8899aa, transparent: true, opacity: .18, side: THREE.DoubleSide, roughness: .1 }));
+  disc.rotation.y = Math.PI / 2;
+  const axis = new THREE.Group();
+  const bar = new THREE.Mesh(new THREE.BoxGeometry(.03, .78, .03), new THREE.MeshBasicMaterial({ color: 0xffb27a }));
+  const tick = new THREE.Mesh(new THREE.BoxGeometry(.035, .1, .1), new THREE.MeshBasicMaterial({ color: 0xffb27a })); tick.position.y = .44;
+  axis.add(bar, tick);
+  g.add(ring, disc, axis); g.position.set(x, BEAM_Y, 0); scene.add(g); post(x, 0, BEAM_Y - .42);
+  const lab = labelSprite(name, '22.5°', { scale: .62 }); lab.position.set(x, 2.15, 0); scene.add(lab);
+  return { g, axis, lab, name, angle: 22.5, target: 22.5, cur: 22.5 };
+}
+function detector(x, dir, name) {
+  const g = new THREE.Group();
+  const box = new THREE.Mesh(new THREE.BoxGeometry(.8, .7, .7), new THREE.MeshStandardMaterial({ color: 0x101114, roughness: .45, metalness: .6 }));
+  box.castShadow = true;
+  const fins = new THREE.Group();
+  for (let i = 0; i < 6; i++) { const f = new THREE.Mesh(new THREE.BoxGeometry(.8, .025, .72), metal); f.position.y = .36 + i * .045; fins.add(f); }
+  const snout = new THREE.Mesh(new THREE.CylinderGeometry(.16, .16, .45, 32), metal); snout.rotation.z = Math.PI / 2; snout.position.x = -dir * .6;
+  const lens = new THREE.Mesh(new THREE.CircleGeometry(.12, 32), new THREE.MeshStandardMaterial({ color: 0x223355, emissive: 0x112244, roughness: .05 }));
+  lens.rotation.y = -dir * Math.PI / 2; lens.position.x = -dir * .83;
+  const lampP = new THREE.Mesh(new THREE.SphereGeometry(.06, 16, 16), new THREE.MeshBasicMaterial({ color: 0x331a0a }));
+  const lampM = new THREE.Mesh(new THREE.SphereGeometry(.06, 16, 16), new THREE.MeshBasicMaterial({ color: 0x0a1433 }));
+  lampP.position.set(-dir * .2, .0, .36); lampM.position.set(dir * .1, .0, .36);
+  g.add(box, fins, snout, lens, lampP, lampM); g.position.set(x, BEAM_Y, 0); scene.add(g); post(x + dir * .1, 0, BEAM_Y - .35);
+  const flash = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0xff9a50, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, opacity: 0 }));
+  flash.position.set(x - dir * .85, BEAM_Y, 0); flash.scale.set(1.6, 1.6, 1); scene.add(flash);
+  const lab = labelSprite(name, '', { scale: .75 }); lab.position.set(x, 2.25, 0); scene.add(lab);
+  return { g, lampP, lampM, flash, lab, t: 0 };
+}
+const anA = analyser(-AN_X, 'ALICE ANALYSER'), anB = analyser(AN_X, 'BOB ANALYSER');
+const detA = detector(-DET_X, -1, 'ALICE'), detB = detector(DET_X, 1, 'BOB');
+function fireDetector(d, out) {
+  d.t = 1; d.flash.material.color.set(out > 0 ? 0xff9a50 : 0x7fa8ff);
+  d.lampP.material.color.set(out > 0 ? 0xffa060 : 0x331a0a); d.lampM.material.color.set(out < 0 ? 0x8fb8ff : 0x0a1433);
+  d.lab.userData.set(d === detA ? 'ALICE' : 'BOB', out > 0 ? '+1 → bit 0' : '−1 → bit 1', '#f1f1f2');
+}
+
+// Eve
+const eve = new THREE.Group();
+const eveBox = new THREE.Mesh(new THREE.BoxGeometry(1.0, .8, .8), new THREE.MeshStandardMaterial({ color: 0x0b0b0d, roughness: .4, metalness: .7 }));
+eveBox.position.set(0, .3, -1.0); eveBox.castShadow = true;
+const stripe = new THREE.Mesh(new THREE.BoxGeometry(1.02, .05, .82), new THREE.MeshBasicMaterial({ color: 0xff2a2a })); stripe.position.set(0, .1, -1.0);
+const eveCube = new THREE.Mesh(new THREE.BoxGeometry(.42, .42, .42), new THREE.MeshStandardMaterial({ color: 0xff6666, transparent: true, opacity: .18, roughness: .05 }));
+const eveEdges = new THREE.LineSegments(new THREE.EdgesGeometry(eveCube.geometry), new THREE.LineBasicMaterial({ color: 0xff5555 }));
+const eveArm = new THREE.Mesh(new THREE.BoxGeometry(.08, .08, .7), metal); eveArm.position.set(0, .0, -.5);
+const eyeLens = new THREE.Mesh(new THREE.CircleGeometry(.14, 32), new THREE.MeshBasicMaterial({ color: 0xff3030 })); eyeLens.position.set(0, .45, -.59);
+const evePost = new THREE.Mesh(new THREE.CylinderGeometry(.06, .06, BEAM_Y, 16), metalLight); evePost.position.set(0, -BEAM_Y / 2, -1.0);
+eve.add(eveBox, stripe, eveCube, eveEdges, eveArm, eyeLens, evePost);
+eve.position.set(EVE_X, -3, 0); scene.add(eve);
+const eveFlash = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0xff3030, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, opacity: 0 }));
+eveFlash.scale.set(1.6, 1.6, 1); eveFlash.position.set(EVE_X, BEAM_Y, 0); scene.add(eveFlash);
+const eveLabel = labelSprite('EVE', 'measure, then re-send', { color: '#ff5a5a', scale: .75 }); eveLabel.position.set(EVE_X, 2.75, -1.0); eveLabel.material.opacity = 0; scene.add(eveLabel);
+
+// ---------- photons & entanglement threads ----------
+const N_THREAD = 34;
+const pairs = [];
+function makePhotonSprite(color) {
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
+  s.scale.set(.55, .55, 1); scene.add(s); return s;
+}
+const threadMatProto = new THREE.PointsMaterial({ map: glowTex, size: .16, color: 0x8fb8ff, transparent: true, opacity: .9, blending: THREE.AdditiveBlending, depthWrite: false, sizeAttenuation: true });
+function emitPair(a, b, speed) {
+  const r = samplePair(a, b, sim.opts);
+  const pA = makePhotonSprite(0xffa060), pB = makePhotonSprite(0xffa060);
+  const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(N_THREAD * 3), 3));
+  const pts = new THREE.Points(geo, threadMatProto.clone()); scene.add(pts);
+  const p = { r, x: 0, speed, pA, pB, pts, snapped: false, snapT: 0, vel: null, measA: false, measB: false, age: 0, fade: 1 };
+  pairs.push(p); crystal.userData.kick = 1; return p;
+}
+function snapThread(p) {
+  p.snapped = true; p.vel = [];
+  for (let i = 0; i < N_THREAD; i++) p.vel.push(new THREE.Vector3((Math.random() - .5) * 1.4, Math.random() * .8 - .9, (Math.random() - .5) * 1.4));
+  p.pts.material.color.set(0x8a8a90);
+}
+function removePair(p) { for (const o of [p.pA, p.pB, p.pts]) { scene.remove(o); o.material.dispose(); o.geometry?.dispose?.(); } }
+const tmp = new THREE.Vector3();
+function updatePairs(dt) {
+  for (let k = pairs.length - 1; k >= 0; k--) {
+    const p = pairs[k]; p.age += dt;
+    p.x = Math.min(p.x + p.speed * dt, DET_X - .8);
+    const xa = -p.x, xb = p.x;
+    p.pA.position.set(xa, BEAM_Y, 0); p.pB.position.set(xb, BEAM_Y, 0);
+    const pulse = 1 + .15 * Math.sin(p.age * 18);
+    p.pA.scale.setScalar(.55 * pulse); p.pB.scale.setScalar(.55 * pulse);
+    // Eve intercept
+    if (!p.snapped && p.r.intercepted && xb >= EVE_X) {
+      snapThread(p); eveFlash.material.opacity = 1; eveLight.intensity = 14; p.pB.material.color.set(0xff3a3a);
+      sim.onIntercept?.();
+    }
+    // analysers ready
+    if (xa <= -AN_X + 1.4) anA.target = p.r.a;
+    if (xb >= AN_X - 1.4) anB.target = p.r.b;
+    if (!p.measA && xa <= -(DET_X - .8)) { p.measA = true; fireDetector(detA, p.r.A); p.pA.visible = false; }
+    if (!p.measB && xb >= DET_X - .8) { p.measB = true; fireDetector(detB, p.r.B); p.pB.visible = false; }
+    // thread
+    const pos = p.pts.geometry.attributes.position.array;
+    if (!p.snapped) {
+      const h = .25 + .12 * p.x;
+      for (let i = 0; i < N_THREAD; i++) {
+        const t = i / (N_THREAD - 1), x = xa + (xb - xa) * t;
+        const wob = Math.sin(t * Math.PI * 6 - p.age * 9) * .05 * (1 + p.x * .1);
+        pos[i * 3] = x; pos[i * 3 + 1] = BEAM_Y + Math.sin(t * Math.PI) * h + wob; pos[i * 3 + 2] = Math.cos(t * Math.PI * 6 - p.age * 9) * .05;
+      }
+      p.pts.material.opacity = .55 + .35 * Math.sin(p.age * 6) ** 2;
+    } else {
+      p.snapT += dt;
+      for (let i = 0; i < N_THREAD; i++) { pos[i * 3] += p.vel[i].x * dt; pos[i * 3 + 1] += p.vel[i].y * dt; pos[i * 3 + 2] += p.vel[i].z * dt; }
+      p.pts.material.opacity = Math.max(0, .8 - p.snapT * .9);
+    }
+    p.pts.geometry.attributes.position.needsUpdate = true;
+    if (p.measA && p.measB) {
+      if (!p.counted) { p.counted = true; sim.record(p.r); }
+      p.fade -= dt * 3; p.pts.material.opacity *= Math.max(0, p.fade);
+      if (p.fade <= 0) { removePair(p); pairs.splice(k, 1); }
+    }
+  }
+}
+
+// ---------- simulation state ----------
+const stats = new E91Stats();
+const keyA = [], keyB = [];
+const sim = {
+  mode: 'none', period: 3, speed: 2.2, timer: 0, bgRate: 0, bgAcc: 0, counting: true, alignToggle: 0,
+  opts: { eveFraction: 0, noise: 0 },
+  record(r) {
+    if (!this.counting) return;
+    stats.add(r);
+    if (r.a === r.b) { keyA.push(r.A > 0 ? 0 : 1); keyB.push(r.B > 0 ? 0 : 1); if (keyA.length > 22) { keyA.shift(); keyB.shift(); } }
+  },
+  nextSettings() {
+    if (this.mode === 'aligned') { this.alignToggle ^= 1; const v = this.alignToggle ? 22.5 : 45; return [v, v]; }
+    if (this.mode === 'single') return randomSettings();
+    return randomSettings();
+  },
+  tick(dt) {
+    if (this.mode !== 'none') {
+      this.timer -= dt;
+      if (this.timer <= 0) { this.timer = this.period; const [a, b] = this.nextSettings(); emitPair(a, b, this.speed); }
+    }
+    if (this.bgRate > 0 && this.counting) {
+      this.bgAcc += this.bgRate * dt;
+      while (this.bgAcc >= 1) { this.bgAcc--; const [a, b] = randomSettings(); stats.add(samplePair(a, b, this.opts)); }
+    }
+  },
+};
+
+// ---------- HUD ----------
+function renderBits() {
+  $('abits').innerHTML = keyA.map((v, i) => `<span class="${i === keyA.length - 1 ? 'new' : ''}">${v}</span>`).join('');
+  $('bbits').innerHTML = keyB.map((v, i) => `<span class="${v !== keyA[i] ? 'bad' : (i === keyB.length - 1 ? 'new' : '')}">${v}</span>`).join('');
+}
+let hudT = 0;
+function updateHUD(dt) {
+  hudT -= dt; if (hudT > 0) return; hudT = .12;
+  renderBits();
+  const ready = stats.ready() && stats.n > 40;
+  const S = Math.abs(stats.S());
+  $('sval').textContent = ready ? S.toFixed(2) : '—';
+  $('sval').classList.toggle('low', ready && S <= 2);
+  $('sfill').style.width = ready ? `${Math.min(100, S / 3 * 100)}%` : '0%';
+  $('sfill').style.background = ready && S <= 2 ? 'var(--red)' : 'var(--orange)';
+  const q = stats.qber();
+  $('qber').textContent = stats.keyLen ? (q * 100).toFixed(1) + '%' : '—';
+  $('qber').classList.toggle('low', stats.keyLen > 20 && q > .11);
+  $('npairs').textContent = stats.n.toLocaleString();
+  $('nkey').textContent = stats.keyLen.toLocaleString();
+  const f = sim.opts.eveFraction;
+  $('evestat').textContent = f > 0 ? `YES · ${Math.round(f * 100)}%` : 'NO';
+  $('evestat').classList.toggle('low', f > 0);
+}
+function caption(text) {
+  const c = $('caption');
+  if (!text) { c.classList.add('off'); return; }
+  c.classList.add('off');
+  setTimeout(() => { c.textContent = text; c.classList.remove('off'); }, 250);
+}
+const show = (id, on) => $(id).classList.toggle('hidden', !on);
+
+// ---------- camera director ----------
+const shots = {
+  wide: [new THREE.Vector3(0, 8.5, 14), new THREE.Vector3(0, 1, 0)],
+  source: [new THREE.Vector3(2.2, 2.7, 4.4), new THREE.Vector3(0, 1.3, -.3)],
+  side: [new THREE.Vector3(-1.5, 2.6, 9.5), new THREE.Vector3(0, 1.4, 0)],
+  table: [new THREE.Vector3(-4, 5.5, 10.5), new THREE.Vector3(.5, 1.2, 0)],
+  eve: [new THREE.Vector3(6.4, 3.0, 4.6), new THREE.Vector3(2.6, 1.3, -.3)],
+  eveWide: [new THREE.Vector3(3, 6.5, 11.5), new THREE.Vector3(1, 1.2, 0)],
+  free: [new THREE.Vector3(0, 7.5, 13), new THREE.Vector3(0, 1, 0)],
+};
+const cam = { pos: shots.wide[0].clone(), tgt: shots.wide[1].clone(), goalP: shots.wide[0].clone(), goalT: shots.wide[1].clone(), rate: 1 };
+function shot(name, rate = 1) { cam.goalP.copy(shots[name][0]); cam.goalT.copy(shots[name][1]); cam.rate = rate; }
+
+// ---------- story ----------
+const ALARM = () => $('alarm').classList.add('on');
+let eveRise = 0, eveGoal = 0;
+const labelGoal = { pump: 1, src: 1 };
+const story = [
+  { t: 0, cap: 'Alice and Bob share entangled photons. Can Eve listen in without getting caught?', run() { shot('wide', .6); $('title').style.opacity = 1; } },
+  { t: 5.5, cap: 'A crystal turns one laser photon into an entangled pair.', run() { $('title').style.opacity = 0; shot('source', .7); sim.mode = 'single'; sim.period = 3.6; sim.speed = 2.0; sim.timer = .8; } },
+  { t: 12.5, cap: 'One photon flies to Alice, one to Bob. The blue thread marks the link between them.', run() { shot('side', .6); labelGoal.pump = 0; } },
+  { t: 20, cap: 'When their analysers point the same way, their results always match.', run() { shot('table', .7); sim.mode = 'aligned'; sim.period = 1.5; sim.speed = 2.6; $('keyblock').style.opacity = 1; } },
+  { t: 29, cap: 'Now each side picks an angle at random, pair after pair.', run() { sim.mode = 'random'; sim.period = .42; sim.speed = 3.6; stats.reset(); keyA.length = keyB.length = 0; sim.bgRate = 260; show('bell', true); shot('wide', .5); } },
+  { t: 36, cap: 'Matching angles become key bits. Every other combination feeds a Bell test.' },
+  { t: 43, cap: 'The Bell score S settles near 2.83. Without entanglement it can never go above 2.' },
+  { t: 51, cap: 'Now Eve taps Bob\'s line. She measures each photon, then sends a fresh one on.', run() { sim.counting = false; sim.bgRate = 0; eveGoal = 1; show('bell', false); labelGoal.src = 0; shot('eve', .55); sim.mode = 'single'; sim.period = 2.6; sim.speed = 2.2; sim.timer = 1.2; sim.opts.eveFraction = 1; } },
+  { t: 59, cap: 'Measuring breaks the link. Bob now gets an ordinary photon, not half of a pair.' },
+  { t: 67, cap: 'Run the same test again, with Eve on the line.', run() { stats.reset(); keyA.length = keyB.length = 0; show('bell', true); labelGoal.src = 1; sim.counting = true; sim.mode = 'random'; sim.period = .42; sim.speed = 3.6; sim.bgRate = 220; shot('eveWide', .5); } },
+  { t: 74, cap: 'S drops below 2, and about one key bit in four now disagrees.' },
+  { t: 82, cap: 'The Bell test fails, so Alice and Bob throw the key away. Eve is caught, and learns nothing they will use.', run() { ALARM(); } },
+  { t: 91, cap: 'Your turn: set how often Eve listens, and add ordinary channel noise.', run() { $('alarm').classList.remove('on'); enterPlay(); } },
+  { t: 99, cap: '', run() { finished(); } },
+];
+const STORY_END = 99;
+let T = 0, si = 0, paused = false, started = false, speedMul = +(params.get('speed') || 1), done = false;
+function finished() {
+  if (done) return; done = true;
+  try { window.parent.postMessage({ type: 'qkd-scene-complete', scene: 'part2' }, '*'); } catch (e) {}
+}
+function enterPlay() {
+  show('play-panel', true); $('caption').classList.add('side'); show('bell', true); controls.enabled = true; shot('free', .6);
+  controls.target.copy(cam.tgt); applySliders();
+}
+function applySliders() {
+  const f = $('fslider').value / 100, p = $('pslider').value / 100;
+  $('fval').textContent = Math.round(f * 100) + '%'; $('pval').textContent = Math.round(p * 100) + '%';
+  $('sexp').textContent = expectedS(f, p).toFixed(2); $('qexp').textContent = (expectedQBER(f, p) * 100).toFixed(1) + '%';
+  $('sexp').classList.toggle('low', expectedS(f, p) <= 2);
+  sim.opts.eveFraction = f; sim.opts.noise = p; eveGoal = f > 0 ? 1 : 0;
+  stats.reset(); keyA.length = keyB.length = 0; sim.mode = 'random'; sim.counting = true; sim.bgRate = 300;
+}
+$('fslider').oninput = applySliders; $('pslider').oninput = applySliders;
+
+function reset() {
+  for (const p of pairs) removePair(p); pairs.length = 0;
+  stats.reset(); keyA.length = keyB.length = 0;
+  Object.assign(sim, { mode: 'none', bgRate: 0, counting: true, timer: 0 }); sim.opts.eveFraction = 0; sim.opts.noise = 0;
+  T = 0; si = 0; done = false; eveGoal = 0; eveRise = 0; controls.enabled = false;
+  show('bell', false); show('play-panel', false); $('alarm').classList.remove('on'); $('keyblock').style.opacity = 0; $('title').style.opacity = 0;
+  $('fslider').value = 100; $('pslider').value = 0; caption(''); $('caption').classList.remove('side'); labelGoal.pump = 1; labelGoal.src = 1;
+}
+function skipToPlay() { reset(); eveRise = 1; T = 91; si = story.findIndex(s => s.t === 91); }
+$('bpause').onclick = () => { paused = !paused; $('bpause').textContent = paused ? '▶ PLAY' : '❚❚ PAUSE'; };
+$('brestart').onclick = () => { reset(); };
+$('bskip').onclick = skipToPlay;
+function start() { $('start').style.display = 'none'; started = true; reset(); }
+$('bstart').onclick = start;
+if (params.get('autoplay') === '1') start();
+addEventListener('message', e => { if (e.data && e.data.type === 'qkd-scene-play') start(); });
+addEventListener('keydown', e => { if (e.code === 'Space') $('bpause').click(); });
+// deterministic hooks for screenshots/tests
+window.__part2 = { seek(t) { reset(); started = true; $('start').style.display = 'none'; while (T < t) step(1 / 30); }, stats, sim };
+
+// ---------- loop ----------
+const clock = new THREE.Clock();
+let anim = 0;
+function step(dt) {
+  if (started && !paused) {
+    T += dt;
+    while (si < story.length && T >= story[si].t) { const s = story[si++]; s.run?.(); if (s.cap !== undefined) caption(s.cap); }
+    $('timebar').style.width = `${Math.min(1, T / STORY_END) * 100}%`;
+    sim.tick(dt);
+    updatePairs(dt);
+  }
+  anim += dt;
+  // analysers turn to their target angle
+  for (const an of [anA, anB]) {
+    an.cur += (an.target - an.cur) * Math.min(1, dt * 10);
+    an.axis.rotation.x = -an.cur * Math.PI / 180;
+    if (Math.abs(an.target - an.angle) > .01) { an.angle = an.target; an.lab.userData.set(an.name, an.target + '°'); }
+  }
+  // detectors decay
+  for (const d of [detA, detB]) { d.t = Math.max(0, d.t - dt * 2.2); d.flash.material.opacity = d.t; d.flash.scale.setScalar(1 + d.t * .8); }
+  eveFlash.material.opacity = Math.max(0, eveFlash.material.opacity - dt * 2.5);
+  eveLight.intensity = Math.max(eveRise * 1.5, eveLight.intensity - dt * 20);
+  // eve rises / sinks
+  eveRise += (eveGoal - eveRise) * Math.min(1, dt * 1.6);
+  eve.position.y = BEAM_Y - 3 + eveRise * 3; eve.visible = eveRise > .01;
+  eveLabel.material.opacity = Math.max(0, eveRise * 1.2 - .2);
+  beamB2.material.color.set(eveRise > .5 ? 0xff4a3a : 0xff8a3d);
+  eveCube.rotation.y = anim * .4;
+  pumpLabel.material.opacity += (labelGoal.pump - pumpLabel.material.opacity) * Math.min(1, dt * 3);
+  srcLabel.material.opacity += (labelGoal.src - srcLabel.material.opacity) * Math.min(1, dt * 3);
+  // crystal pulse
+  crystal.userData.kick = Math.max(0, (crystal.userData.kick || 0) - dt * 2.5);
+  cGlow.material.opacity = .35 + crystal.userData.kick * .8; cGlow.scale.setScalar(1.3 + crystal.userData.kick);
+  srcLight.intensity = 4 + crystal.userData.kick * 10;
+  crystal.rotation.y = .3 + Math.sin(anim * .3) * .05;
+  // camera
+  if (!controls.enabled) {
+    const k = 1 - Math.exp(-dt * cam.rate);
+    cam.pos.lerp(cam.goalP, k); cam.tgt.lerp(cam.goalT, k);
+    camera.position.copy(cam.pos).add(tmp.set(Math.sin(anim * .17) * .25, Math.sin(anim * .23) * .12, 0));
+    camera.lookAt(cam.tgt);
+  } else controls.update();
+  updateHUD(dt);
+}
+function loop() {
+  requestAnimationFrame(loop);
+  const dt = Math.min(clock.getDelta(), 1 / 20) * speedMul;
+  step(dt);
+  renderer.render(scene, camera);
+}
+loop();
+</script>
+</body>
+</html>
