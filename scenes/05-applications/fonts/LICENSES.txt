@@ -1,0 +1,2 @@
+Rajdhani: SIL Open Font License 1.1 (Indian Type Foundry), via @fontsource/rajdhani.
+Inter: SIL OFL 1.1, via @fontsource/inter.

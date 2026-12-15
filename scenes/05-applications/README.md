@@ -56,3 +56,16 @@ Expected character survival with bit error rate e is (1−e)^8, e.g. 0.75^8 ≈ 
   2% noise garbles a raw one-time pad and breaks the AES-GCM tag. A real system would reconcile first.
 - Eve's "best read" decrypts the ciphertext with her own measurement record as a key guess (random guess where she did not intercept).
 - Three.js r170 vendored (MIT, `vendor/THREE-LICENSE`), including the bloom post-processing modules.
+
+## Voiceover (matches on-screen captions)
+
+1. Alice and Bob already share a secret key, grown photon by photon with BB84. They sacrifice 64 key bits to check for errors: 0 wrong. The channel is clean.
+2. Alice turns the answer key into bits: 8 bits for every character. Each message bit is XOR-ed with one fresh key bit. That is a one-time pad.
+3. The ciphertext can travel over any ordinary channel. Eve can copy it, but without the key it is noise. Bob XORs with his identical key, and every character comes back exactly.
+4. Run 2. Same message, same seed, but this time Eve taps the quantum channel. She measures every photon in a random basis and resends what she saw. Half the time she guesses the wrong basis, and she flips about a quarter of Bob's key bits.
+5. Suppose Bob ignored the warning and decrypted anyway. Every wrong key bit flips one message bit. Most characters come out garbled, and Eve still cannot read it either.
+6. He never has to guess. The 64-bit sample shows the error rate is far above the 11% abort line. So the key is thrown away and nothing is sent. With AES-GCM, a wrong key fails the tag check and releases zero characters.
+7. Quantum key distribution does not stop Eve from listening. It makes her listening visible, before the secret is ever sent.
+
+Visual style follows the user's reference (cp6 sandbox and hub video): #0b0d12 background, square grid floor, dark monoliths
+with green edges, drifting wireframe shards, Rajdhani HUD on bevelled glass panels, "BEFORE THE BIT" header.

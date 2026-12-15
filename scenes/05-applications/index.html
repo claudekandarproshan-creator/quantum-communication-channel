@@ -6,51 +6,57 @@
 <title>Checkpoint 05 · Applications: sending the answer key</title>
 <meta name="claude:search" content="3D animated explainer: Alice and Bob use a BB84 quantum key to encrypt an exam answer key with a one-time pad and AES-GCM. Bitstreams of message, key and ciphertext flow between stations. Eve taps the quantum channel, corrupting Bob's key; decrypted characters garble, QBER jumps to 28% and the protocol aborts.">
 <style>
+  @font-face { font-family:Rajdhani; font-weight:500; src:url(fonts/rajdhani-500.woff2) format('woff2'); }
+  @font-face { font-family:Rajdhani; font-weight:600; src:url(fonts/rajdhani-600.woff2) format('woff2'); }
+  @font-face { font-family:Rajdhani; font-weight:700; src:url(fonts/rajdhani-700.woff2) format('woff2'); }
+  @font-face { font-family:Inter; font-weight:400; src:url(fonts/inter-400.woff2) format('woff2'); }
+  @font-face { font-family:Inter; font-weight:600; src:url(fonts/inter-600.woff2) format('woff2'); }
   :root { --orange:#f08a45; --cyan:#5fd4ff; --green:#4ee39a; --red:#ff4d5e; --violet:#b48cff;
           --mono: ui-monospace, "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace;
-          --sans: Inter, "Helvetica Neue", Arial, sans-serif; }
-  html, body { margin:0; height:100%; background:#000; overflow:hidden; color:#e9e9ea; font-family:var(--sans); }
+          --hud: Rajdhani, 'Arial Narrow', sans-serif; --sans: Inter, "Helvetica Neue", Arial, sans-serif; }
+  html, body { margin:0; height:100%; background:#0b0d12; overflow:hidden; color:#e9e9ea; font-family:var(--sans); }
   canvas { display:block; }
   .hud { position:fixed; pointer-events:none; }
   #tl { top:30px; left:40px; width:520px; }
-  #checkpoint { font-family:var(--mono); color:var(--orange); letter-spacing:.18em; font-size:15px; }
-  #runlabel { font-family:var(--mono); font-size:12px; letter-spacing:.16em; margin-top:8px; color:#bfc3cc; min-height:16px; }
+  #brand { font-family:var(--hud); font-weight:700; font-size:20px; letter-spacing:.04em; color:#fff; }
+  #checkpoint { font-family:var(--hud); font-weight:600; color:#a7afbd; letter-spacing:.08em; font-size:13px; text-transform:uppercase; }
+  #runlabel { font-family:var(--hud); font-weight:600; font-size:14px; letter-spacing:.16em; margin-top:8px; color:#bfc3cc; min-height:16px; }
   #runlabel.eve { color:var(--red); }
-  .panel { background:rgba(12,13,18,.8); border:1px solid #262933; border-radius:8px; padding:12px 16px;
-           backdrop-filter:blur(4px); transition:opacity .6s, transform .6s; }
+  .panel { position:relative; background:linear-gradient(180deg, rgba(34,38,46,.80), rgba(14,16,21,.88)); border:1px solid rgba(220,228,240,.16); padding:14px 18px;
+           backdrop-filter:blur(14px) saturate(1.1); box-shadow:inset 0 1px 0 rgba(255,255,255,.10), inset 0 0 40px rgba(0,0,0,.35);
+           clip-path:polygon(16px 0, calc(100% - 16px) 0, 100% 16px, 100% calc(100% - 16px), calc(100% - 16px) 100%, 16px 100%, 0 calc(100% - 16px), 0 16px); transition:opacity .6s, transform .6s; }
   .panel.hidden { opacity:0; transform:translateY(-8px); }
-  .ptitle { font-family:var(--mono); color:var(--orange); font-size:11px; letter-spacing:.16em; margin-bottom:8px; }
+  .ptitle { font-family:var(--hud); font-weight:700; text-transform:uppercase; color:#fff; font-size:15px; letter-spacing:.06em; margin-bottom:8px; }
   #bitstream { margin-top:14px; }
   .brow { display:flex; align-items:baseline; font-family:var(--mono); font-size:13px; margin:3px 0; white-space:nowrap; }
-  .brow .lab { width:118px; font-size:10.5px; letter-spacing:.08em; color:#9a9ea8; flex:none; }
+  .brow .lab { width:118px; font-family:var(--hud); font-weight:600; font-size:13px; letter-spacing:.04em; color:#9a9ea8; flex:none; }
   .brow .bits { letter-spacing:.06em; color:#e8e8ea; }
   .brow .bits i { font-style:normal; margin-right:7px; }
   .b1 { color:var(--orange); } .b0 { color:var(--cyan); } .bx { color:var(--red) !important; text-decoration:underline; font-weight:700; }
   .brow.op .lab { color:#6d717b; }
-  #tr { top:28px; right:36px; width:300px; display:flex; flex-direction:column; gap:10px; align-items:stretch; }
-  .tag { align-self:flex-end; font-family:var(--mono); font-size:12px; letter-spacing:.14em; border:1px solid #3a3d44;
-         background:rgba(15,16,20,.75); padding:7px 11px; border-radius:4px; color:#d9d9dc; }
-  .row { display:flex; justify-content:space-between; font-family:var(--mono); font-size:12px; color:#bdbdc2; margin-top:6px; letter-spacing:.05em; }
+  #tr { top:28px; right:36px; width:330px; display:flex; flex-direction:column; gap:10px; align-items:stretch; }
+  .tag { align-self:flex-end; font-family:var(--hud); font-weight:600; font-size:13px; letter-spacing:.08em; padding:5px 9px; background:rgba(255,255,255,.88); color:#12151b; }
+  .row { display:flex; justify-content:space-between; font-family:var(--hud); font-weight:500; text-transform:uppercase; font-size:14px; color:#bdbdc2; margin-top:6px; letter-spacing:.05em; }
   .row b { color:#fff; font-weight:600; } .row b.bad { color:var(--red); } .row b.good { color:var(--green); }
   .gauge { position:relative; height:10px; background:#1d1f25; border-radius:5px; margin:8px 0 22px; }
   .gauge .fill { position:absolute; left:0; top:0; bottom:0; border-radius:5px; background:var(--green); transition:width .3s, background .3s; }
   .gauge .mk { position:absolute; top:-5px; width:2px; height:20px; background:#ddd; }
   .gauge .mk span { position:absolute; top:22px; transform:translateX(-50%); white-space:nowrap; font-family:var(--mono); font-size:9.5px; color:#9a9a9f; }
-  #qbig { font-family:var(--mono); font-size:34px; font-weight:600; margin-top:2px; }
+  #qbig { font-family:var(--mono); font-size:28px; font-weight:600; margin-top:2px; }
   #qbig.bad { color:var(--red); }
-  #chars { left:50%; bottom:92px; transform:translateX(-50%); width:min(900px,92vw); }
+  #chars { left:50%; bottom:96px; transform:translateX(-50%); width:min(900px,92vw); }
   .crow { display:flex; align-items:center; font-family:var(--mono); margin:4px 0; }
-  .crow .lab { width:150px; font-size:10.5px; letter-spacing:.1em; color:#9a9ea8; flex:none; }
+  .crow .lab { width:150px; font-family:var(--hud); font-weight:600; font-size:13px; letter-spacing:.06em; color:#9a9ea8; flex:none; }
   .crow .txt { font-size:16px; letter-spacing:.02em; white-space:pre; }
   .crow .txt span.ok { color:var(--green); } .crow .txt span.no { color:var(--red); } .crow .txt span.in { color:#fff; } .crow .txt span.pend { color:#3b3e46; }
   .crow .cnt { margin-left:auto; font-size:12px; color:#cfd2d8; padding-left:12px; white-space:nowrap; }
-  #caption { position:fixed; bottom:24px; left:50%; transform:translateX(-50%); background:rgba(0,0,0,.9); padding:9px 20px;
-             font-size:21px; line-height:1.32; max-width:min(1040px,88vw); text-align:center; transition:opacity .4s; }
+  #caption { position:fixed; bottom:24px; left:40%; transform:translateX(-50%); background:rgba(11,13,18,.88); border:1px solid rgba(220,228,240,.16); padding:9px 20px;
+             font-size:21px; line-height:1.32; max-width:min(900px,52vw); text-align:center; font-size:19px !important; transition:opacity .4s; }
   #caption.off { opacity:0; }
   #title { position:fixed; top:40%; left:50%; transform:translate(-50%,-50%); text-align:center; pointer-events:none; transition:opacity 1s; }
-  #title h1 { font-weight:600; font-size:52px; margin:0; color:rgba(255,255,255,.92); letter-spacing:-.01em; }
-  #title div { font-family:var(--mono); color:rgba(240,138,69,.85); letter-spacing:.2em; font-size:13px; margin-top:12px; }
-  #banner { position:fixed; top:47%; left:50%; transform:translate(-50%,-50%) scale(.96); font-family:var(--mono); letter-spacing:.16em;
+  #title h1 { font-family:var(--hud); font-weight:700; text-transform:uppercase; font-size:64px; text-shadow:0 0 24px rgba(78,227,154,.45); margin:0; color:rgba(255,255,255,.92); letter-spacing:-.01em; }
+  #title div { font-family:var(--hud); font-weight:600; color:#a7afbd; letter-spacing:.14em; font-size:15px; margin-top:12px; }
+  #banner { position:fixed; top:47%; left:50%; transform:translate(-50%,-50%) scale(.96); font-family:var(--hud); font-weight:700; font-size:22px !important; letter-spacing:.08em;
             padding:14px 28px; font-size:18px; border-radius:6px; opacity:0; transition:opacity .5s, transform .5s; pointer-events:none; text-align:center; }
   #banner.on { opacity:1; transform:translate(-50%,-50%) scale(1); }
   #banner.bad { border:1px solid var(--red); color:var(--red); background:rgba(40,5,8,.85); }
@@ -67,13 +73,16 @@
   #sweep .bar { width:60%; border-radius:3px 3px 0 0; background:linear-gradient(180deg,var(--green),#1e7a52); transition:height .8s; }
   #sweep .bar.mid { background:linear-gradient(180deg,var(--orange),#7a4a1e); } #sweep .bar.low { background:linear-gradient(180deg,var(--red),#7a1e28); }
   .note { font-family:var(--mono); font-size:10.5px; color:#8a8d96; margin-top:10px; line-height:1.5; }
-  #controls { position:fixed; left:40px; bottom:24px; display:flex; gap:6px; pointer-events:auto; z-index:5; }
-  button { font-family:var(--mono); font-size:11px; letter-spacing:.1em; color:#ddd; background:rgba(16,17,22,.85); border:1px solid #33363d;
-           padding:7px 10px; border-radius:4px; cursor:pointer; }
+  #controls { position:fixed; right:36px; bottom:24px; display:flex; gap:6px; pointer-events:auto; z-index:5; }
+  button { font-family:var(--hud); font-weight:700; font-size:14px; letter-spacing:.06em; color:#fff; background:rgba(20,23,30,.7); border:1px solid rgba(220,228,240,.55);
+           padding:8px 13px; cursor:pointer; clip-path:polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px); }
   button:hover { border-color:var(--orange); color:#fff; }
   #start { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(0,0,0,.55); z-index:10; }
   #start button { font-size:15px; padding:14px 26px; border-color:var(--orange); color:#fff; }
   #timebar { position:fixed; left:0; bottom:0; height:2px; background:var(--orange); opacity:.7; width:0; }
+  #chars.panel, #summary.panel { position:fixed; }
+  .tag, #qbig, #title h1 { white-space:nowrap; }
+  #tl { width:620px !important; } .brow .bits { font-size:12.5px; }
   body.record *, body.record *::before { transition:none !important; }
   #summary.panel { background:rgba(8,9,13,.95); }
   body.compact #chars, body.compact #caption { font-size:18px; }
@@ -82,7 +91,8 @@
 </head>
 <body>
 <div id="tl" class="hud">
-  <div id="checkpoint">CHECKPOINT 05 · APPLICATIONS</div>
+  <div id="brand">BEFORE THE BIT</div>
+  <div id="checkpoint">STORY // CHECKPOINT 05 // APPLICATIONS</div>
   <div id="runlabel"></div>
   <div class="panel hidden" id="bitstream">
     <div class="ptitle">BITSTREAM · FIRST 6 CHARACTERS (48 BITS)</div>
@@ -194,8 +204,8 @@ renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.05;
 document.body.prepend(renderer.domElement);
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x020306);
-scene.fog = new THREE.FogExp2(0x020306, 0.018);
+scene.background = new THREE.Color(0x0b0d12);
+scene.fog = new THREE.FogExp2(0x0b0d12, 0.02);
 const camera = new THREE.PerspectiveCamera(42, innerWidth / innerHeight, 0.1, 400);
 const composer = new EffectComposer(renderer);
 composer.addPass(new RenderPass(scene, camera));
@@ -210,7 +220,28 @@ const key = new THREE.DirectionalLight(0xffffff, 1.2); key.position.set(6, 14, 1
 {
   const floor = new THREE.Mesh(new THREE.CircleGeometry(60, 96), new THREE.MeshStandardMaterial({ color: 0x07080c, metalness: 0.7, roughness: 0.35 }));
   floor.rotation.x = -Math.PI / 2; scene.add(floor);
-  const grid = new THREE.PolarGridHelper(40, 24, 16, 96, 0x1b2233, 0x10141e); grid.position.y = 0.01; scene.add(grid);
+  const grid = new THREE.GridHelper(120, 60, 0x2a3242, 0x161b25); grid.position.y = 0.01; scene.add(grid);
+  // tall dark monoliths with faint green edges (reference: hub corridor)
+  const monoMat = new THREE.MeshStandardMaterial({ color: 0x0c0f14, metalness: 0.6, roughness: 0.5 });
+  const edgeMat = new THREE.LineBasicMaterial({ color: 0x2f8f63, transparent: true, opacity: 0.55 });
+  for (const [x, z, h] of [[-26, -14, 22], [-20, -24, 28], [-9, -30, 18], [10, -30, 24], [21, -22, 30], [27, -12, 20], [-31, 2, 16], [32, 4, 18]]) {
+    const g = new THREE.BoxGeometry(3.2, h, 3.2); const m = new THREE.Mesh(g, monoMat); m.position.set(x, h / 2, z); scene.add(m);
+    const e = new THREE.LineSegments(new THREE.EdgesGeometry(g), edgeMat); e.position.copy(m.position); scene.add(e);
+  }
+}
+// floating wireframe shards drifting in the dark
+const shards = [];
+{
+  const r = mulberry(31);
+  const mat = new THREE.LineBasicMaterial({ color: 0x9aa6b8, transparent: true, opacity: 0.35 });
+  for (let i = 0; i < 26; i++) {
+    const geo = [new THREE.IcosahedronGeometry(1, 0), new THREE.OctahedronGeometry(1, 0), new THREE.TetrahedronGeometry(1, 0)][i % 3];
+    const m = new THREE.LineSegments(new THREE.EdgesGeometry(geo), mat);
+    const ang = r() * Math.PI * 2, rad = 18 + r() * 22;
+    m.position.set(Math.cos(ang) * rad, 4 + r() * 16, Math.sin(ang) * rad - 6); m.scale.setScalar(0.5 + r() * 1.4);
+    m.userData = { base: m.position.y, sp: 0.2 + r() * 0.5, ph: r() * 6 }; scene.add(m); shards.push(m);
+  }
+  const glowFloor = new THREE.PointLight(0x2fd38a, 30, 60, 1.4); glowFloor.position.set(0, 18, -18); scene.add(glowFloor);
 }
 // starfield
 {
@@ -407,6 +438,7 @@ function update(t) {
   const r0 = isRun2 ? 43 : 6;       // key phase start of current run
   const e0 = isRun2 ? 55 : 16;      // encryption/send start
   cameraAt(t);
+  for (const m of shards) { m.rotation.set(t * m.userData.sp, t * m.userData.sp * 0.7, 0); m.position.y = m.userData.base + Math.sin(t * 0.5 + m.userData.ph) * 0.6; }
 
   // title + run label
   $('title').style.opacity = t < 5 ? 1 - smooth((t - 3.5) / 1.5) : 0;
