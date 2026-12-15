@@ -69,6 +69,7 @@
   #title h1 { font-size: 52px; margin: 14px 0 8px; font-weight: 700; letter-spacing: -.01em; }
   #title p { color: var(--dim); margin: 0; font-size: 16px; }
 </style>
+<style>html,body,canvas{touch-action:none}</style>
 </head>
 <body>
 <canvas id="gl"></canvas>
@@ -131,6 +132,7 @@
 </div>
 
 <script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
+<script type="module" src="../scenes/_common/userview.js"></script>
 <script type="module">
 import * as THREE from 'three';
 import { runBB84, runB92, repeat, mulberry32 } from './qkd-sim.js';

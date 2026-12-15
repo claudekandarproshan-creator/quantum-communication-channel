@@ -24,3 +24,14 @@ Run with `node tools/qa/player-e2e.mjs` (headless Chromium, swiftshader WebGL) p
 2. Going Back to a finished checkpoint never auto-advanced again → completion reset on each visit.
 3. Auto button off-screen at 390 px wide → controls wrap.
 4. Captions covered the HUD on phones → raised on narrow screens.
+
+## 2026-12-15 13:05 IST: final site assembled
+
+| Module | Source | Result |
+|---|---|---|
+| 00 Intro (Alice, Bob, Eve, key → bits → photons) | scenes/00-intro | PASS, no console errors |
+| 01 BB84 + Eve intercept-resend (8-round 11001, QBER over 10,000 rounds) | scenes/01-bb84-eve | PASS, sifted key 11001, no console errors |
+| 02 B92 vs BB84, 03 E91 | part3 / part2 | PASS |
+| 04 Earth–Moon, 05 Applications, 06 Trusted nodes, 07 QRNG | scenes/04–07 | PASS |
+| Drag-orbit, pinch/wheel zoom, double-tap reset on every Three.js scene | scenes/_common/userview.js | PASS (zoom/yaw/pitch verified headless) |
+| Player e2e | tools/qa/player-e2e.mjs | 19/19 |
