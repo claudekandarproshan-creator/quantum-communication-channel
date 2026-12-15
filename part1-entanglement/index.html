@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part 1 · Entanglement · Simulation</title>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": {
+    "three": "./vendor/three/three.module.min.js",
+    "three/addons/": "./vendor/three/addons/"
+} }
+</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<div id="hud">
+  <div id="chapter" class="mono accent">PART 1 · ENTANGLEMENT</div>
+  <div id="tag" class="mono tagbox">SIMULATION · IDEAL BELL STATE</div>
+
+  <div id="statePanel" class="panel hidden">
+    <div class="ph mono">SHARED STATE</div>
+    <div class="formula">|Φ<sup>+</sup>⟩ = <span class="frac">(|00⟩ + |11⟩)</span> / √2</div>
+    <div class="small mono">neither qubit has its own state · only the pair does</div>
+  </div>
+
+  <div id="stats" class="panel hidden"></div>
+  <div id="stats2" class="panel hidden"></div>
+
+  <div id="chartPanel" class="panel hidden">
+    <div class="ph mono">AGREEMENT vs ALICE'S ANGLE θ</div>
+    <canvas id="chart" width="560" height="300"></canvas>
+    <div class="legend mono"><span class="lg-line"></span> theory cos²θ &nbsp; <span class="lg-dot"></span> simulated pairs</div>
+  </div>
+
+  <div id="farNote" class="panel hidden">
+    <div class="ph mono">REAL EXPERIMENT · FOR SCALE</div>
+    <div class="small">Micius satellite, 2017: entangled photon pairs to Delingha and Lijiang, <b>1,203 km</b> apart.<br><span class="mono dim">Yin et al., Science 356, 1140 (2017)</span></div>
+    <div class="small mono dim" style="margin-top:6px">here: ideal, lossless, noiseless · real links lose photons and add errors (QBER)</div>
+  </div>
+
+  <div id="splitLabels" class="hidden">
+    <div class="splitL mono accent">NEAR · same lab bench</div>
+    <div class="splitR mono accent">FAR · 1,203 km apart</div>
+    <div class="splitDivider"></div>
+  </div>
+
+  <div id="labels"></div>
+
+  <div id="title" class="card hidden">
+    <div class="t-big">Entanglement</div>
+    <div class="t-sub mono accent">TWO QUBITS · ONE STATE · PART 1</div>
+  </div>
+  <div id="outro" class="card hidden">
+    <div class="t-big2">Shared randomness that nobody chose.</div>
+    <div class="t-body">That's what E91 turns into a secret key.<br>Next: what happens when Eve listens in.</div>
+    <div class="t-sub mono accent">PART 1 COMPLETE</div>
+    <a id="nextBtn" class="mono hidden" href="#">NEXT PART →</a>
+  </div>
+
+  <div id="caption"><span></span></div>
+  <div id="fade"></div>
+  <div id="foot" class="mono">simulation · ideal Bell state |Φ⁺⟩ · seeded pseudo-random numbers stand in for quantum randomness · Earth stylised, not a map</div>
+  <div id="controls" class="mono">
+    <div id="bar"><div id="barFill"></div></div>
+    <span id="hint">SPACE pause · ← → seek · R restart</span>
+  </div>
+  <div id="startOverlay" class="hidden"><button id="startBtn" class="mono">▶ PLAY</button></div>
+</div>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>
