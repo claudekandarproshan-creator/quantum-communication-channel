@@ -1,0 +1,39 @@
+1
+00:00:00,000 --> 00:00:08,800
+Alice now shares a fresh quantum key with Bob. She turns the answer key's text into bits, eight bits for each character.
+
+2
+00:00:09,400 --> 00:00:23,400
+She locks it with a one-time pad: each message bit is combined with one key bit using XOR. Equal bits give zero; different bits give one. Without the key, the result looks like random noise.
+
+3
+00:00:24,000 --> 00:00:30,800
+Bob XORs the ciphertext with his identical key, and the answer key comes back, character for character.
+
+4
+00:00:31,400 --> 00:00:44,600
+Now replay it with Eve on the quantum channel, and imagine Alice and Bob skip the error check. Eve's intercept and resend has made about one in four of Bob's key bits wrong.
+
+5
+00:00:45,200 --> 00:01:00,000
+Watch the bitstreams side by side. Every wrong key bit flips one bit of Bob's output. A character only survives if all eight of its bits survive: three quarters to the power of eight, about ten percent.
+
+6
+00:01:00,600 --> 00:01:15,800
+Input: forty characters. Output: about four correct and thirty-six garbled. That is exactly why the error check runs before anything is sent. With twenty-five percent errors the key is refused, and the paper is never encrypted with it.
+
+7
+00:01:16,400 --> 00:01:28,800
+Eve tries one more trick: flipping ciphertext bits on the ordinary network. A plain one-time pad can't notice; the flipped bit simply flips Bob's plaintext. So the real system adds authentication.
+
+8
+00:01:29,400 --> 00:01:45,400
+It uses AES-GCM: a 128-bit key from the quantum link, a fresh 96-bit nonce for every encryption, and an authentication tag. Change even one bit, and the tag check fails. Bob sees no plaintext at all: blocked, not delivered wrong.
+
+9
+00:01:46,000 --> 00:01:56,800
+Three outcomes. Clean channel: the paper arrives. Disturbed channel: the key is refused. Tampered message: decryption refuses. In none of them does Eve get the answer key.
+
+10
+00:01:57,400 --> 00:02:06,600
+But the Exam Centre is far away, and photons fade in fibre. Over long distances, how does a key get through? Door six.

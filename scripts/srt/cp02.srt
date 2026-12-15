@@ -1,0 +1,31 @@
+1
+00:00:00,000 --> 00:00:10,000
+In 1992, Charles Bennett showed that two states are enough. Alice sends a zero as a horizontal photon, and a one as a diagonal photon.
+
+2
+00:00:10,600 --> 00:00:21,400
+These two states overlap, so no measurement can tell them apart every time. Bob does something clever instead: he keeps only results that rule one state out.
+
+3
+00:00:22,000 --> 00:00:31,200
+If Bob measures in the plus basis and sees vertical, the photon cannot have been horizontal. Alice must have sent diagonal: bit one.
+
+4
+00:00:31,800 --> 00:00:41,000
+If Bob measures in the cross basis and sees anti-diagonal, the photon cannot have been diagonal. Alice must have sent horizontal: bit zero.
+
+5
+00:00:41,600 --> 00:00:50,800
+Any other result fits both states. Bob marks the round inconclusive, and tells Alice only which rounds were conclusive, never what he saw.
+
+6
+00:00:51,400 --> 00:01:05,400
+The price: only about one photon in four gives a bit, half of BB84's yield. The reward: on an ideal channel every conclusive bit is certain, so Bob can trust it despite all the discards.
+
+7
+00:01:06,000 --> 00:01:22,000
+When Eve tries intercept and resend here, she actually makes more of Bob's rounds look conclusive, about thirty-seven percent, but a third of them are wrong. The error rate jumps to about thirty-three percent, and the key is thrown away.
+
+8
+00:01:22,600 --> 00:01:33,800
+So far, Alice has always created the bits and sent them. What if the key didn't exist anywhere until the moment Alice and Bob measured it? Door three.

@@ -1,0 +1,59 @@
+1
+00:00:00,000 --> 00:00:12,000
+Alice does not push the answer key itself through the quantum channel. First she builds a secret key: a string of random bits that will later lock the answer key.
+
+2
+00:00:12,600 --> 00:00:27,400
+Each bit rides on one photon's polarisation, in one of two bases picked at random. In the plus basis, zero is horizontal and one is vertical. In the cross basis, zero is diagonal and one is anti-diagonal.
+
+3
+00:00:28,000 --> 00:00:42,400
+Bob doesn't know Alice's basis, so he guesses one for each photon. If he guesses the same basis, he reads her bit perfectly. If he guesses the other one, his result is a fifty-fifty coin toss.
+
+4
+00:00:43,000 --> 00:00:44,600
+Let's watch eight photons.
+
+5
+00:00:45,200 --> 00:00:51,600
+Rounds one, three, five, seven and eight: the bases match, and Bob's bit equals Alice's. Keep.
+
+6
+00:00:52,200 --> 00:01:03,800
+Round two is a trap. Bob's bit happens to equal Alice's, but the bases differ, so it was luck. Discard it anyway. Rounds four and six also mismatch. Discard.
+
+7
+00:01:04,400 --> 00:01:14,400
+Now they talk over an ordinary public channel. They announce only their bases, never their bits. Both sifted keys read one, one, zero, zero, one.
+
+8
+00:01:15,000 --> 00:01:21,400
+Run ten thousand photons, and about half survive sifting, with zero errors on an ideal channel.
+
+9
+00:01:22,000 --> 00:01:39,200
+Now Eve cuts in. She can't copy a photon, so she does the next best thing. She catches each photon, measures it in a basis she guesses, and sends Bob a fresh photon matching what she saw. This is called intercept and resend.
+
+10
+00:01:39,800 --> 00:01:52,200
+Half the time Eve guesses Alice's basis and nothing changes. The other half, her guess scrambles the photon, and even when Bob's basis matches Alice's, his bit becomes a coin toss.
+
+11
+00:01:52,800 --> 00:02:04,800
+So about one kept bit in four now disagrees. Alice's key reads one, one, zero, zero, one. Bob's reads one, zero, zero, zero, one. Bob notices: the keys don't match.
+
+12
+00:02:05,400 --> 00:02:22,200
+To check, Alice and Bob reveal a random sample of their kept bits in public, then throw those sample bits away. The error rate in the sample is the QBER, the quantum bit error rate. Here it is close to twenty-five percent.
+
+13
+00:02:22,800 --> 00:02:34,400
+That is far above any safe threshold. They throw away the whole key, and the answer key is never sent. Eve's spying left fingerprints, and it bought her nothing.
+
+14
+00:02:35,000 --> 00:02:53,000
+One caution. Ordinary noise also makes errors. Five percent noise with no Eve, and Eve catching one photon in five with no noise, both give about five percent QBER. The error rate tells you the channel was disturbed. It can't tell you who did it.
+
+15
+00:02:53,600 --> 00:02:59,200
+BB84 uses four states. Could Alice manage with just two? Through the next door.

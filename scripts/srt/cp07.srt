@@ -1,0 +1,31 @@
+1
+00:00:00,000 --> 00:00:09,600
+Every key bit and every basis choice must be unpredictable. If Eve could predict Alice's choices, no amount of physics would save the key.
+
+2
+00:00:10,200 --> 00:00:22,600
+An ordinary computer's random generator is a recipe. Lock in a prediction for the next thirty-two bits, reveal them, then restart from the same seed. The same bits come out, exactly.
+
+3
+00:00:23,200 --> 00:00:39,200
+A quantum random number generator uses a measurement instead. Prepare a qubit in zero, apply a Hadamard gate, and measure. Zero or one, fifty-fifty, with no recipe behind it. A single photon meeting a balanced beam splitter does the same.
+
+4
+00:00:39,800 --> 00:00:48,600
+How would you check a stream of bits? Count the zeros and ones, compute the entropy, and count pairs of neighbouring bits.
+
+5
+00:00:49,200 --> 00:01:01,200
+A quick check: the stream zero one zero one has two zeros, two ones, and three overlapping pairs. Two are zero-one, one is one-zero, and none are zero-zero or one-one.
+
+6
+00:01:01,800 --> 00:01:15,800
+Now the trap. The stream zero one zero one, repeating forever, has perfectly balanced counts and full single-bit entropy, yet it's completely predictable. The pair heatmap gives it away: only zero-one and one-zero ever appear.
+
+7
+00:01:16,400 --> 00:01:26,400
+Statistics describe a sample. They can't prove the bits came from a quantum process. That proof has to come from how the bits were made.
+
+8
+00:01:27,000 --> 00:01:38,200
+From one answer key to a whole network: random choices, single photons, entangled pairs, error rates and trusted relays. Eve tried every door, and physics locked each one.
