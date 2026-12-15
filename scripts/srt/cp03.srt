@@ -1,0 +1,39 @@
+1
+00:00:00,000 --> 00:00:12,400
+In 1991, Artur Ekert proposed a different idea. A source in the middle makes pairs of entangled photons, and sends one of each pair to Alice and the other to Bob.
+
+2
+00:00:13,000 --> 00:00:22,200
+On its own, each photon gives a random result. But when Alice and Bob measure at the same angle, their results always agree.
+
+3
+00:00:22,800 --> 00:00:34,000
+Alice and Bob each pick their measurement angles at random. Rounds where the angles match become key bits. The other rounds aren't wasted: they feed a Bell test.
+
+4
+00:00:34,600 --> 00:00:46,200
+The Bell test, called CHSH, combines four correlations into one number, S. Any pre-arranged classical source can reach at most two. Entangled photons reach two root two, about 2.83.
+
+5
+00:00:46,800 --> 00:01:01,600
+Now Eve attacks Bob's arm. Every time she measures, she breaks the entanglement, and Bob receives an ordinary photon. S falls toward 1.41, below the classical limit, and the key's error rate climbs to about twenty-five percent.
+
+6
+00:01:02,200 --> 00:01:17,000
+So why choose E91 over BB84? First, there is no key anywhere before the measurement. The photons don't carry pre-chosen bits that Eve could steal in advance; the bits come into being when Alice and Bob measure.
+
+7
+00:01:17,600 --> 00:01:30,800
+Second, the Bell test checks the entanglement itself, not only the error rate. Even if the source in the middle is faulty or controlled by Eve, a drop in S gives it away.
+
+8
+00:01:31,400 --> 00:01:41,000
+Third, it is the road to device-independent QKD, where security rests on the measured Bell violation instead of trusting every detail of the hardware.
+
+9
+00:01:41,600 --> 00:01:51,200
+The trade-off: entangled sources are harder to build and give lower key rates, which is why BB84-style systems are still the most widely deployed.
+
+10
+00:01:51,800 --> 00:01:58,600
+But what is entanglement, really? And how far can it stretch? Door four leads off the planet.
