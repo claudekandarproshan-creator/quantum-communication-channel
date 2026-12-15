@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Quantum phone demo · Simulation</title>
+<style>
+@font-face{font-family:Rajdhani;src:url(../player/fonts/rajdhani-500.woff2) format('woff2');font-weight:500}
+@font-face{font-family:Rajdhani;src:url(../player/fonts/rajdhani-600.woff2) format('woff2');font-weight:600}
+:root{--acc:#f08a3c;--blue:#6fa8ff;--ok:#5be3a0;--line:rgba(255,255,255,.12)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#0b0d12;color:#e9ecf2;font-family:Rajdhani,system-ui,sans-serif;overflow:hidden}
+body{display:flex;flex-direction:column;background:radial-gradient(900px 600px at 50% -10%,#1a2236 0,#0b0d12 70%)}
+header{padding:14px 18px;display:flex;justify-content:space-between;align-items:center;font-size:13px;letter-spacing:.14em;color:#98a1b2}
+.sim{border:1px solid var(--line);padding:3px 8px;border-radius:3px;font-size:11px}
+main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:18px;gap:16px;max-width:520px;width:100%;margin:0 auto}
+.card{background:rgba(14,18,28,.78);border:1px solid var(--line);border-radius:14px;padding:20px;backdrop-filter:blur(6px)}
+.role{font-size:13px;letter-spacing:.2em;color:var(--acc)}
+h1{margin:4px 0 6px;font-size:30px;font-weight:600}
+p{margin:0;color:#b9c1d0;font-size:17px;line-height:1.35}
+.hide{display:none!important}
+input{width:100%;background:#070a10;border:1px solid var(--line);border-radius:10px;color:#fff;font:600 44px Rajdhani,monospace;letter-spacing:.12em;text-align:center;padding:14px 8px;margin:14px 0;outline:none}
+input:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(240,138,60,.2)}
+button{width:100%;border:0;border-radius:10px;background:var(--acc);color:#1a0f05;font:600 22px Rajdhani,sans-serif;letter-spacing:.08em;padding:15px;cursor:pointer}
+button:disabled{opacity:.35}
+.bar{height:10px;background:#0a0d14;border:1px solid var(--line);border-radius:6px;overflow:hidden;margin:14px 0 6px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--acc));transition:width .25s}
+.pct{display:flex;justify-content:space-between;font-size:14px;letter-spacing:.12em;color:#98a1b2}
+.big{font:600 60px Rajdhani,monospace;letter-spacing:.14em;text-align:center;color:var(--ok);text-shadow:0 0 24px rgba(91,227,160,.45);margin:10px 0;word-break:break-all}
+.lock{font-size:64px;text-align:center;filter:drop-shadow(0 0 18px rgba(111,168,255,.5))}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--ok);margin-right:8px;box-shadow:0 0 10px var(--ok)}
+.dot.off{background:#555;box-shadow:none}
+.small{font-size:13px;color:#7f8899;letter-spacing:.08em;text-align:center}
+</style></head><body>
+<header><span>BEFORE THE BIT · LIVE DEMO</span><span class="sim">SIMULATION</span></header>
+<main>
+  <div class="card" id="vConnect"><div class="role">CONNECTING…</div><p>Reaching the laptop. Make sure this phone is on the same Wi-Fi as the laptop.</p></div>
+
+  <div class="card hide" id="vSender">
+    <div class="role">YOU ARE ALICE · SENDER</div>
+    <h1>Pick a number</h1>
+    <p id="sWait">Waiting for Bob's phone to join…</p>
+    <div id="sForm">
+      <input id="num" inputmode="numeric" pattern="[0-9]*" maxlength="9" placeholder="• • • •" autocomplete="off">
+      <button id="go" disabled>SEND SECURELY</button>
+    </div>
+    <div id="sProg" class="hide">
+      <p id="sStage">Handing the number to the quantum channel…</p>
+      <div class="bar"><i id="sBar"></i></div><div class="pct"><span id="sLbl">BB84</span><span id="sPct">0%</span></div>
+    </div>
+    <div id="sDone" class="hide"><p style="color:var(--ok);font-size:22px;margin-top:8px">✓ Delivered to Bob's phone</p><button id="again" style="margin-top:14px">SEND ANOTHER</button></div>
+  </div>
+
+  <div class="card hide" id="vRecv">
+    <div class="role">YOU ARE BOB · RECEIVER</div>
+    <div id="rWait"><div class="lock">🔒</div><h1 style="text-align:center">Waiting for a secure message</h1>
+      <p style="text-align:center" id="rSub">Alice's phone has not joined yet.</p>
+      <div class="bar hide" id="rBarW"><i id="rBar"></i></div><div class="pct hide" id="rPctW"><span id="rLbl">BB84</span><span id="rPct">0%</span></div></div>
+    <div id="rGot" class="hide"><p style="text-align:center;letter-spacing:.18em;font-size:14px;color:#98a1b2">MESSAGE DECRYPTED</p>
+      <div class="big" id="rNum">—</div>
+      <p style="text-align:center;color:var(--ok)">🔓 Delivered over BB84 · no hacker could read it</p>
+      <p class="small" style="margin-top:10px" id="rKey"></p></div>
+  </div>
+
+  <div class="card hide" id="vFull"><div class="role">SESSION FULL</div><p>Two phones are already connected. Ask the host to press “Swap roles / reset” on the laptop.</p></div>
+  <div class="small" id="foot">simulation · the encryption is illustrative</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const id=localStorage.getItem('qkd-phone-id')||(()=>{const v=Math.random().toString(36).slice(2,12);localStorage.setItem('qkd-phone-id',v);return v})();
+let role='spectator', peers={sender:0,receiver:0}, sending=false;
+function show(v){for(const x of ['vConnect','vSender','vRecv','vFull'])$(x).classList.toggle('hide',x!==v)}
+function render(){
+  if(role==='sender'){show('vSender');
+    const ready=peers.receiver; $('sWait').classList.toggle('hide',!!ready||sending);
+    $('go').disabled=!ready||!$('num').value;}
+  else if(role==='receiver'){show('vRecv');$('rSub').textContent=peers.sender?'Alice is choosing a number…':"Alice's phone has not joined yet."}
+  else show('vFull');
+}
+function prog(pct,stage){
+  const p=Math.round(pct);
+  $('sBar').style.width=p+'%';$('sPct').textContent=p+'%';$('sStage').textContent=stage||'';$('sLbl').textContent='BB84';
+  $('rBar').style.width=p+'%';$('rPct').textContent=p+'%';
+  if(role==='receiver'&&p>0&&p<100){['rBarW','rPctW'].forEach(x=>$(x).classList.remove('hide'));$('rSub').textContent=stage||'Incoming…';}
+}
+function reveal(num,key){
+  $('rWait').classList.add('hide');$('rGot').classList.remove('hide');$('rKey').textContent=key?('KEY FINGERPRINT '+key):'';
+  const t0=performance.now(),n=num.length;
+  (function f(){const k=Math.min(1,(performance.now()-t0)/1400);let s='';
+    for(let i=0;i<n;i++)s+=(i/n<k)?num[i]:Math.floor(Math.random()*10);
+    $('rNum').textContent=s;if(k<1)requestAnimationFrame(f);else{$('rNum').textContent=num;navigator.vibrate&&navigator.vibrate(120)}})();
+}
+function connect(){
+  const es=new EventSource('/api/events?kind=phone&id='+id);
+  es.onopen=()=>{ if(role==='spectator'&&$('vConnect')&&!$('vConnect').classList.contains('hide'))$('vConnect').querySelector('p').textContent='Connected. Assigning a role…'};
+  es.onmessage=e=>{const m=JSON.parse(e.data);
+    if(m.type==='role'){role=m.role;peers={sender:m.sender,receiver:m.receiver};render()}
+    else if(m.type==='send'){ if(role==='receiver'){$('rWait').classList.remove('hide');$('rGot').classList.add('hide')} }
+    else if(m.type==='progress')prog(m.pct,m.stage);
+    else if(m.type==='deliver'){ if(role==='receiver')reveal(m.num,m.key); else if(role==='sender'){prog(100,'');$('sProg').classList.add('hide');$('sDone').classList.remove('hide')} }
+    else if(m.type==='reset'){sending=false;$('sForm').classList.remove('hide');$('sProg').classList.add('hide');$('sDone').classList.add('hide');$('num').value='';$('rWait').classList.remove('hide');$('rGot').classList.add('hide');['rBarW','rPctW'].forEach(x=>$(x).classList.add('hide'));prog(0,'');render()}
+  };
+}
+$('num').addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,9);render()});
+$('go').onclick=async()=>{
+  const num=$('num').value;if(!num)return;
+  const r=await fetch('/api/send',{method:'POST',body:JSON.stringify({num})});
+  if(!r.ok){alert('The laptop is busy. Try again in a moment.');return}
+  sending=true;$('sForm').classList.add('hide');$('sProg').classList.remove('hide');$('sWait').classList.add('hide');prog(0,'Look at the laptop screen…');
+};
+$('again').onclick=()=>{sending=false;$('sDone').classList.add('hide');$('sForm').classList.remove('hide');$('num').value='';prog(0,'');render()};
+connect();
+</script></body></html>
