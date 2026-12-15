@@ -1,0 +1,47 @@
+1
+00:00:00,000 --> 00:00:15,200
+Optical fibre absorbs photons: about 0.2 decibels per kilometre, so after a hundred kilometres only about one photon in a hundred gets through. And a quantum signal can't be amplified, because amplifying means copying, and no-cloning forbids it.
+
+2
+00:00:15,800 --> 00:00:30,200
+So the network adds a stop in between: a Trusted University Relay, R. The Exam Cell, A, runs QKD with R. R runs a separate QKD with the Exam Centre, B. Two links, two independent keys.
+
+3
+00:00:30,800 --> 00:00:38,000
+Let's follow a tiny four-bit session key, one zero one one, so you can check it on paper.
+
+4
+00:00:38,600 --> 00:00:49,000
+Alice XORs it with the A–R key: one zero one one, XOR zero one one zero, gives one one zero one. That's what travels to R.
+
+5
+00:00:49,600 --> 00:00:58,800
+The relay XORs again with the same key: one one zero one, XOR zero one one zero, gives back one zero one one.
+
+6
+00:00:59,400 --> 00:01:17,400
+Freeze. Who can read the session key right now? Alice, Bob, and the relay. Inside R, the key sits in plain form in memory. That's why it's called a trusted node: it has to be physically secure, because whoever controls R can read the key.
+
+7
+00:01:18,000 --> 00:01:26,000
+R re-locks the key for Bob: one zero one one, XOR one one zero zero, gives zero one one one.
+
+8
+00:01:26,600 --> 00:01:35,800
+Bob unlocks it: zero one one one, XOR one one zero zero, gives one zero one one. The same key Alice started with.
+
+9
+00:01:36,400 --> 00:01:51,600
+In the full system, each hop needs at least 128 fresh, undisclosed key bits and must pass its own QBER check. If either hop fails, delivery stops and names the failing hop. There is no silent fallback key.
+
+10
+00:01:52,200 --> 00:02:09,800
+This is where everything joins up. BB84, B92 or E91 build each link key. QBER decides whether a hop is safe. AES-GCM carries the paper. At the Exam Centre, Bob opens the answer key, and Eve, on every link, finds nothing she can use.
+
+11
+00:02:10,400 --> 00:02:18,400
+Our prototype assumes the public channel is authenticated, and it leaves out error correction, privacy amplification and finite-key security bounds.
+
+12
+00:02:19,000 --> 00:02:27,800
+One question is left. Every protocol tonight began with Alice choosing at random. Where does that randomness come from? The last door.

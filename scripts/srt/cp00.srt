@@ -1,0 +1,31 @@
+1
+00:00:00,000 --> 00:00:04,000
+It's the night before the FAT exam at BIT Chennai.
+
+2
+00:00:04,600 --> 00:00:12,600
+Meet Alice. She is a faculty coordinator in the Exam Cell, and she holds the answer key for tomorrow's paper.
+
+3
+00:00:13,200 --> 00:00:23,200
+Meet Bob. He is a faculty coordinator at the Examination Centre across the city. He needs that answer key, and nobody else may see it.
+
+4
+00:00:23,800 --> 00:00:33,000
+And meet Eve. She is a hacker, and she wants the answer key for herself. Tonight she will try every trick she knows.
+
+5
+00:00:33,600 --> 00:00:47,200
+Ordinary encryption hides a message behind maths that is hard to break. But if Eve quietly copies the traffic, she can keep attacking it for years, and Alice would never know it was copied.
+
+6
+00:00:47,800 --> 00:01:05,800
+So Alice and Bob will use quantum key distribution. They send single particles of light, photons, to build a shared secret key. Two rules of quantum physics protect them: measuring an unknown quantum state can disturb it, and an unknown quantum state cannot be copied.
+
+7
+00:01:06,400 --> 00:01:13,600
+Everything you will see is a simulation with ideal equipment. The physics is real; the hardware is idealised.
+
+8
+00:01:14,200 --> 00:01:21,000
+This story runs in one line. Each door ahead opens one idea. Let's walk through the first.

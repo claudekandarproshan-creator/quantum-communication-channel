@@ -1,0 +1,96 @@
+[CHECKPOINT 00 · THE PAPER THAT MUST NOT LEAK]
+cp00-l01: It's the night before the FAT exam at BIT Chennai.
+cp00-l02: Meet Alice. She is a faculty coordinator in the Exam Cell, and she holds the answer key for tomorrow's paper.
+cp00-l03: Meet Bob. He is a faculty coordinator at the Examination Centre across the city. He needs that answer key, and nobody else may see it.
+cp00-l04: And meet Eve. She is a hacker, and she wants the answer key for herself. Tonight she will try every trick she knows.
+cp00-l05: Ordinary encryption hides a message behind maths that is hard to break. But if Eve quietly copies the traffic, she can keep attacking it for years, and Alice would never know it was copied.
+cp00-l06: So Alice and Bob will use quantum key distribution. They send single particles of light, photons, to build a shared secret key. Two rules of quantum physics protect them: measuring an unknown quantum state can disturb it, and an unknown quantum state cannot be copied.
+cp00-l07: Everything you will see is a simulation with ideal equipment. The physics is real; the hardware is idealised.
+cp00-l08: This story runs in one line. Each door ahead opens one idea. Let's walk through the first.
+
+[CHECKPOINT 01 · BB84 · ONE PHOTON AT A TIME]
+cp01-l01: Alice does not push the answer key itself through the quantum channel. First she builds a secret key: a string of random bits that will later lock the answer key.
+cp01-l02: Each bit rides on one photon's polarisation, in one of two bases picked at random. In the plus basis, zero is horizontal and one is vertical. In the cross basis, zero is diagonal and one is anti-diagonal.
+cp01-l03: Bob doesn't know Alice's basis, so he guesses one for each photon. If he guesses the same basis, he reads her bit perfectly. If he guesses the other one, his result is a fifty-fifty coin toss.
+cp01-l04: Let's watch eight photons.
+cp01-l05: Rounds one, three, five, seven and eight: the bases match, and Bob's bit equals Alice's. Keep.
+cp01-l06: Round two is a trap. Bob's bit happens to equal Alice's, but the bases differ, so it was luck. Discard it anyway. Rounds four and six also mismatch. Discard.
+cp01-l07: Now they talk over an ordinary public channel. They announce only their bases, never their bits. Both sifted keys read one, one, zero, zero, one.
+cp01-l08: Run ten thousand photons, and about half survive sifting, with zero errors on an ideal channel.
+cp01-l09: Now Eve cuts in. She can't copy a photon, so she does the next best thing. She catches each photon, measures it in a basis she guesses, and sends Bob a fresh photon matching what she saw. This is called intercept and resend.
+cp01-l10: Half the time Eve guesses Alice's basis and nothing changes. The other half, her guess scrambles the photon, and even when Bob's basis matches Alice's, his bit becomes a coin toss.
+cp01-l11: So about one kept bit in four now disagrees. Alice's key reads one, one, zero, zero, one. Bob's reads one, zero, zero, zero, one. Bob notices: the keys don't match.
+cp01-l12: To check, Alice and Bob reveal a random sample of their kept bits in public, then throw those sample bits away. The error rate in the sample is the QBER, the quantum bit error rate. Here it is close to twenty-five percent.
+cp01-l13: That is far above any safe threshold. They throw away the whole key, and the answer key is never sent. Eve's spying left fingerprints, and it bought her nothing.
+cp01-l14: One caution. Ordinary noise also makes errors. Five percent noise with no Eve, and Eve catching one photon in five with no noise, both give about five percent QBER. The error rate tells you the channel was disturbed. It can't tell you who did it.
+cp01-l15: BB84 uses four states. Could Alice manage with just two? Through the next door.
+
+[CHECKPOINT 02 · B92 · TWO STATES ARE ENOUGH]
+cp02-l01: In 1992, Charles Bennett showed that two states are enough. Alice sends a zero as a horizontal photon, and a one as a diagonal photon.
+cp02-l02: These two states overlap, so no measurement can tell them apart every time. Bob does something clever instead: he keeps only results that rule one state out.
+cp02-l03: If Bob measures in the plus basis and sees vertical, the photon cannot have been horizontal. Alice must have sent diagonal: bit one.
+cp02-l04: If Bob measures in the cross basis and sees anti-diagonal, the photon cannot have been diagonal. Alice must have sent horizontal: bit zero.
+cp02-l05: Any other result fits both states. Bob marks the round inconclusive, and tells Alice only which rounds were conclusive, never what he saw.
+cp02-l06: The price: only about one photon in four gives a bit, half of BB84's yield. The reward: on an ideal channel every conclusive bit is certain, so Bob can trust it despite all the discards.
+cp02-l07: When Eve tries intercept and resend here, she actually makes more of Bob's rounds look conclusive, about thirty-seven percent, but a third of them are wrong. The error rate jumps to about thirty-three percent, and the key is thrown away.
+cp02-l08: So far, Alice has always created the bits and sent them. What if the key didn't exist anywhere until the moment Alice and Bob measured it? Door three.
+
+[CHECKPOINT 03 · E91 · A KEY MADE BY ENTANGLEMENT]
+cp03-l01: In 1991, Artur Ekert proposed a different idea. A source in the middle makes pairs of entangled photons, and sends one of each pair to Alice and the other to Bob.
+cp03-l02: On its own, each photon gives a random result. But when Alice and Bob measure at the same angle, their results always agree.
+cp03-l03: Alice and Bob each pick their measurement angles at random. Rounds where the angles match become key bits. The other rounds aren't wasted: they feed a Bell test.
+cp03-l04: The Bell test, called CHSH, combines four correlations into one number, S. Any pre-arranged classical source can reach at most two. Entangled photons reach two root two, about 2.83.
+cp03-l05: Now Eve attacks Bob's arm. Every time she measures, she breaks the entanglement, and Bob receives an ordinary photon. S falls toward 1.41, below the classical limit, and the key's error rate climbs to about twenty-five percent.
+cp03-l06: So why choose E91 over BB84? First, there is no key anywhere before the measurement. The photons don't carry pre-chosen bits that Eve could steal in advance; the bits come into being when Alice and Bob measure.
+cp03-l07: Second, the Bell test checks the entanglement itself, not only the error rate. Even if the source in the middle is faulty or controlled by Eve, a drop in S gives it away.
+cp03-l08: Third, it is the road to device-independent QKD, where security rests on the measured Bell violation instead of trusting every detail of the hardware.
+cp03-l09: The trade-off: entangled sources are harder to build and give lower key rates, which is why BB84-style systems are still the most widely deployed.
+cp03-l10: But what is entanglement, really? And how far can it stretch? Door four leads off the planet.
+
+[CHECKPOINT 04 · ENTANGLEMENT · EARTH TO MOON]
+cp04-l01: Let's take one entangled pair and stretch it. One photon stays with Alice on Earth. The other travels to Bob, on the Moon, about three hundred and eighty-four thousand kilometres away.
+cp04-l02: The pair is prepared with a Hadamard gate and a CNOT gate. Before measurement, neither photon has a polarisation of its own. They share one joint state.
+cp04-l03: Alice measures on Earth: horizontal. Bob measures on the Moon, at the same angle: horizontal. Again: vertical, vertical. Again and again, they match, however far apart they are.
+cp04-l04: Turn both analysers to the same new angle, and they still match. Turn one away from the other, and the agreement drops smoothly, as cos squared of the angle between them.
+cp04-l05: Here's the surprise. Looked at alone, Bob's results are a perfectly random coin toss. Alice can't choose her outcome, so she can't send Bob a message this way. Entanglement gives correlation, not communication.
+cp04-l06: To even see that their results matched, they have to compare notes over an ordinary channel, and light takes about 1.3 seconds to cross from Earth to the Moon.
+cp04-l07: For Eve, this is a wall. There's no message in flight to read, and the moment she measures a photon, the entanglement breaks and the Bell test shows it.
+cp04-l08: Earth to Moon is a thought experiment. The real record so far came from the Micius satellite, which in 2017 shared entangled photons between ground stations about twelve hundred kilometres apart.
+cp04-l09: Now let's put a quantum key to work on the real answer key. Door five.
+
+[CHECKPOINT 05 · APPLICATIONS · LOCKING THE ANSWER KEY]
+cp05-l01: Alice now shares a fresh quantum key with Bob. She turns the answer key's text into bits, eight bits for each character.
+cp05-l02: She locks it with a one-time pad: each message bit is combined with one key bit using XOR. Equal bits give zero; different bits give one. Without the key, the result looks like random noise.
+cp05-l03: Bob XORs the ciphertext with his identical key, and the answer key comes back, character for character.
+cp05-l04: Now replay it with Eve on the quantum channel, and imagine Alice and Bob skip the error check. Eve's intercept and resend has made about one in four of Bob's key bits wrong.
+cp05-l05: Watch the bitstreams side by side. Every wrong key bit flips one bit of Bob's output. A character only survives if all eight of its bits survive: three quarters to the power of eight, about ten percent.
+cp05-l06: Input: forty characters. Output: about four correct and thirty-six garbled. That is exactly why the error check runs before anything is sent. With twenty-five percent errors the key is refused, and the paper is never encrypted with it.
+cp05-l07: Eve tries one more trick: flipping ciphertext bits on the ordinary network. A plain one-time pad can't notice; the flipped bit simply flips Bob's plaintext. So the real system adds authentication.
+cp05-l08: It uses AES-GCM: a 128-bit key from the quantum link, a fresh 96-bit nonce for every encryption, and an authentication tag. Change even one bit, and the tag check fails. Bob sees no plaintext at all: blocked, not delivered wrong.
+cp05-l09: Three outcomes. Clean channel: the paper arrives. Disturbed channel: the key is refused. Tampered message: decryption refuses. In none of them does Eve get the answer key.
+cp05-l10: But the Exam Centre is far away, and photons fade in fibre. Over long distances, how does a key get through? Door six.
+
+[CHECKPOINT 06 · TRUSTED QUANTUM NODES · GOING THE DISTANCE]
+cp06-l01: Optical fibre absorbs photons: about 0.2 decibels per kilometre, so after a hundred kilometres only about one photon in a hundred gets through. And a quantum signal can't be amplified, because amplifying means copying, and no-cloning forbids it.
+cp06-l02: So the network adds a stop in between: a Trusted University Relay, R. The Exam Cell, A, runs QKD with R. R runs a separate QKD with the Exam Centre, B. Two links, two independent keys.
+cp06-l03: Let's follow a tiny four-bit session key, one zero one one, so you can check it on paper.
+cp06-l04: Alice XORs it with the A–R key: one zero one one, XOR zero one one zero, gives one one zero one. That's what travels to R.
+cp06-l05: The relay XORs again with the same key: one one zero one, XOR zero one one zero, gives back one zero one one.
+cp06-l06: Freeze. Who can read the session key right now? Alice, Bob, and the relay. Inside R, the key sits in plain form in memory. That's why it's called a trusted node: it has to be physically secure, because whoever controls R can read the key.
+cp06-l07: R re-locks the key for Bob: one zero one one, XOR one one zero zero, gives zero one one one.
+cp06-l08: Bob unlocks it: zero one one one, XOR one one zero zero, gives one zero one one. The same key Alice started with.
+cp06-l09: In the full system, each hop needs at least 128 fresh, undisclosed key bits and must pass its own QBER check. If either hop fails, delivery stops and names the failing hop. There is no silent fallback key.
+cp06-l10: This is where everything joins up. BB84, B92 or E91 build each link key. QBER decides whether a hop is safe. AES-GCM carries the paper. At the Exam Centre, Bob opens the answer key, and Eve, on every link, finds nothing she can use.
+cp06-l11: Our prototype assumes the public channel is authenticated, and it leaves out error correction, privacy amplification and finite-key security bounds.
+cp06-l12: One question is left. Every protocol tonight began with Alice choosing at random. Where does that randomness come from? The last door.
+
+[CHECKPOINT 07 · QRNG · WHERE RANDOMNESS COMES FROM]
+cp07-l01: Every key bit and every basis choice must be unpredictable. If Eve could predict Alice's choices, no amount of physics would save the key.
+cp07-l02: An ordinary computer's random generator is a recipe. Lock in a prediction for the next thirty-two bits, reveal them, then restart from the same seed. The same bits come out, exactly.
+cp07-l03: A quantum random number generator uses a measurement instead. Prepare a qubit in zero, apply a Hadamard gate, and measure. Zero or one, fifty-fifty, with no recipe behind it. A single photon meeting a balanced beam splitter does the same.
+cp07-l04: How would you check a stream of bits? Count the zeros and ones, compute the entropy, and count pairs of neighbouring bits.
+cp07-l05: A quick check: the stream zero one zero one has two zeros, two ones, and three overlapping pairs. Two are zero-one, one is one-zero, and none are zero-zero or one-one.
+cp07-l06: Now the trap. The stream zero one zero one, repeating forever, has perfectly balanced counts and full single-bit entropy, yet it's completely predictable. The pair heatmap gives it away: only zero-one and one-zero ever appear.
+cp07-l07: Statistics describe a sample. They can't prove the bits came from a quantum process. That proof has to come from how the bits were made.
+cp07-l08: From one answer key to a whole network: random choices, single photons, entangled pairs, error rates and trusted relays. Eve tried every door, and physics locked each one.
+

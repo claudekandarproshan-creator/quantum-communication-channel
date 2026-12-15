@@ -1,0 +1,58 @@
+{
+  "note": "Ideal-device simulation, seeded. Not hardware.",
+  "policy": {
+    "maxQBER": 0.11,
+    "minKeyBits": 128
+  },
+  "hopAR_BB84": {
+    "protocol": "BB84",
+    "n": 2000,
+    "f": 0,
+    "p": 0,
+    "seed": 61,
+    "sifted": 992,
+    "disclosed": 246,
+    "sampleErrors": 0,
+    "sampleQBER": 0,
+    "fullQBER": 0,
+    "keyBits": 746
+  },
+  "hopRB_attempt1_BB84_eve100": {
+    "protocol": "BB84",
+    "n": 2000,
+    "f": 1,
+    "p": 0,
+    "seed": 62,
+    "sifted": 999,
+    "disclosed": 272,
+    "sampleErrors": 61,
+    "sampleQBER": 0.22426470588235295,
+    "fullQBER": 0.24724724724724725,
+    "keyBits": 727
+  },
+  "hopRB_attempt2_E91": {
+    "protocol": "E91",
+    "n": 6000,
+    "f": 0,
+    "seed": 63,
+    "keyRounds": 1352,
+    "keyErrors": 0,
+    "keyQBER": 0,
+    "S": 2.755249872577236,
+    "E": {
+      "0,+22.5": 0.6910069177555727,
+      "0,-22.5": 0.7078986587183308,
+      "45,+22.5": 0.6626506024096386,
+      "45,-22.5": -0.6936936936936937
+    }
+  },
+  "relay4bit": {
+    "Ks": "1011",
+    "Kar": "0110",
+    "Krb": "1100",
+    "step1": "1101",
+    "step2": "1011",
+    "step3": "0111",
+    "step4": "1011"
+  }
+}

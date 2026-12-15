@@ -1,0 +1,810 @@
+{
+  "title": "Before the Bit: The Answer Key Must Not Leak",
+  "type": "SIMULATION",
+  "words_per_second": 2.5,
+  "gap_s": 0.6,
+  "portal_s": 3.0,
+  "checkpoints": [
+    {
+      "id": "cp00",
+      "number": "00",
+      "title": "The Paper That Must Not Leak",
+      "header": "CHECKPOINT 00 · THE PAPER THAT MUST NOT LEAK",
+      "source": "NEW 3D scene: BIT Chennai campus at night, three character models (new, more detailed than last project)",
+      "duration_s": 84.6,
+      "lines": [
+        {
+          "id": "cp00-l01",
+          "start": 0.0,
+          "end": 4.6,
+          "duration": 4.6,
+          "narration": "It's the night before the FAT exam at BIT Chennai.",
+          "caption": "BIT Chennai · the night before the FAT exam",
+          "beat": "Wide establishing shot, campus at night, Exam Cell building lit. SIMULATION tag top-right from frame 1."
+        },
+        {
+          "id": "cp00-l02",
+          "start": 4.6,
+          "end": 13.2,
+          "duration": 8.6,
+          "narration": "Meet Alice. She is a faculty coordinator in the Exam Cell, and she holds the answer key for tomorrow's paper.",
+          "caption": "ALICE · Faculty coordinator, Exam Cell",
+          "beat": "Dolly to Alice at her desk with a sealed answer-key folder. Blue name card."
+        },
+        {
+          "id": "cp00-l03",
+          "start": 13.2,
+          "end": 23.8,
+          "duration": 10.6,
+          "narration": "Meet Bob. He is a faculty coordinator at the Examination Centre across the city. He needs that answer key, and nobody else may see it.",
+          "caption": "BOB · Faculty coordinator, Examination Centre",
+          "beat": "Cut to Bob at the Exam Centre. Green name card. A fibre line glows between the two buildings."
+        },
+        {
+          "id": "cp00-l04",
+          "start": 23.8,
+          "end": 33.6,
+          "duration": 9.8,
+          "narration": "And meet Eve. She is a hacker, and she wants the answer key for herself. Tonight she will try every trick she knows.",
+          "caption": "EVE · Hacker / eavesdropper",
+          "beat": "Red-lit figure with a laptop crouched by the fibre line between the buildings. Red name card."
+        },
+        {
+          "id": "cp00-l05",
+          "start": 33.6,
+          "end": 47.8,
+          "duration": 14.2,
+          "narration": "Ordinary encryption hides a message behind maths that is hard to break. But if Eve quietly copies the traffic, she can keep attacking it for years, and Alice would never know it was copied.",
+          "caption": "Classical problem: copying leaves no trace",
+          "beat": "Eve's laptop duplicates a stream of envelopes into a growing pile. No alarm."
+        },
+        {
+          "id": "cp00-l06",
+          "start": 47.8,
+          "end": 66.4,
+          "duration": 18.6,
+          "narration": "So Alice and Bob will use quantum key distribution. They send single particles of light, photons, to build a shared secret key. Two rules of quantum physics protect them: measuring an unknown quantum state can disturb it, and an unknown quantum state cannot be copied.",
+          "caption": "QKD · measuring disturbs · no-cloning",
+          "beat": "A single photon leaves Alice. Two rule cards float up: 'Measuring disturbs' and 'No copying'."
+        },
+        {
+          "id": "cp00-l07",
+          "start": 66.4,
+          "end": 74.2,
+          "duration": 7.8,
+          "narration": "Everything you will see is a simulation with ideal equipment. The physics is real; the hardware is idealised.",
+          "caption": "SIMULATION · ideal source and detectors",
+          "beat": "SIMULATION badge pulses."
+        },
+        {
+          "id": "cp00-l08",
+          "start": 74.2,
+          "end": 81.6,
+          "duration": 7.4,
+          "narration": "This story runs in one line. Each door ahead opens one idea. Let's walk through the first.",
+          "caption": "Door 1 → BB84",
+          "beat": "PORTAL: camera pans forward along the fibre into a glowing door; emerge from a portal into CP01."
+        }
+      ]
+    },
+    {
+      "id": "cp01",
+      "number": "01",
+      "title": "BB84 · One Photon at a Time",
+      "header": "CHECKPOINT 01 · BB84 · ONE PHOTON AT A TIME",
+      "source": "NEW 3D scene (can borrow BB84 lane logic from part3-b92-vs-bb84). Uses the mandatory 8-round table.",
+      "duration_s": 182.8,
+      "lines": [
+        {
+          "id": "cp01-l01",
+          "start": 0.0,
+          "end": 12.6,
+          "duration": 12.6,
+          "narration": "Alice does not push the answer key itself through the quantum channel. First she builds a secret key: a string of random bits that will later lock the answer key.",
+          "caption": "Step 1 · build a random key first",
+          "beat": "Answer-key folder stays on the desk; a random bitstream 1 0 1 0 0 1 0 1 rises beside it."
+        },
+        {
+          "id": "cp01-l02",
+          "start": 12.6,
+          "end": 28.0,
+          "duration": 15.4,
+          "narration": "Each bit rides on one photon's polarisation, in one of two bases picked at random. In the plus basis, zero is horizontal and one is vertical. In the cross basis, zero is diagonal and one is anti-diagonal.",
+          "caption": "Z (+): 0 = →  1 = ↑   ·   X (×): 0 = ↗  1 = ↖",
+          "beat": "Four polariser glyphs light up as each is named. Photons show polarisation as an arrow inside the glow."
+        },
+        {
+          "id": "cp01-l03",
+          "start": 28.0,
+          "end": 43.0,
+          "duration": 15.0,
+          "narration": "Bob doesn't know Alice's basis, so he guesses one for each photon. If he guesses the same basis, he reads her bit perfectly. If he guesses the other one, his result is a fifty-fifty coin toss.",
+          "caption": "Same basis → exact bit · other basis → 50/50",
+          "beat": "Bob's analyser rotates between + and ×. Mismatch: outcome tile spins like a coin."
+        },
+        {
+          "id": "cp01-l04",
+          "start": 43.0,
+          "end": 45.2,
+          "duration": 2.2,
+          "narration": "Let's watch eight photons.",
+          "caption": "Step through 8 rounds",
+          "beat": "8-row table slides in (Round, Alice bit, Alice basis, Bob basis, Bob result, Decision)."
+        },
+        {
+          "id": "cp01-l05",
+          "start": 45.2,
+          "end": 52.2,
+          "duration": 7.0,
+          "narration": "Rounds one, three, five, seven and eight: the bases match, and Bob's bit equals Alice's. Keep.",
+          "caption": "Rounds 1, 3, 5, 7, 8 · bases match · KEEP",
+          "beat": "Rows 1,3,5,7,8 turn green. Values: R1 1 Z Z 1 · R3 1 X X 1 · R5 0 Z Z 0 · R7 0 X X 0 · R8 1 Z Z 1."
+        },
+        {
+          "id": "cp01-l06",
+          "start": 52.2,
+          "end": 64.4,
+          "duration": 12.2,
+          "narration": "Round two is a trap. Bob's bit happens to equal Alice's, but the bases differ, so it was luck. Discard it anyway. Rounds four and six also mismatch. Discard.",
+          "caption": "Round 2: same bit, different basis → still DISCARD",
+          "beat": "Row 2 (0 X Z 0) flashes amber then grey. Rows 4 (0 Z X 1) and 6 (1 X Z 0) grey out."
+        },
+        {
+          "id": "cp01-l07",
+          "start": 64.4,
+          "end": 75.0,
+          "duration": 10.6,
+          "narration": "Now they talk over an ordinary public channel. They announce only their bases, never their bits. Both sifted keys read one, one, zero, zero, one.",
+          "caption": "Public: bases only · Sifted key = 11001",
+          "beat": "Split screen: 'Public transcript' (bases only) vs 'Teaching view' (private bits). Both keys show 11001."
+        },
+        {
+          "id": "cp01-l08",
+          "start": 75.0,
+          "end": 82.0,
+          "duration": 7.0,
+          "narration": "Run ten thousand photons, and about half survive sifting, with zero errors on an ideal channel.",
+          "caption": "10,000 rounds · ≈50% kept · QBER 0%",
+          "beat": "Fast-forward counter; keep-rate gauge settles at ~50%."
+        },
+        {
+          "id": "cp01-l09",
+          "start": 82.0,
+          "end": 99.8,
+          "duration": 17.8,
+          "narration": "Now Eve cuts in. She can't copy a photon, so she does the next best thing. She catches each photon, measures it in a basis she guesses, and sends Bob a fresh photon matching what she saw. This is called intercept and resend.",
+          "caption": "Eve: intercept → measure → resend",
+          "beat": "Eve's red node clamps the fibre. Photon absorbed, red flash, a NEW red-tinted photon leaves toward Bob."
+        },
+        {
+          "id": "cp01-l10",
+          "start": 99.8,
+          "end": 112.8,
+          "duration": 13.0,
+          "narration": "Half the time Eve guesses Alice's basis and nothing changes. The other half, her guess scrambles the photon, and even when Bob's basis matches Alice's, his bit becomes a coin toss.",
+          "caption": "Wrong basis (½) × wrong bit (½) = 25% errors",
+          "beat": "Two-branch tree: Eve right basis → OK; Eve wrong basis → coin → half red."
+        },
+        {
+          "id": "cp01-l11",
+          "start": 112.8,
+          "end": 125.4,
+          "duration": 12.6,
+          "narration": "So about one kept bit in four now disagrees. Alice's key reads one, one, zero, zero, one. Bob's reads one, zero, zero, zero, one. Bob notices: the keys don't match.",
+          "caption": "Alice 11001 · Bob 10001 → mismatch",
+          "beat": "Keys stacked; the differing bit glows red; Bob's face reacts."
+        },
+        {
+          "id": "cp01-l12",
+          "start": 125.4,
+          "end": 142.8,
+          "duration": 17.4,
+          "narration": "To check, Alice and Bob reveal a random sample of their kept bits in public, then throw those sample bits away. The error rate in the sample is the QBER, the quantum bit error rate. Here it is close to twenty-five percent.",
+          "caption": "Sample QBER ≈ 25%",
+          "beat": "Sample bits lift out of the key, compare, then dissolve. QBER meter needle swings to 25% into the red zone."
+        },
+        {
+          "id": "cp01-l13",
+          "start": 142.8,
+          "end": 155.0,
+          "duration": 12.2,
+          "narration": "That is far above any safe threshold. They throw away the whole key, and the answer key is never sent. Eve's spying left fingerprints, and it bought her nothing.",
+          "caption": "QBER over threshold → ABORT · paper never sent",
+          "beat": "Key shatters. ABORT stamp. Answer-key folder stays locked on Alice's desk."
+        },
+        {
+          "id": "cp01-l14",
+          "start": 155.0,
+          "end": 173.6,
+          "duration": 18.6,
+          "narration": "One caution. Ordinary noise also makes errors. Five percent noise with no Eve, and Eve catching one photon in five with no noise, both give about five percent QBER. The error rate tells you the channel was disturbed. It can't tell you who did it.",
+          "caption": "5% noise ≈ Eve on 20% of photons → both ≈5% QBER",
+          "beat": "Two mystery links labelled Run 1 / Run 2, both meters at 5%. Reveal: Run 1 = noise, Run 2 = Eve 20%."
+        },
+        {
+          "id": "cp01-l15",
+          "start": 173.6,
+          "end": 179.8,
+          "duration": 6.2,
+          "narration": "BB84 uses four states. Could Alice manage with just two? Through the next door.",
+          "caption": "Door 2 → B92",
+          "beat": "PORTAL: camera pans forward through a door, emerges in CP02."
+        }
+      ]
+    },
+    {
+      "id": "cp02",
+      "number": "02",
+      "title": "B92 · Two States Are Enough",
+      "header": "CHECKPOINT 02 · B92 · TWO STATES ARE ENOUGH",
+      "source": "REUSE part3-b92-vs-bb84 (CP03-CP04 of that video) re-voiced with these lines; new door transitions.",
+      "duration_s": 97.4,
+      "lines": [
+        {
+          "id": "cp02-l01",
+          "start": 0.0,
+          "end": 10.6,
+          "duration": 10.6,
+          "narration": "In 1992, Charles Bennett showed that two states are enough. Alice sends a zero as a horizontal photon, and a one as a diagonal photon.",
+          "caption": "B92 · bit 0 = → (|0⟩) · bit 1 = ↗ (|+⟩)",
+          "beat": "Only two photon types leave Alice: horizontal and diagonal."
+        },
+        {
+          "id": "cp02-l02",
+          "start": 10.6,
+          "end": 22.0,
+          "duration": 11.4,
+          "narration": "These two states overlap, so no measurement can tell them apart every time. Bob does something clever instead: he keeps only results that rule one state out.",
+          "caption": "Overlapping states → keep only eliminations",
+          "beat": "The two polarisation arrows drawn at 45° to each other with a shaded overlap."
+        },
+        {
+          "id": "cp02-l03",
+          "start": 22.0,
+          "end": 31.8,
+          "duration": 9.8,
+          "narration": "If Bob measures in the plus basis and sees vertical, the photon cannot have been horizontal. Alice must have sent diagonal: bit one.",
+          "caption": "+ basis, see ↑ → it wasn't → → bit 1",
+          "beat": "Horizontal state crossed out in red; diagonal highlighted; tile '1' kept."
+        },
+        {
+          "id": "cp02-l04",
+          "start": 31.8,
+          "end": 41.6,
+          "duration": 9.8,
+          "narration": "If Bob measures in the cross basis and sees anti-diagonal, the photon cannot have been diagonal. Alice must have sent horizontal: bit zero.",
+          "caption": "× basis, see ↖ → it wasn't ↗ → bit 0",
+          "beat": "Diagonal state crossed out; horizontal highlighted; tile '0' kept."
+        },
+        {
+          "id": "cp02-l05",
+          "start": 41.6,
+          "end": 51.4,
+          "duration": 9.8,
+          "narration": "Any other result fits both states. Bob marks the round inconclusive, and tells Alice only which rounds were conclusive, never what he saw.",
+          "caption": "Otherwise → inconclusive (?)",
+          "beat": "Grey '?' tiles stack up in a discard bin."
+        },
+        {
+          "id": "cp02-l06",
+          "start": 51.4,
+          "end": 66.0,
+          "duration": 14.6,
+          "narration": "The price: only about one photon in four gives a bit, half of BB84's yield. The reward: on an ideal channel every conclusive bit is certain, so Bob can trust it despite all the discards.",
+          "caption": "Candidate-bit yield: BB84 ≈50% · B92 ≈25%",
+          "beat": "Side-by-side yield bars at equal shot counts."
+        },
+        {
+          "id": "cp02-l07",
+          "start": 66.0,
+          "end": 82.6,
+          "duration": 16.6,
+          "narration": "When Eve tries intercept and resend here, she actually makes more of Bob's rounds look conclusive, about thirty-seven percent, but a third of them are wrong. The error rate jumps to about thirty-three percent, and the key is thrown away.",
+          "caption": "Eve: yield ≈37.5% · QBER ≈33% → ABORT",
+          "beat": "Eve node appears; yield bar rises; QBER meter to 33%; ABORT."
+        },
+        {
+          "id": "cp02-l08",
+          "start": 82.6,
+          "end": 94.4,
+          "duration": 11.8,
+          "narration": "So far, Alice has always created the bits and sent them. What if the key didn't exist anywhere until the moment Alice and Bob measured it? Door three.",
+          "caption": "Door 3 → E91",
+          "beat": "PORTAL to CP03."
+        }
+      ]
+    },
+    {
+      "id": "cp03",
+      "number": "03",
+      "title": "E91 · A Key Made by Entanglement",
+      "header": "CHECKPOINT 03 · E91 · A KEY MADE BY ENTANGLEMENT",
+      "source": "REUSE part2-e91-eavesdrop video (Bob's side) re-voiced; add advantages panel at end. NOTE: part2 uses Ekert's original angles; keep captions angle-free except where stated.",
+      "duration_s": 122.2,
+      "lines": [
+        {
+          "id": "cp03-l01",
+          "start": 0.0,
+          "end": 13.0,
+          "duration": 13.0,
+          "narration": "In 1991, Artur Ekert proposed a different idea. A source in the middle makes pairs of entangled photons, and sends one of each pair to Alice and the other to Bob.",
+          "caption": "E91 · entangled pairs |Φ+⟩",
+          "beat": "Central source emits photon pairs; blue dotted thread links each pair."
+        },
+        {
+          "id": "cp03-l02",
+          "start": 13.0,
+          "end": 22.8,
+          "duration": 9.8,
+          "narration": "On its own, each photon gives a random result. But when Alice and Bob measure at the same angle, their results always agree.",
+          "caption": "Alone: random · same angle: always match",
+          "beat": "Aligned analysers; both detector lamps flash the same colour every time."
+        },
+        {
+          "id": "cp03-l03",
+          "start": 22.8,
+          "end": 34.6,
+          "duration": 11.8,
+          "narration": "Alice and Bob each pick their measurement angles at random. Rounds where the angles match become key bits. The other rounds aren't wasted: they feed a Bell test.",
+          "caption": "Matching angles → key · others → Bell test",
+          "beat": "Rounds sort into two bins: KEY and BELL TEST."
+        },
+        {
+          "id": "cp03-l04",
+          "start": 34.6,
+          "end": 46.8,
+          "duration": 12.2,
+          "narration": "The Bell test, called CHSH, combines four correlations into one number, S. Any pre-arranged classical source can reach at most two. Entangled photons reach two root two, about 2.83.",
+          "caption": "CHSH: classical ≤ 2 · quantum ≈ 2.83",
+          "beat": "Four correlation bars fill (three to +0.707, one to −0.707); S gauge climbs past the S = 2 line to ~2.83."
+        },
+        {
+          "id": "cp03-l05",
+          "start": 46.8,
+          "end": 62.2,
+          "duration": 15.4,
+          "narration": "Now Eve attacks Bob's arm. Every time she measures, she breaks the entanglement, and Bob receives an ordinary photon. S falls toward 1.41, below the classical limit, and the key's error rate climbs to about twenty-five percent.",
+          "caption": "Eve on every photon: S ≈ 1.41 · QBER ≈ 25%",
+          "beat": "Eve snaps the blue thread; S gauge drops below the 2 line; QBER meter 25%."
+        },
+        {
+          "id": "cp03-l06",
+          "start": 62.2,
+          "end": 77.6,
+          "duration": 15.4,
+          "narration": "So why choose E91 over BB84? First, there is no key anywhere before the measurement. The photons don't carry pre-chosen bits that Eve could steal in advance; the bits come into being when Alice and Bob measure.",
+          "caption": "① No key exists before measurement",
+          "beat": "Advantages panel, item 1. Photons in flight shown as '?'."
+        },
+        {
+          "id": "cp03-l07",
+          "start": 77.6,
+          "end": 91.4,
+          "duration": 13.8,
+          "narration": "Second, the Bell test checks the entanglement itself, not only the error rate. Even if the source in the middle is faulty or controlled by Eve, a drop in S gives it away.",
+          "caption": "② Bell test checks the source itself",
+          "beat": "Item 2. Source box turns red; S gauge dips."
+        },
+        {
+          "id": "cp03-l08",
+          "start": 91.4,
+          "end": 101.6,
+          "duration": 10.2,
+          "narration": "Third, it is the road to device-independent QKD, where security rests on the measured Bell violation instead of trusting every detail of the hardware.",
+          "caption": "③ Route to device-independent security",
+          "beat": "Item 3."
+        },
+        {
+          "id": "cp03-l09",
+          "start": 101.6,
+          "end": 111.8,
+          "duration": 10.2,
+          "narration": "The trade-off: entangled sources are harder to build and give lower key rates, which is why BB84-style systems are still the most widely deployed.",
+          "caption": "Trade-off: harder hardware, lower rate",
+          "beat": "Item 4, amber."
+        },
+        {
+          "id": "cp03-l10",
+          "start": 111.8,
+          "end": 119.2,
+          "duration": 7.4,
+          "narration": "But what is entanglement, really? And how far can it stretch? Door four leads off the planet.",
+          "caption": "Door 4 → Entanglement",
+          "beat": "PORTAL: the door opens onto space; camera emerges near Earth."
+        }
+      ]
+    },
+    {
+      "id": "cp04",
+      "number": "04",
+      "title": "Entanglement · Earth to Moon",
+      "header": "CHECKPOINT 04 · ENTANGLEMENT · EARTH TO MOON",
+      "source": "ADAPT part1-entanglement: move qubit B to the Moon, qubit A on Earth. New, more elaborate Earth/Moon models.",
+      "duration_s": 110.0,
+      "lines": [
+        {
+          "id": "cp04-l01",
+          "start": 0.0,
+          "end": 13.0,
+          "duration": 13.0,
+          "narration": "Let's take one entangled pair and stretch it. One photon stays with Alice on Earth. The other travels to Bob, on the Moon, about three hundred and eighty-four thousand kilometres away.",
+          "caption": "Earth ↔ Moon · ≈384,400 km",
+          "beat": "Camera pulls back from Earth to show the Moon; a photon pair separates, blue thread stretching across space."
+        },
+        {
+          "id": "cp04-l02",
+          "start": 13.0,
+          "end": 24.4,
+          "duration": 11.4,
+          "narration": "The pair is prepared with a Hadamard gate and a CNOT gate. Before measurement, neither photon has a polarisation of its own. They share one joint state.",
+          "caption": "H + CNOT → |Φ+⟩ = (|00⟩ + |11⟩)/√2",
+          "beat": "Small circuit diagram: |0⟩|0⟩ → H on qubit 1 → CNOT 1→2. Each photon drawn as a shimmering, undecided arrow."
+        },
+        {
+          "id": "cp04-l03",
+          "start": 24.4,
+          "end": 36.2,
+          "duration": 11.8,
+          "narration": "Alice measures on Earth: horizontal. Bob measures on the Moon, at the same angle: horizontal. Again: vertical, vertical. Again and again, they match, however far apart they are.",
+          "caption": "Same angle → same result, every time",
+          "beat": "Detector lamps on Earth and Moon flash together; tally 'matches: 10/10, 50/50…'."
+        },
+        {
+          "id": "cp04-l04",
+          "start": 36.2,
+          "end": 49.2,
+          "duration": 13.0,
+          "narration": "Turn both analysers to the same new angle, and they still match. Turn one away from the other, and the agreement drops smoothly, as cos squared of the angle between them.",
+          "caption": "P(match) = cos²(a − b)",
+          "beat": "Both analysers rotate together; then one rotates alone with a live cos² curve."
+        },
+        {
+          "id": "cp04-l05",
+          "start": 49.2,
+          "end": 63.0,
+          "duration": 13.8,
+          "narration": "Here's the surprise. Looked at alone, Bob's results are a perfectly random coin toss. Alice can't choose her outcome, so she can't send Bob a message this way. Entanglement gives correlation, not communication.",
+          "caption": "No-signalling: correlation, not messages",
+          "beat": "Bob's results alone: 50/50 histogram. A crossed-out 'message' envelope."
+        },
+        {
+          "id": "cp04-l06",
+          "start": 63.0,
+          "end": 75.2,
+          "duration": 12.2,
+          "narration": "To even see that their results matched, they have to compare notes over an ordinary channel, and light takes about 1.3 seconds to cross from Earth to the Moon.",
+          "caption": "Comparing results needs a normal channel · ≈1.3 s",
+          "beat": "A radio pulse crawls from Moon to Earth with a 1.28 s timer."
+        },
+        {
+          "id": "cp04-l07",
+          "start": 75.2,
+          "end": 87.4,
+          "duration": 12.2,
+          "narration": "For Eve, this is a wall. There's no message in flight to read, and the moment she measures a photon, the entanglement breaks and the Bell test shows it.",
+          "caption": "Eve measures → entanglement breaks → detected",
+          "beat": "Eve's satellite approaches the thread; it snaps red; S gauge drops."
+        },
+        {
+          "id": "cp04-l08",
+          "start": 87.4,
+          "end": 100.4,
+          "duration": 13.0,
+          "narration": "Earth to Moon is a thought experiment. The real record so far came from the Micius satellite, which in 2017 shared entangled photons between ground stations about twelve hundred kilometres apart.",
+          "caption": "Thought experiment · real record: Micius, ≈1,200 km (2017)",
+          "beat": "Small inset: satellite over two ground stations, label 'Micius 2017'."
+        },
+        {
+          "id": "cp04-l09",
+          "start": 100.4,
+          "end": 107.0,
+          "duration": 6.6,
+          "narration": "Now let's put a quantum key to work on the real answer key. Door five.",
+          "caption": "Door 5 → Applications",
+          "beat": "PORTAL back down to Earth, into CP05."
+        }
+      ]
+    },
+    {
+      "id": "cp05",
+      "number": "05",
+      "title": "Applications · Locking the Answer Key",
+      "header": "CHECKPOINT 05 · APPLICATIONS · LOCKING THE ANSWER KEY",
+      "source": "NEW 3D scene: bitstream conveyor between Alice and Bob; input vs output character panels.",
+      "duration_s": 130.2,
+      "lines": [
+        {
+          "id": "cp05-l01",
+          "start": 0.0,
+          "end": 9.4,
+          "duration": 9.4,
+          "narration": "Alice now shares a fresh quantum key with Bob. She turns the answer key's text into bits, eight bits for each character.",
+          "caption": "Text → bits (8 per character)",
+          "beat": "'Q1: B' unpacks into 01010001 00110001 00111010 00100000 01000010 on a conveyor."
+        },
+        {
+          "id": "cp05-l02",
+          "start": 9.4,
+          "end": 24.0,
+          "duration": 14.6,
+          "narration": "She locks it with a one-time pad: each message bit is combined with one key bit using XOR. Equal bits give zero; different bits give one. Without the key, the result looks like random noise.",
+          "caption": "Ciphertext = Message ⊕ Key",
+          "beat": "Three stacked bitstreams: message, key, ciphertext. XOR column highlights."
+        },
+        {
+          "id": "cp05-l03",
+          "start": 24.0,
+          "end": 31.4,
+          "duration": 7.4,
+          "narration": "Bob XORs the ciphertext with his identical key, and the answer key comes back, character for character.",
+          "caption": "Message = Ciphertext ⊕ Key",
+          "beat": "Bob's panel: input 40 characters → output 40/40 correct (green)."
+        },
+        {
+          "id": "cp05-l04",
+          "start": 31.4,
+          "end": 45.2,
+          "duration": 13.8,
+          "narration": "Now replay it with Eve on the quantum channel, and imagine Alice and Bob skip the error check. Eve's intercept and resend has made about one in four of Bob's key bits wrong.",
+          "caption": "Skipped check · 25% of Bob's key bits wrong",
+          "beat": "Eve node reappears; Bob's key stream has red bits sprinkled ~1 in 4."
+        },
+        {
+          "id": "cp05-l05",
+          "start": 45.2,
+          "end": 60.6,
+          "duration": 15.4,
+          "narration": "Watch the bitstreams side by side. Every wrong key bit flips one bit of Bob's output. A character only survives if all eight of its bits survive: three quarters to the power of eight, about ten percent.",
+          "caption": "Character survives: (0.75)⁸ ≈ 10%",
+          "beat": "Input vs output bitstreams aligned; flipped bits red; characters below turn red/garbled."
+        },
+        {
+          "id": "cp05-l06",
+          "start": 60.6,
+          "end": 76.4,
+          "duration": 15.8,
+          "narration": "Input: forty characters. Output: about four correct and thirty-six garbled. That is exactly why the error check runs before anything is sent. With twenty-five percent errors the key is refused, and the paper is never encrypted with it.",
+          "caption": "Input 40 → ≈4 intact · check first, then send",
+          "beat": "Counters: INPUT 40 / OUTPUT ≈4 intact. Then rewind: QBER check → ABORT, conveyor stops."
+        },
+        {
+          "id": "cp05-l07",
+          "start": 76.4,
+          "end": 89.4,
+          "duration": 13.0,
+          "narration": "Eve tries one more trick: flipping ciphertext bits on the ordinary network. A plain one-time pad can't notice; the flipped bit simply flips Bob's plaintext. So the real system adds authentication.",
+          "caption": "One-time pad hides · but can't detect tampering",
+          "beat": "Eve flips one ciphertext bit; Bob's 'B' silently becomes 'C'."
+        },
+        {
+          "id": "cp05-l08",
+          "start": 89.4,
+          "end": 106.0,
+          "duration": 16.6,
+          "narration": "It uses AES-GCM: a 128-bit key from the quantum link, a fresh 96-bit nonce for every encryption, and an authentication tag. Change even one bit, and the tag check fails. Bob sees no plaintext at all: blocked, not delivered wrong.",
+          "caption": "AES-GCM: 128-bit key · 96-bit nonce · tag fails → no output",
+          "beat": "Padlock with a tag; tampered bit → tag turns red → 'AUTHENTICATION FAILED · 0 bytes shown'."
+        },
+        {
+          "id": "cp05-l09",
+          "start": 106.0,
+          "end": 117.4,
+          "duration": 11.4,
+          "narration": "Three outcomes. Clean channel: the paper arrives. Disturbed channel: the key is refused. Tampered message: decryption refuses. In none of them does Eve get the answer key.",
+          "caption": "Delivered · Key refused · Tamper blocked",
+          "beat": "Three outcome cards side by side."
+        },
+        {
+          "id": "cp05-l10",
+          "start": 117.4,
+          "end": 127.2,
+          "duration": 9.8,
+          "narration": "But the Exam Centre is far away, and photons fade in fibre. Over long distances, how does a key get through? Door six.",
+          "caption": "Door 6 → Quantum nodes",
+          "beat": "PORTAL into CP06."
+        }
+      ]
+    },
+    {
+      "id": "cp06",
+      "number": "06",
+      "title": "Trusted Quantum Nodes · Going the Distance",
+      "header": "CHECKPOINT 06 · TRUSTED QUANTUM NODES · GOING THE DISTANCE",
+      "source": "NEW 3D scene: three buildings (Exam Cell A, Trusted University Relay R, Exam Centre B), two fibre links.",
+      "duration_s": 151.4,
+      "lines": [
+        {
+          "id": "cp06-l01",
+          "start": 0.0,
+          "end": 15.8,
+          "duration": 15.8,
+          "narration": "Optical fibre absorbs photons: about 0.2 decibels per kilometre, so after a hundred kilometres only about one photon in a hundred gets through. And a quantum signal can't be amplified, because amplifying means copying, and no-cloning forbids it.",
+          "caption": "Fibre loss ≈0.2 dB/km · 100 km → ≈1% · no amplifiers",
+          "beat": "Photons dimming and vanishing along a long fibre; a crossed-out amplifier."
+        },
+        {
+          "id": "cp06-l02",
+          "start": 15.8,
+          "end": 30.8,
+          "duration": 15.0,
+          "narration": "So the network adds a stop in between: a Trusted University Relay, R. The Exam Cell, A, runs QKD with R. R runs a separate QKD with the Exam Centre, B. Two links, two independent keys.",
+          "caption": "A — K_AR — R — K_RB — B",
+          "beat": "Three nodes appear; link A–R glows with key K_AR, link R–B with key K_RB; each link has its own QBER gate."
+        },
+        {
+          "id": "cp06-l03",
+          "start": 30.8,
+          "end": 38.6,
+          "duration": 7.8,
+          "narration": "Let's follow a tiny four-bit session key, one zero one one, so you can check it on paper.",
+          "caption": "K_S = 1011 · K_AR = 0110 · K_RB = 1100",
+          "beat": "Three labelled key cards."
+        },
+        {
+          "id": "cp06-l04",
+          "start": 38.6,
+          "end": 49.6,
+          "duration": 11.0,
+          "narration": "Alice XORs it with the A–R key: one zero one one, XOR zero one one zero, gives one one zero one. That's what travels to R.",
+          "caption": "Step 1 · 1011 ⊕ 0110 = 1101",
+          "beat": "Bit-by-bit XOR animation; 1101 travels A→R."
+        },
+        {
+          "id": "cp06-l05",
+          "start": 49.6,
+          "end": 59.4,
+          "duration": 9.8,
+          "narration": "The relay XORs again with the same key: one one zero one, XOR zero one one zero, gives back one zero one one.",
+          "caption": "Step 2 · 1101 ⊕ 0110 = 1011",
+          "beat": "1011 appears glowing inside R."
+        },
+        {
+          "id": "cp06-l06",
+          "start": 59.4,
+          "end": 78.0,
+          "duration": 18.6,
+          "narration": "Freeze. Who can read the session key right now? Alice, Bob, and the relay. Inside R, the key sits in plain form in memory. That's why it's called a trusted node: it has to be physically secure, because whoever controls R can read the key.",
+          "caption": "PAUSE · Who can read K_S now? A, B … and R",
+          "beat": "Animation freezes; camera pushes into R; 1011 visible; question card; then answer."
+        },
+        {
+          "id": "cp06-l07",
+          "start": 78.0,
+          "end": 86.6,
+          "duration": 8.6,
+          "narration": "R re-locks the key for Bob: one zero one one, XOR one one zero zero, gives zero one one one.",
+          "caption": "Step 3 · 1011 ⊕ 1100 = 0111",
+          "beat": "0111 travels R→B."
+        },
+        {
+          "id": "cp06-l08",
+          "start": 86.6,
+          "end": 96.4,
+          "duration": 9.8,
+          "narration": "Bob unlocks it: zero one one one, XOR one one zero zero, gives one zero one one. The same key Alice started with.",
+          "caption": "Step 4 · 0111 ⊕ 1100 = 1011 ✓",
+          "beat": "Bob's card matches Alice's; green check."
+        },
+        {
+          "id": "cp06-l09",
+          "start": 96.4,
+          "end": 112.2,
+          "duration": 15.8,
+          "narration": "In the full system, each hop needs at least 128 fresh, undisclosed key bits and must pass its own QBER check. If either hop fails, delivery stops and names the failing hop. There is no silent fallback key.",
+          "caption": "Each hop ≥128 fresh bits · hop fails → STOP",
+          "beat": "Toggle R–B to noisy: its gate turns red; banner 'Delivery halted · Hop R–B failed'."
+        },
+        {
+          "id": "cp06-l10",
+          "start": 112.2,
+          "end": 130.4,
+          "duration": 18.2,
+          "narration": "This is where everything joins up. BB84, B92 or E91 build each link key. QBER decides whether a hop is safe. AES-GCM carries the paper. At the Exam Centre, Bob opens the answer key, and Eve, on every link, finds nothing she can use.",
+          "caption": "QKD per hop → QBER gate → AES-GCM → delivered",
+          "beat": "Both gates green; encrypted paper flies A→R→B; Bob's screen shows the mock answer key."
+        },
+        {
+          "id": "cp06-l11",
+          "start": 130.4,
+          "end": 139.0,
+          "duration": 8.6,
+          "narration": "Our prototype assumes the public channel is authenticated, and it leaves out error correction, privacy amplification and finite-key security bounds.",
+          "caption": "Assumed: authenticated channel · Omitted: EC, PA, finite-key",
+          "beat": "Small assumptions card, bottom third."
+        },
+        {
+          "id": "cp06-l12",
+          "start": 139.0,
+          "end": 148.4,
+          "duration": 9.4,
+          "narration": "One question is left. Every protocol tonight began with Alice choosing at random. Where does that randomness come from? The last door.",
+          "caption": "Door 7 → QRNG",
+          "beat": "PORTAL into CP07."
+        }
+      ]
+    },
+    {
+      "id": "cp07",
+      "number": "07",
+      "title": "QRNG · Where Randomness Comes From",
+      "header": "CHECKPOINT 07 · QRNG · WHERE RANDOMNESS COMES FROM",
+      "source": "REUSE the QRNG checkpoint from the user's zip (last project); re-voice with these lines.",
+      "duration_s": 101.8,
+      "lines": [
+        {
+          "id": "cp07-l01",
+          "start": 0.0,
+          "end": 10.2,
+          "duration": 10.2,
+          "narration": "Every key bit and every basis choice must be unpredictable. If Eve could predict Alice's choices, no amount of physics would save the key.",
+          "caption": "Random choices must be unpredictable",
+          "beat": "Alice's basis dial spins; Eve peeks at a predicted sequence."
+        },
+        {
+          "id": "cp07-l02",
+          "start": 10.2,
+          "end": 23.2,
+          "duration": 13.0,
+          "narration": "An ordinary computer's random generator is a recipe. Lock in a prediction for the next thirty-two bits, reveal them, then restart from the same seed. The same bits come out, exactly.",
+          "caption": "PRNG: same seed → same 32 bits",
+          "beat": "Seed box; 32 predicted bits locked; reveal; restart; all 32 match."
+        },
+        {
+          "id": "cp07-l03",
+          "start": 23.2,
+          "end": 39.8,
+          "duration": 16.6,
+          "narration": "A quantum random number generator uses a measurement instead. Prepare a qubit in zero, apply a Hadamard gate, and measure. Zero or one, fifty-fifty, with no recipe behind it. A single photon meeting a balanced beam splitter does the same.",
+          "caption": "|0⟩ → H → measure → 0 or 1 (50/50)",
+          "beat": "Bloch sphere: arrow from north pole to equator; measurement snaps up or down. Inset: beam-splitter with two detectors. Badge: Simulated shots."
+        },
+        {
+          "id": "cp07-l04",
+          "start": 39.8,
+          "end": 49.2,
+          "duration": 9.4,
+          "narration": "How would you check a stream of bits? Count the zeros and ones, compute the entropy, and count pairs of neighbouring bits.",
+          "caption": "Histogram · entropy · pair heatmap",
+          "beat": "Three live panels fill as bits arrive."
+        },
+        {
+          "id": "cp07-l05",
+          "start": 49.2,
+          "end": 61.8,
+          "duration": 12.6,
+          "narration": "A quick check: the stream zero one zero one has two zeros, two ones, and three overlapping pairs. Two are zero-one, one is one-zero, and none are zero-zero or one-one.",
+          "caption": "0101 → 01 ×2 · 10 ×1 · 00 ×0 · 11 ×0",
+          "beat": "Sliding 2-bit window over 0101; heatmap cells update."
+        },
+        {
+          "id": "cp07-l06",
+          "start": 61.8,
+          "end": 76.4,
+          "duration": 14.6,
+          "narration": "Now the trap. The stream zero one zero one, repeating forever, has perfectly balanced counts and full single-bit entropy, yet it's completely predictable. The pair heatmap gives it away: only zero-one and one-zero ever appear.",
+          "caption": "Balanced ≠ unpredictable",
+          "beat": "Histogram perfectly flat; heatmap shows two bright cells, two dark."
+        },
+        {
+          "id": "cp07-l07",
+          "start": 76.4,
+          "end": 87.0,
+          "duration": 10.6,
+          "narration": "Statistics describe a sample. They can't prove the bits came from a quantum process. That proof has to come from how the bits were made.",
+          "caption": "Tests describe samples, not origins",
+          "beat": "Caption card."
+        },
+        {
+          "id": "cp07-l08",
+          "start": 87.0,
+          "end": 98.8,
+          "duration": 11.8,
+          "narration": "From one answer key to a whole network: random choices, single photons, entangled pairs, error rates and trusted relays. Eve tried every door, and physics locked each one.",
+          "caption": "Before the Bit · SIMULATION",
+          "beat": "Final pull-back over all seven doors in a line; Alice and Bob nod; Eve's screen reads 'ACCESS DENIED'. End card."
+        }
+      ]
+    }
+  ],
+  "total_duration_s": 980.4
+}
