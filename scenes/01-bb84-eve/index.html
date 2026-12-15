@@ -6,16 +6,6 @@
 <title>Checkpoint 01 · BB84 and Eve's intercept-resend attack · Simulation</title>
 <link rel="stylesheet" href="../_common/style.css">
 <script type="importmap">{ "imports": { "three": "../04-earth-moon/vendor/three/three.module.min.js", "three/addons/": "../04-earth-moon/vendor/three/addons/" } }</script>
-<style>
-#eveTap{position:absolute;left:50%;bottom:17vh;transform:translateX(-50%);pointer-events:auto;cursor:pointer;font-size:13px;padding:10px 18px;color:#ff9a9a;background:rgba(40,8,10,.82);border:1px solid #ff5a5a;border-radius:4px;box-shadow:0 0 18px rgba(255,60,60,.45);animation:evep 1.6s ease-in-out infinite;z-index:5}
-@keyframes evep{50%{box-shadow:0 0 30px rgba(255,60,60,.85)}}
-#eveOv{position:absolute;inset:0;background:rgba(5,6,10,.78);pointer-events:auto;z-index:20;display:flex;align-items:center;justify-content:center;transition:opacity .25s}
-#eveOv.hidden{pointer-events:none}
-#eveBox{width:min(1100px,94vw);height:min(720px,88vh);display:flex;flex-direction:column;border:1px solid rgba(255,90,90,.5);border-radius:8px;overflow:hidden;background:#0b0d12}
-#eveBar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 12px;font-size:11px;color:#aab2c0;border-bottom:1px solid var(--line)}
-#eveBar button{font:inherit;color:#e9ecf2;background:rgba(255,255,255,.06);border:1px solid var(--line);padding:5px 10px;border-radius:3px;cursor:pointer}
-#eveFrame{flex:1;border:0;width:100%}
-</style>
 </head>
 <body>
 <canvas id="c"></canvas>
@@ -42,13 +32,6 @@
     <div class="t-big2">About 1 in 4 key bits flipped.</div>
     <div class="t-body">That error rate is how Alice and Bob know Eve was there. They throw the key away and Eve learns nothing useful.</div>
     <div class="t-sub mono accent">CHECKPOINT 01 COMPLETE</div>
-  </div>
-  <button id="eveTap" class="mono hidden" type="button">◉ INSPECT EVE'S TAP</button>
-  <div id="eveOv" class="hidden">
-    <div id="eveBox">
-      <div id="eveBar" class="mono"><span>EVE'S TAP · SAME ATTACK ON ENTANGLED PAIRS (E91) · TRY THE SLIDERS</span><button id="eveClose" type="button">✕ CLOSE · BACK TO BB84</button></div>
-      <iframe id="eveFrame" title="E91 eavesdrop view" allow="fullscreen"></iframe>
-    </div>
   </div>
   <div id="caption"><span></span></div>
   <div id="fade"></div>
