@@ -631,6 +631,7 @@ addEventListener('message', e => {
   if (d.type === 'qkd-replay') replay();
   else if (d.type === 'qkd-scene-play') start();
   else if (d.type === 'qkd-pause') { playing = false; }
+  else if (d.type === 'qkd-play') { playing = true; }
 });
 if (NEXT) $('nextBtn').href = NEXT;
 function complete() {

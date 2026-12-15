@@ -31,13 +31,16 @@
   <div id="controls">
     <button id="back" title="Back to the previous checkpoint (←)">◀ Back</button>
     <button id="replay" title="Replay this checkpoint (R)">⟲ Replay</button>
+    <button id="pause" title="Pause / resume the scene (Space)">⏸ Pause</button>
     <button id="fwd" title="Forward to the next checkpoint (→)">Forward ▶</button>
     <span class="sep"></span>
+    <button id="math" class="toggle" title="Show the mathematics behind this checkpoint (M)">∑ Math</button>
     <button id="cc" class="toggle on" title="Captions (C)">CC</button>
     <button id="voice" class="toggle" title="Read narration aloud (V)">🔊 Voice</button>
     <button id="auto" class="toggle on" title="Go on automatically when a checkpoint ends">Auto</button>
   </div>
 </div>
+<aside id="mathPanel" aria-label="Mathematics"><div id="mathHead"><b>THE MATHS</b><span id="mathCp"></span><button id="mathClose" title="Close">✕</button></div><div id="mathBody"></div></aside>
 <div id="caption" role="status" aria-live="polite"></div>
 <div id="nextNote"></div>
 

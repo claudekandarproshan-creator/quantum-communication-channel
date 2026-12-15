@@ -640,6 +640,7 @@ addEventListener('message', (e) => {
   if (d.type === 'qkd-replay') { $('bRestart').click(); }
   if (d.type === 'qkd-scene-play') start();
   if (d.type === 'qkd-pause') { playing = false; $('bPlay').textContent = '▶ PLAY'; }
+  if (d.type === 'qkd-play' && !playing) $('bPlay').click();
 });
 addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); composer.setSize(innerWidth, innerHeight); });
 

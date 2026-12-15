@@ -291,7 +291,7 @@ window.__player = { get index() { return index; }, get busy() { return busy; }, 
 // dots (display only, not clickable)
 STORY.forEach(() => $('dots').appendChild(document.createElement('i')));
 function updateHud() {
-  const s = STORY[index];
+  const s = STORY[index]; if (typeof updateMath === 'function') updateMath();
   $('hudCp').textContent = s ? `CHECKPOINT ${s.id}` : '';
   $('hudTitle').textContent = s ? s.title : '';
   $('brandSub').textContent = s ? `STORY // CHECKPOINT ${s.id} OF ${STORY[STORY.length - 1].id}` : 'STORY // ALL CHECKPOINTS, IN ORDER';
@@ -315,6 +315,7 @@ function unload(frame) { if (frame) { frame.onload = null; frame.src = 'about:bl
 
 async function go(target, dir) {
   if (busy || target < 0 || target >= STORY.length) return;
+  if (typeof setPaused === 'function' && paused) { paused = false; $('pause').classList.remove('on'); $('pause').textContent = '⏸ Pause'; try { speechSynthesis.resume(); } catch (e) {} }
   busy = true; navTok++; clearAuto(); stopCaptions(); completed.delete(target); updateHud();
   const from = STORY[index] || { color: 0x4cc3ff }, to = STORY[target];
   setColors(from.color, to.color);
@@ -368,6 +369,7 @@ async function go(target, dir) {
 }
 
 function replay() {
+  if (paused) { paused = false; $('pause').classList.remove('on'); $('pause').textContent = '⏸ Pause'; }
   if (busy || !liveFrame) return;
   clearAuto(); stopCaptions(); completed.delete(index);
   const f = $('flash'); f.style.transition = 'opacity .15s'; f.style.opacity = 0.6;
@@ -422,6 +424,36 @@ async function startCaptions(i) {
   }
 }
 
+// ------------------------------------------------------------------ pause + maths
+import { MATH } from './math.js';
+let paused = false;
+const NATIVE = new Set(['00', '01', '04', '05', '06']); // scenes that understand qkd-pause / qkd-play
+function setFramePaused(on) {
+  if (!liveFrame) return;
+  let w; try { w = liveFrame.contentWindow; } catch (e) { return; }
+  const id = STORY[index].id;
+  if (NATIVE.has(id)) { try { w.postMessage({ type: on ? 'qkd-pause' : 'qkd-play' }, '*'); } catch (e) {} return; }
+  // other scenes: freeze/thaw their animation frames (same-origin iframe)
+  try {
+    if (on && !w.__frozen) {
+      const orig = w.requestAnimationFrame.bind(w); w.__rafOrig = orig; w.__queue = []; w.__frozen = true;
+      w.requestAnimationFrame = cb => { w.__queue.push(cb); return 0; };
+    } else if (!on && w.__frozen) {
+      w.requestAnimationFrame = w.__rafOrig; w.__frozen = false; const q = w.__queue; w.__queue = []; q.forEach(cb => w.__rafOrig(cb));
+    }
+  } catch (e) {}
+}
+function setPaused(on) {
+  paused = on; $('pause').classList.toggle('on', on); $('pause').textContent = on ? '▶ Resume' : '⏸ Pause';
+  setFramePaused(on); try { on ? speechSynthesis.pause() : speechSynthesis.resume(); } catch (e) {}
+  if (on) clearAuto();
+}
+window.__player.pause = setPaused;
+function updateMath() { const s = STORY[index]; $('mathCp').textContent = s ? `CHECKPOINT ${s.id}` : ''; $('mathBody').innerHTML = s ? (MATH[s.id] || '') : ''; }
+$('pause').onclick = () => { if (!busy && index >= 0) setPaused(!paused); };
+$('math').onclick = () => { document.body.classList.toggle('math-open'); $('math').classList.toggle('on', document.body.classList.contains('math-open')); updateMath(); };
+$('mathClose').onclick = () => { document.body.classList.remove('math-open'); $('math').classList.remove('on'); };
+
 // ------------------------------------------------------------------ controls
 const forward = () => go(index + 1, 1), back = () => go(index - 1, -1);
 $('fwd').onclick = forward; $('back').onclick = back; $('replay').onclick = replay;
@@ -436,6 +468,8 @@ addEventListener('keydown', e => {
   else if (e.key === 'r' || e.key === 'R') replay();
   else if (e.key === 'c' || e.key === 'C') $('cc').click();
   else if (e.key === 'v' || e.key === 'V') $('voice').click();
+  else if (e.key === 'm' || e.key === 'M') $('math').click();
+  else if (e.key === 'p' || e.key === 'P') $('pause').click();
 });
 if (Q.has('hold')) $('auto').classList.remove('on');
 

@@ -55,3 +55,12 @@ body.hide-cc #caption{display:none}
 #hudCp,#hudTitle,#controls button,#nextNote{font-family:Rajdhani,sans-serif;letter-spacing:.08em}
 #controls button{text-transform:uppercase;border-radius:3px;font-weight:600}
 #nextNote{border:1px solid #3a4152;background:#05070bcc;padding:6px 12px;text-transform:uppercase;font-weight:600}
+#mathPanel{position:fixed;top:0;right:0;bottom:84px;width:min(380px,88vw);z-index:30;background:linear-gradient(180deg,#141822f2,#0b0d12f5);border-left:1px solid #3a4870;transform:translateX(105%);transition:transform .3s;padding:14px 16px 20px;overflow:auto;color:#d7def0;font:15px/1.5 Inter,system-ui,sans-serif;backdrop-filter:blur(10px)}
+body.math-open #mathPanel{transform:none}
+#mathHead{display:flex;gap:10px;align-items:center;font:700 15px Rajdhani,sans-serif;letter-spacing:.14em;margin-bottom:8px}
+#mathHead span{color:#7fd0ff;flex:1}
+#mathHead button{background:none;border:1px solid #3a4870;color:#e6ecff;border-radius:12px;padding:2px 9px;cursor:pointer}
+#mathBody h4{font:700 20px Rajdhani,sans-serif;letter-spacing:.06em;margin:6px 0 8px;color:#fff}
+#mathBody .eq{font:500 14px 'JetBrains Mono',ui-monospace,monospace;background:#ffffff0d;border-left:3px solid #7fd0ff;padding:8px 10px;margin:8px 0}
+#mathBody .note{color:#ffb84c}
+#pause.on{border-color:#ffb84c;color:#ffb84c}
