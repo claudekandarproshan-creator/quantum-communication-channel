@@ -76,3 +76,8 @@ body.home-open #home{display:flex}
 #homeGrid button:hover{border-color:#7fd0ff;background:#12203c}
 #homeGrid b{display:block;color:#7fd0ff;font-size:12px;letter-spacing:.18em;margin-bottom:4px}
 #homeBtns button{margin:4px;padding:9px 18px;border-radius:18px;border:1px solid #3a4870;background:#0b1224cc;color:#e6ecff;cursor:pointer}
+
+#brand{top:12px}
+#vo,#live{position:fixed;left:18px;z-index:16;font:600 11px Rajdhani,sans-serif;letter-spacing:.12em;text-decoration:none;text-transform:uppercase}
+#vo{top:58px;color:#a7afbd}
+#live{top:76px;color:#f08a3c}

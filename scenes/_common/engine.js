@@ -118,12 +118,12 @@ export function monolith(color, w = 3, h = 7, d = 1.6) {
 export function run(cfg) {
   const canvas = $('c');
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5));
   const scene = new THREE.Scene(); addWorld(scene);
   const camera = new THREE.PerspectiveCamera(48, 1, 0.1, 400);
   const composer = new EffectComposer(renderer); composer.addPass(new RenderPass(scene, camera));
   const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.55, 0.6, 0.85); composer.addPass(bloom); composer.addPass(new OutputPass());
-  const floaters = addFloaters(scene);
+  const floaters = addFloaters(scene, 18);
   const built = cfg.build(scene);
   let VW = 1, VH = 1;
   function resize() { VW = innerWidth; VH = innerHeight; renderer.setSize(VW, VH, false); composer.setSize(VW, VH); camera.aspect = VW / VH; camera.fov = VW / VH < 0.9 ? 70 : 48; camera.updateProjectionMatrix(); }
